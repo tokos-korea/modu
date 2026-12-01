@@ -9,6 +9,9 @@ import { APP_URL, LEGACY_URL } from './tests/e2e/urls';
  * 실행 전 `npm run build` 가 필요하다 (`npm run verify` 는 자동으로 수행).
  */
 
+/** 배포된 사이트 검사: E2E_BASE_URL=https://modu-cf0.pages.dev npx playwright test (현재 테스트는 HashRouter 주소 기준) */
+const REMOTE_URL = process.env.E2E_BASE_URL;
+
 export default defineConfig({
   testDir: './tests/e2e',
   outputDir: './test-results',
@@ -17,7 +20,7 @@ export default defineConfig({
   retries: 0,
   reporter: [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]],
   use: {
-    baseURL: APP_URL,
+    baseURL: REMOTE_URL ?? APP_URL,
     locale: 'ko-KR',
     timezoneId: 'Asia/Seoul',
     trace: 'retain-on-failure',
@@ -41,12 +44,12 @@ export default defineConfig({
     },
   ],
   webServer: [
-    {
+    ...(REMOTE_URL ? [] : [{
       command: 'npm run preview',
       url: APP_URL,
       reuseExistingServer: !process.env.CI,
       timeout: 60_000,
-    },
+    }]),
     {
       command: 'node scripts/serve-static.mjs 4174',
       url: `${LEGACY_URL}/legacy/index.html`,
