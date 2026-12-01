@@ -100,6 +100,22 @@ modu/
 - GitHub Pages(하위 경로 `/modu/`): `npm run build` → `dist/` 배포. HashRouter라 새로고침해도 404가 나지 않습니다.
 - Cloudflare Pages(루트 도메인): `npm run build:cloudflare` → `dist/` 배포. 주소가 `/home`처럼 깔끔해지며, Cloudflare Pages는 `404.html`이 없으면 모든 경로를 `index.html`로 돌려주므로 별도 설정이 필요 없습니다.
 
+### Cloudflare Pages 연결 설정 (예정)
+
+Cloudflare 대시보드 → Workers & Pages → Create → Pages → Connect to Git → 이 저장소 선택 후:
+
+| 항목 | 값 |
+|---|---|
+| Production branch | `migration/react-vite` (main 에 합친 뒤에는 `main`) |
+| Framework preset | None (또는 Vite) |
+| Build command | `npm run build:cloudflare` |
+| Build output directory | `dist` |
+| Node 버전 | 저장소의 `.node-version`(22)을 자동 사용 |
+| 환경 변수 | 필요 없음 (`.env.cloudflare`에 포함) |
+
+- 보안 헤더 · 캐시 설정은 `public/_headers`에 있습니다 (Cloudflare에서만 적용).
+- Cloudflare에 배포해도 GitHub Pages(main)의 기존 사이트에는 영향이 없습니다.
+
 ## 관련 문서
 
 - [PROGRESS.md](PROGRESS.md) — 구현 완료 · 미구현 기능, 진행 상황, 알려진 문제

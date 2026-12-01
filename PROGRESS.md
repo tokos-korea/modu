@@ -1,6 +1,6 @@
 # PROGRESS.md — 진행 상황
 
-최종 갱신: 2026-12-01 · 브랜치 `migration/react-vite` · **GitHub Push · 배포 안 함 (승인 대기)**
+최종 갱신: 2026-12-01 · 브랜치 `migration/react-vite` · **GitHub Push 완료(브랜치만, main 변경 없음) · 배포 안 함 — Cloudflare Pages 배포 예정 (설정: README “Cloudflare Pages 연결 설정”)**
 
 ## 요약
 
@@ -112,7 +112,8 @@
 
 ## 다음 단계 (제안)
 
-1. 승인 후: 배포 방식을 `dist/` 배포(GitHub Actions)로 바꾸고 main에 합치기 — 그대로 합치면 현재 GitHub Pages 사이트가 깨집니다.
+1. Cloudflare Pages 연결 후 배포 (`.node-version`, `public/_headers`, `build:cloudflare` 준비 완료). 배포된 주소에서 브라우저 테스트 재실행.
+   main에 합칠 때는 GitHub Pages가 깨지지 않도록 GitHub Pages를 끄거나 `dist/` 배포로 바꿔야 합니다.
 2. 이미지 최적화 적용 여부 결정.
 3. Supabase 연결: 인증 → 프로필 → 미션/팀 → 랭킹 순서로 `DataSource` 구현.
 4. 실서비스 전 개인정보 · 음성 데이터 동의 흐름 설계, 숨은 건너뛰기 제거.
