@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { freezeClock, waitForFonts } from './helpers';
+import { appUrl, freezeClock, waitForFonts } from './helpers';
 
 /**
  * 디자인 회귀 검사 — Stitch 디자인 적용(2026-12-02) 화면을 기준 이미지로 저장해 두고,
@@ -51,7 +51,7 @@ test.describe('디자인 회귀 검사', () => {
   for (const scenario of SCENARIOS) {
     test(scenario.name, async ({ page }) => {
       await freezeClock(page);
-      await page.goto(`/#${scenario.path}`);
+      await page.goto(appUrl(scenario.path));
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
       await page.addStyleTag({ content: FREEZE });
       await waitForFonts(page);

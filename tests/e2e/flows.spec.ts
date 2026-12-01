@@ -1,12 +1,12 @@
 import { expect, test } from '@playwright/test';
-import { APP_ROUTES, collectErrors, freezeClock, isNarrow } from './helpers';
+import { APP_ROUTES, appUrl, collectErrors, freezeClock, isNarrow, urlFor } from './helpers';
 
 test.describe('기능 흐름', () => {
   test('온보딩 4단계 → 홈 (실제 대기 시간 흐름, 시계 제어)', async ({ page }) => {
     const assertNoErrors = collectErrors(page);
     await freezeClock(page);
     await page.goto('/');
-    await expect(page).toHaveURL(/#\/interview$/);
+    await expect(page).toHaveURL(urlFor('/interview'));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('어떤 삶을 살아오셨습니까?');
 
     // 숨은 '다음' 버튼은 Tab 으로도 도달할 수 없어야 한다 (inert)
@@ -26,31 +26,31 @@ test.describe('기능 흐름', () => {
     await expect(next).toBeVisible();
     await next.click();
 
-    await expect(page).toHaveURL(/#\/analyzing$/);
+    await expect(page).toHaveURL(urlFor('/analyzing'));
     await expect(page.getByRole('progressbar')).toBeVisible();
     await page.clock.runFor(15_000);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(/완료되었습니다/);
     await expect(page.getByText('경험자산 카드 6장이 만들어졌습니다', { exact: true })).toBeVisible();
     await page.getByRole('link', { name: '다음' }).click();
 
-    await expect(page).toHaveURL(/#\/cluster$/);
+    await expect(page).toHaveURL(urlFor('/cluster'));
     // 화면이 그려져 대기 타이머가 등록된 뒤에 시계를 진행한다 (주소만 바뀐 시점에는 아직 등록 전일 수 있음)
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('지역 경험자형');
     await page.clock.runFor(5_000);
     await page.getByRole('link', { name: '다음' }).click();
 
-    await expect(page).toHaveURL(/#\/profile$/);
+    await expect(page).toHaveURL(urlFor('/profile'));
     await expect(page.getByRole('heading', { name: '김순자' })).toBeVisible();
     await page.clock.runFor(3_000);
     await page.getByRole('link', { name: '다음' }).click();
 
-    await expect(page).toHaveURL(/#\/home$/);
+    await expect(page).toHaveURL(urlFor('/home'));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('김순자 님은 지역 경험자형입니다');
     assertNoErrors();
   });
 
   test('숨은 건너뛰기: S 키 / 더블클릭', async ({ page }) => {
-    await page.goto('/#/interview');
+    await page.goto(appUrl('/interview'));
     await page.keyboard.press('s');
     await page.getByRole('link', { name: '다음' }).click();
     await page.locator('body').dblclick({ position: { x: 5, y: 5 } });
@@ -60,7 +60,7 @@ test.describe('기능 흐름', () => {
   test('모든 주소는 새로고침해도 그대로 열린다 (HashRouter)', async ({ page }) => {
     const assertNoErrors = collectErrors(page);
     for (const route of APP_ROUTES) {
-      await page.goto(`/#${route.path}`);
+      await page.goto(appUrl(route.path));
       await page.reload();
       await expect(page.getByRole('heading', { level: 1 })).toContainText(route.heading);
       await expect(page).toHaveTitle(/ALL FOR ONE/);
@@ -69,12 +69,12 @@ test.describe('기능 흐름', () => {
   });
 
   test('메뉴 이동 · 뒤로가기 · 제목으로 포커스 이동', async ({ page }) => {
-    await page.goto('/#/home');
+    await page.goto(appUrl('/home'));
     const menuName = isNarrow(page) ? '하단 메뉴' : '주 메뉴';
     const menu = page.getByRole('navigation', { name: menuName });
 
     await menu.getByRole('link', { name: '랭킹' }).click();
-    await expect(page).toHaveURL(/#\/ranking$/);
+    await expect(page).toHaveURL(urlFor('/ranking'));
     await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
     await expect(menu.getByRole('link', { name: '랭킹' })).toHaveAttribute('aria-current', 'page');
 
@@ -82,13 +82,13 @@ test.describe('기능 흐름', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('나만의 이야기 만들기');
 
     await page.goBack();
-    await expect(page).toHaveURL(/#\/ranking$/);
+    await expect(page).toHaveURL(urlFor('/ranking'));
     await page.getByRole('link', { name: '홈으로 돌아가기' }).click();
-    await expect(page).toHaveURL(/#\/home$/);
+    await expect(page).toHaveURL(urlFor('/home'));
   });
 
   test('화면 폭에 따라 상단 메뉴 / 하단 내비게이션 전환', async ({ page }) => {
-    await page.goto('/#/home');
+    await page.goto(appUrl('/home'));
     const top = page.getByRole('navigation', { name: '주 메뉴' });
     const bottom = page.getByRole('navigation', { name: '하단 메뉴' });
     if (isNarrow(page)) {
@@ -113,7 +113,7 @@ test.describe('기능 흐름', () => {
 
   test('이야기 만들기: 형식 선택 · 생성 · 프로토타입 안내', async ({ page }) => {
     await freezeClock(page);
-    await page.goto('/#/story');
+    await page.goto(appUrl('/story'));
     await page.getByRole('button', { name: '에세이' }).click();
     await expect(page.getByRole('button', { name: '에세이' })).toHaveAttribute('aria-pressed', 'true');
 
@@ -143,10 +143,10 @@ test.describe('기능 흐름', () => {
 
   test('이미지를 불러오지 못해도 화면이 깨지지 않는다', async ({ page }) => {
     await page.route(/\.png$/, (route) => route.abort());
-    await page.goto('/#/cluster');
+    await page.goto(appUrl('/cluster'));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('지역 경험자형');
     await expect(page.locator('img')).toHaveCount(0);
-    await page.goto('/#/interview');
+    await page.goto(appUrl('/interview'));
     await expect(page.locator('svg[aria-hidden="true"]').first()).toBeVisible(); // 기본 로봇 그림
   });
 });

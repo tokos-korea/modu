@@ -114,6 +114,10 @@ Cloudflare 대시보드 → Workers & Pages → Create → Pages → Connect to 
 | 환경 변수 | 필요 없음 (`.env.cloudflare`에 포함) |
 
 - 보안 헤더 · 캐시 설정은 `public/_headers`에 있습니다 (Cloudflare에서만 적용).
+- 배포된 사이트 브라우저 테스트 (PowerShell):
+  ```powershell
+  $env:E2E_BASE_URL="https://modu-cf0.pages.dev"; $env:E2E_ROUTER_MODE="browser"; npx playwright test
+  ```
 - Cloudflare에 배포해도 GitHub Pages(main)의 기존 사이트에는 영향이 없습니다.
 
 ## 관련 문서

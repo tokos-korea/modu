@@ -43,3 +43,20 @@ export async function freezeClock(page: Page): Promise<void> {
   await page.clock.install({ time: start });
   await page.clock.pauseAt(new Date(start.getTime() + 1_000));
 }
+
+/**
+ * 테스트 대상의 라우터 방식. hash(기본, GitHub Pages · npm run build) | browser(Cloudflare · npm run build:cloudflare)
+ * 예) E2E_ROUTER_MODE=browser E2E_BASE_URL=https://modu-cf0.pages.dev npx playwright test
+ */
+export const ROUTER_MODE = process.env.E2E_ROUTER_MODE === 'browser' ? 'browser' : 'hash';
+
+/** 화면 경로('/home')를 실제 접속 주소로 바꾼다 */
+export function appUrl(path: string): string {
+  return ROUTER_MODE === 'browser' ? path : `/#${path}`;
+}
+
+/** 현재 주소가 해당 화면인지 확인하는 정규식 */
+export function urlFor(path: string): RegExp {
+  // 화면 경로는 영문 소문자와 '/' 뿐이라 정규식 특수문자 처리가 필요 없다
+  return ROUTER_MODE === 'browser' ? new RegExp(`${path}$`) : new RegExp(`#${path}$`);
+}
