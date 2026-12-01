@@ -1,0 +1,41 @@
+/* ══════════════════════════════════════════
+   디자인 토큰 — 원본 index.html 의 :root 를 그대로 옮김.
+   값 변경 시 DESIGN.md 의 표도 함께 갱신할 것.
+   ══════════════════════════════════════════ */
+:root {
+  --ink: #131c18;
+  --pine: #26418f;
+  --pine-deep: #16234d;
+  --moss: #3d6bd6;
+  --gold: #f0b03c;
+  --gold-soft: #f7cb6e;
+  --gold-hi: #ffd37a;
+  --emerald: #35a77c;
+  --violet: #6e5ae0;
+  --paper: #fbfaf7;
+  --surface: #ffffff;
+  --mist: #e4e6e0;
+  --mist-2: #f0f1ec;
+
+  /* 접근성(대비 4.5:1 이상) 보정 — 원본: --muted #6B7269, --muted-2 #969C92 */
+  --muted: #5f665d;
+  --muted-2: #676e65;
+
+  /* 글자 전용 색 — 밝은 배경 위 글자에서 대비 4.5:1 확보용.
+     채움·선·그라데이션에는 원래 --moss / --gold 를 그대로 사용한다. */
+  --moss-ink: #3461c8;
+  --gold-ink: #8f5d08;
+
+  --r-s: 8px;
+  --r-m: 14px;
+  --r-l: 22px;
+
+  --sans: 'Pretendard', 'Pretendard Variable', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+    'Malgun Gothic', sans-serif;
+  --serif: 'Gowun Batang', 'Nanum Myeongjo', serif;
+
+  /* 레이아웃 */
+  --bp-mobile-nav: 900px; /* 참고용: 미디어쿼리는 변수를 쓸 수 없어 숫자를 직접 적는다 */
+  --bottom-nav-h: 68px;
+  --touch-min: 48px;
+}

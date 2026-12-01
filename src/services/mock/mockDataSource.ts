@@ -1,0 +1,44 @@
+import { TIMINGS } from '../../config/timings';
+import { MOCK_ONBOARDING } from '../../data/mock/onboarding';
+import { MOCK_MISSIONS, MOCK_TEAM_PROJECTS } from '../../data/mock/opportunities';
+import { MOCK_RANKING } from '../../data/mock/ranking';
+import { MOCK_STORY_RESULT } from '../../data/mock/story';
+import { MOCK_USER } from '../../data/mock/user';
+import type { DataSource } from '../dataSource';
+
+function abortError(): DOMException {
+  return new DOMException('요청이 취소되었습니다.', 'AbortError');
+}
+
+/** 지정 시간 뒤 값을 돌려주는 가짜 지연. signal 이 취소되면 타이머를 정리하고 reject 한다. */
+function delay<T>(ms: number, value: T, signal?: AbortSignal): Promise<T> {
+  return new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(abortError());
+      return;
+    }
+    const timer = setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort);
+      resolve(value);
+    }, ms);
+    function onAbort() {
+      clearTimeout(timer);
+      reject(abortError());
+    }
+    signal?.addEventListener('abort', onAbort, { once: true });
+  });
+}
+
+/**
+ * 시연용 데이터 소스. 조회 계열은 즉시 응답해 원본과 같은 화면 전환 속도를 유지하고,
+ * 이야기 생성만 원본과 같은 3.4초 지연을 흉내 낸다.
+ */
+export const mockDataSource: DataSource = {
+  getCurrentUser: () => Promise.resolve(MOCK_USER),
+  getOnboarding: () => Promise.resolve(MOCK_ONBOARDING),
+  getMissions: () => Promise.resolve(MOCK_MISSIONS),
+  getTeamProjects: () => Promise.resolve(MOCK_TEAM_PROJECTS),
+  getRanking: () => Promise.resolve(MOCK_RANKING),
+  // 알려진 한계: request.format / request.text 를 반영하지 않는다 (PROGRESS.md 참고)
+  generateStory: (_request, signal) => delay(TIMINGS.storyGenerateMs, MOCK_STORY_RESULT, signal),
+};

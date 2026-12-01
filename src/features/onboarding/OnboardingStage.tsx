@@ -1,0 +1,54 @@
+import type { ReactNode } from 'react';
+import { ONBOARDING_FLOW, SITE_NAME, type AppPath } from '../../config/routes';
+import { ButtonLink } from '../../components/ui/Button';
+import { cx } from '../../lib/cx';
+import styles from './OnboardingStage.module.css';
+
+interface OnboardingStageProps {
+  /** 1부터 시작하는 현재 단계 */
+  step: number;
+  footer?: ReactNode;
+  children: ReactNode;
+}
+
+/** 온보딩 화면 공통 틀: 브랜드 표기 + 진행 점 + 본문 + 하단 안내 */
+export function OnboardingStage({ step, footer, children }: OnboardingStageProps) {
+  const total = ONBOARDING_FLOW.length;
+  return (
+    <div className={styles.stage}>
+      <div className={styles.brandmark} aria-hidden="true">
+        {SITE_NAME}
+      </div>
+      <div
+        className={styles.steps}
+        role="img"
+        aria-label={`전체 ${total}단계 중 ${step}단계`}
+      >
+        {ONBOARDING_FLOW.map((path, index) => (
+          <i key={path} className={cx(index < step && styles.on)} />
+        ))}
+      </div>
+      {children}
+      {footer && <p className={styles.stageFoot}>{footer}</p>}
+    </div>
+  );
+}
+
+interface NextLinkProps {
+  to: AppPath;
+  /** false 면 보이지 않고, 키보드·화면 읽기 프로그램에서도 건너뛴다 */
+  visible: boolean;
+  compact?: boolean;
+  label?: string;
+}
+
+/** 일정 시간 뒤 나타나는 '다음' 버튼 */
+export function NextLink({ to, visible, compact = false, label = '다음' }: NextLinkProps) {
+  return (
+    <div className={cx(styles.next, compact && styles.compact, visible && styles.show)} inert={!visible}>
+      <ButtonLink to={to} variant="lg">
+        {label}
+      </ButtonLink>
+    </div>
+  );
+}

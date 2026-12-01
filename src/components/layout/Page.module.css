@@ -1,0 +1,57 @@
+/* 메인 앱 서브 페이지 공통 (원본 .wrap / .back / .page-hd / .tip) */
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 34px 28px 90px;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: normal;
+  color: var(--muted);
+  margin-bottom: 22px;
+  padding: 8px 14px 8px 10px;
+  /* 크기는 원본 그대로, 터치 영역은 .hit-area 로 48px 확보 */
+  border-radius: 999px;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.back:hover {
+  background: var(--mist-2);
+  color: var(--ink);
+}
+.header {
+  margin-bottom: 26px;
+}
+.header h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.625rem, 4vw, 2.25rem);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.header p {
+  font-size: 0.9063rem;
+  color: var(--muted);
+  max-width: 60ch;
+}
+.tip {
+  margin-top: 22px;
+  font-size: 0.8rem;
+  color: var(--muted-2);
+  background: var(--mist-2);
+  border-radius: var(--r-m);
+  padding: 14px 18px;
+  max-width: 820px;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    /* 하단 내비게이션 높이만큼 본문 아래 여백 확보 */
+    padding: 26px 18px calc(70px + var(--bottom-nav-h) + env(safe-area-inset-bottom));
+  }
+}

@@ -1,0 +1,125 @@
+/* 개인 미션 · 팀 프로젝트 상세 카드 (원본 .cards / .card / .meta / .chips / .roster) */
+.list {
+  display: grid;
+  gap: 16px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--mist);
+  border-radius: var(--r-l);
+  padding: 26px 28px;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.main {
+  flex: 1;
+  min-width: 260px;
+}
+.org {
+  font-size: 0.7813rem;
+  color: var(--moss-ink);
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+.card h2 {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  margin-bottom: 9px;
+  line-height: 1.4;
+}
+.description {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.72;
+  margin-bottom: 14px;
+  max-width: 66ch;
+}
+.meta {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: var(--muted-2);
+}
+.meta b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.chip {
+  font-size: 0.75rem;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--mist-2);
+  color: var(--muted);
+}
+.chipOn {
+  background: rgba(61, 107, 214, 0.12);
+  color: var(--moss-ink);
+  font-weight: 600;
+}
+.side {
+  width: 172px;
+  flex-shrink: 0;
+  text-align: center;
+  border-left: 1px solid var(--mist-2);
+  padding-left: 24px;
+}
+.big {
+  font-size: 1.875rem;
+  font-weight: 800;
+  color: var(--moss-ink);
+  line-height: 1.1;
+}
+.label {
+  font-size: 0.75rem;
+  color: var(--muted-2);
+  margin-bottom: 20px;
+}
+
+/* 원본의 gap:-6px 는 잘못된 값이라 무시되었고, 실제 겹침은 margin-right 로 표현됨 → 그대로 유지 */
+.roster {
+  display: flex;
+  margin-top: 16px;
+}
+.face {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--mist-2);
+  border: 2px solid var(--surface);
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--pine);
+  margin-right: -8px;
+}
+.faceEmpty {
+  background: var(--surface);
+  border: 2px dashed var(--mist);
+  color: var(--muted-2);
+}
+
+@media (max-width: 900px) {
+  /* 좁은 화면(320px 등)에서 가로 스크롤이 생기던 원본 문제 수정 — 390px 이상에서는 모양 동일 */
+  .main {
+    min-width: 0;
+    flex-basis: 100%;
+  }
+  .side {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--mist-2);
+    padding-left: 0;
+    padding-top: 20px;
+    text-align: left;
+  }
+}

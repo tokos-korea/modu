@@ -1,0 +1,23 @@
+# 의존성 / 빌드
+node_modules/
+dist/
+*.tsbuildinfo
+
+# 테스트 산출물
+test-results/
+playwright-report/
+tests/e2e/__output__/
+
+# 환경 변수 (예시 파일 .env.example 만 커밋)
+.env
+.env.*
+!.env.example
+!.env.cloudflare
+
+# 에디터 / OS
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
