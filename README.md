@@ -24,7 +24,7 @@
 
 - React 19 · TypeScript (strict) · Vite 8
 - React Router 8 (기본: HashRouter)
-- CSS Modules + CSS 변수(디자인 토큰) — 디자인 규칙은 [DESIGN.md](DESIGN.md)
+- CSS Modules + CSS 변수(디자인 토큰), Stitch 시안 기반 — 디자인 규칙은 [DESIGN.md](DESIGN.md)
 - 테스트: Vitest + Testing Library, Playwright (Chromium · Microsoft Edge) + axe-core
 - 상태 관리 라이브러리 없음 (필요해질 때 도입)
 
@@ -75,7 +75,8 @@ npm run dev
 ```
 modu/
 ├─ index.html              앱 진입 HTML (글꼴 · 메타 태그)
-├─ legacy/index.html       ★ 원본 프로토타입 (수정 금지 · 디자인 비교 기준)
+├─ legacy/index.html       ★ 원본 프로토타입 (수정 금지 · 기록용)
+├─ design/                 Stitch 디자인 시안 (현재 디자인의 기준)
 ├─ image/                  ★ 원본 이미지 (한글 파일명 · 보존)
 ├─ src/
 │  ├─ main.tsx             앱 시작점
@@ -89,8 +90,7 @@ modu/
 │  ├─ config/              시간 · 경로 · 이미지 · 환경 설정
 │  ├─ styles/              디자인 토큰 · 전역 스타일
 │  └─ assets/images/       앱에서 쓰는 이미지 (원본을 영문 이름으로 복사)
-├─ tests/e2e/              Playwright 브라우저 테스트 (기능 · 접근성 · 반응형 · 원본 대비 디자인)
-└─ scripts/                보조 스크립트 (원본 비교용 정적 서버)
+├─ tests/e2e/              Playwright 브라우저 테스트 (기능 · 접근성 · 반응형 · 디자인 회귀)
 ```
 
 ## 배포

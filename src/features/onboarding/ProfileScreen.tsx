@@ -1,6 +1,7 @@
 import { PATHS } from '../../config/routes';
 import { TIMINGS } from '../../config/timings';
 import { useDelayedReveal } from '../../hooks/useDelayedReveal';
+import { Icon } from '../../components/ui/Icon';
 import { formatNumber } from '../../lib/format';
 import { useOnboardingData } from '../../app/routeData';
 import { NextLink, OnboardingStage } from './OnboardingStage';
@@ -21,7 +22,7 @@ export function ProfileScreen() {
   return (
     <OnboardingStage step={4}>
       <h1 className={styles.doneBadge} tabIndex={-1}>
-        <span aria-hidden="true">✓</span> AI 프로필 작성이 완료되었습니다
+        <Icon name="check" size={18} /> AI 프로필 작성이 완료되었습니다
       </h1>
 
       <section className={styles.profile} aria-label={`${user.name} 님의 AI 프로필`}>

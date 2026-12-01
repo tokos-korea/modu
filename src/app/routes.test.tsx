@@ -17,9 +17,17 @@ describe('라우팅 · 화면 통합', () => {
     renderRoute('/home');
     const h1 = await screen.findByRole('heading', { level: 1 });
     expect(h1).toHaveTextContent('김순자 님은 지역 경험자형입니다');
-    expect(screen.getByText('경북 안동 45년 · 상업 28년 · 육아·돌봄 30년 — 경험자산 카드 6장')).toBeInTheDocument();
-    expect(screen.getByText('AI가 회원님의 경험에 맞춰 고른 4건')).toBeInTheDocument();
-    expect(screen.getByText('같은 경험군끼리 팀으로 수행하는 3건')).toBeInTheDocument();
+    expect(screen.getByText(/경북 안동 45년 · 상업 28년 · 육아·돌봄 30년/)).toBeInTheDocument();
+    expect(screen.getByText('경험자산 카드 6장')).toBeInTheDocument();
+    // 요약 패널: 개수 배지와 목록 수가 데이터와 일치
+    const missionPanel = screen.getByRole('region', { name: '개인 미션' });
+    expect(within(missionPanel).getByText('4건')).toBeInTheDocument();
+    expect(within(missionPanel).getAllByRole('listitem')).toHaveLength(4);
+    const teamPanel = screen.getByRole('region', { name: '팀 프로젝트' });
+    expect(within(teamPanel).getByText('3건')).toBeInTheDocument();
+    expect(within(teamPanel).getAllByRole('listitem')).toHaveLength(3);
+    // 남은 자리 배지는 기존 데이터(openSlots)에서 계산: 3 · 2 · 3
+    expect(within(teamPanel).getAllByText(/^\d자리 남음$/).map((el) => el.textContent)).toEqual(['3자리 남음', '2자리 남음', '3자리 남음']);
 
     const mainMenu = screen.getByRole('navigation', { name: '주 메뉴' });
     expect(within(mainMenu).getAllByRole('link')).toHaveLength(5);

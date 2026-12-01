@@ -14,7 +14,7 @@ export function ErrorPage() {
       <h1 style={{ fontSize: '1.5rem', marginBottom: 12 }}>
         {notFound ? '페이지를 찾을 수 없습니다' : '일시적인 문제가 발생했습니다'}
       </h1>
-      <p style={{ color: 'var(--muted)', marginBottom: 28 }}>잠시 후 다시 시도하시거나 처음 화면으로 돌아가 주세요.</p>
+      <p style={{ color: 'var(--text-variant)', marginBottom: 28 }}>잠시 후 다시 시도하시거나 처음 화면으로 돌아가 주세요.</p>
       <ButtonLink to={PATHS.interview} variant="lg">
         처음으로
       </ButtonLink>

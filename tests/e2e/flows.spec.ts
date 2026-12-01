@@ -83,7 +83,7 @@ test.describe('기능 흐름', () => {
 
     await page.goBack();
     await expect(page).toHaveURL(/#\/ranking$/);
-    await page.getByRole('link', { name: '홈으로' }).click();
+    await page.getByRole('link', { name: '홈으로 돌아가기' }).click();
     await expect(page).toHaveURL(/#\/home$/);
   });
 

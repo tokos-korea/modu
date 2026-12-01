@@ -1,52 +1,91 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useCurrentUser, useHomeData } from '../../app/routeData';
 import { PageContainer } from '../../components/layout/Page';
 import { ButtonLink } from '../../components/ui/Button';
 import { FallbackImage } from '../../components/ui/FallbackImage';
+import { Icon } from '../../components/ui/Icon';
 import { IMAGES } from '../../config/assets';
-import { PATHS, type AppPath } from '../../config/routes';
 import { HIGH_FIT_THRESHOLD } from '../../config/display';
-import { formatNumber } from '../../lib/format';
+import { PATHS, type AppPath } from '../../config/routes';
 import { cx } from '../../lib/cx';
-import type { Opportunity } from '../../types/domain';
+import { formatNumber } from '../../lib/format';
+import { teamFillPercent } from '../../lib/team';
+import type { Mission, TeamProject } from '../../types/domain';
 import styles from './HomePage.module.css';
 
-interface SummaryPanelProps {
+interface PanelProps {
   title: string;
   subtitle: string;
   to: AppPath;
-  items: Opportunity[];
+  count: number;
+  children: ReactNode;
 }
 
-/** 홈의 개인 미션 / 팀 프로젝트 요약 패널 */
-function SummaryPanel({ title, subtitle, to, items }: SummaryPanelProps) {
+/** 홈 요약 패널 (개인 미션 / 팀 프로젝트) */
+function Panel({ title, subtitle, to, count, children }: PanelProps) {
   return (
     <section className={styles.panel} aria-label={title}>
       <div className={styles.panelHead}>
-        <h2>{title}</h2>
-        <Link to={to} className="hit-area" aria-label={`${title} 자세히 보기`}>
-          자세히 보기
+        <div>
+          <h2>
+            {title} <span className={styles.count}>{count}건</span>
+          </h2>
+          <p>{subtitle}</p>
+        </div>
+        <Link to={to} className={`${styles.more} hit-area`} aria-label={`${title} 전체보기`}>
+          전체보기 <Icon name="chevronRight" size={16} />
         </Link>
       </div>
-      <p className={styles.panelSub}>{subtitle}</p>
-      <ul>
-        {items.map((item) => (
-          <li key={item.id} className={styles.item}>
-            <div className={cx(styles.fit, item.fitScore >= HIGH_FIT_THRESHOLD && styles.fitHigh)}>
-              <span className="sr-only">적합도 </span>
-              {item.fitScore}%
-            </div>
-            <div className={styles.itemBody}>
-              <h3>{item.title}</h3>
-              <p>
-                {item.organization} · {item.summary}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <ul className={styles.items}>{children}</ul>
     </section>
   );
+}
+
+function MissionItem({ mission }: { mission: Mission }) {
+  return (
+    <li className={styles.item}>
+      <div className={cx(styles.fit, mission.fitScore >= HIGH_FIT_THRESHOLD && styles.fitHigh)}>
+        <span className="sr-only">적합도 </span>
+        <b>{mission.fitScore}%</b>
+        <small aria-hidden="true">일치</small>
+      </div>
+      <div className={styles.itemBody}>
+        <h3>{mission.title}</h3>
+        <p>
+          {mission.organization} · {mission.summary}
+        </p>
+      </div>
+    </li>
+  );
+}
+
+function TeamItem({ team }: { team: TeamProject }) {
+  const percent = teamFillPercent(team);
+  return (
+    <li className={cx(styles.item, styles.teamItem)}>
+      <div className={styles.badges}>
+        <span className={cx(styles.badge, team.fitScore >= HIGH_FIT_THRESHOLD ? styles.badgeStrong : styles.badgeSoft)}>
+          <span className="sr-only">적합도 </span>
+          {team.fitScore}% 적합
+        </span>
+        <span className={cx(styles.badge, styles.badgeGold)}>{team.openSlots}자리 남음</span>
+      </div>
+      <h3>{team.title}</h3>
+      <p>
+        {team.organization} · {team.summary}
+      </p>
+      <span className={styles.teamBar} aria-hidden="true">
+        <i style={{ width: `${percent}%` }} />
+      </span>
+    </li>
+  );
+}
+
+function weeklyChangeText(change: number): string {
+  if (change > 0) return `지난주보다 ${change}계단 올랐습니다`;
+  if (change < 0) return `지난주보다 ${Math.abs(change)}계단 내려갔습니다`;
+  return '지난주와 순위가 같습니다';
 }
 
 export function HomePage() {
@@ -58,26 +97,30 @@ export function HomePage() {
     <PageContainer>
       <section className={styles.hero}>
         <FallbackImage src={IMAGES.homeHero} alt="" className={styles.heroImg} />
-        <div className={styles.heroOverlay} aria-hidden="true" />
-        <div>
+        <div className={styles.heroShade} aria-hidden="true" />
+        <div className={styles.heroText}>
           <h1 tabIndex={-1}>
             {user.name} 님은 <span>{user.clusterName}</span>입니다
           </h1>
           <p>
-            {user.highlights.join(' · ')} — 경험자산 카드 {user.assets.length}장
+            {user.highlights.join(' · ')}
+            <span className={styles.divider} aria-hidden="true">
+              |
+            </span>
+            <strong>경험자산 카드 {user.assets.length}장</strong>
           </p>
         </div>
         <dl className={styles.scores}>
           <div className={styles.score}>
-            <dt>Experience Score</dt>
+            <dt>경험 점수</dt>
             <dd>
               {formatNumber(user.experienceScore)}
               <small>점</small>
             </dd>
           </div>
           <div className={styles.score}>
-            <dt>Trust Score</dt>
-            <dd>
+            <dt>신뢰 지수</dt>
+            <dd className={styles.scoreGold}>
               {user.trustScore}
               <small>%</small>
             </dd>
@@ -86,64 +129,61 @@ export function HomePage() {
       </section>
 
       <div className={styles.grid}>
-        <SummaryPanel
+        <Panel
           title="개인 미션"
-          subtitle={`AI가 회원님의 경험에 맞춰 고른 ${missions.length}건`}
+          subtitle="AI가 회원님의 경험에 맞춰 고른 맞춤 미션"
           to={PATHS.missions}
-          items={missions}
-        />
-        <SummaryPanel
-          title="팀 프로젝트"
-          subtitle={`같은 경험군끼리 팀으로 수행하는 ${teams.length}건`}
-          to={PATHS.teams}
-          items={teams}
-        />
+          count={missions.length}
+        >
+          {missions.map((mission) => (
+            <MissionItem key={mission.id} mission={mission} />
+          ))}
+        </Panel>
+        <Panel title="팀 프로젝트" subtitle="같은 경험군끼리 팀으로 수행하는 프로젝트" to={PATHS.teams} count={teams.length}>
+          {teams.map((team) => (
+            <TeamItem key={team.id} team={team} />
+          ))}
+        </Panel>
       </div>
 
       <div className={styles.duo}>
         <section className={styles.story}>
           <div>
-            <h2>
-              나만의 이야기
-              <br />
-              만들러 가기
-            </h2>
+            <h2>나만의 이야기 만들러 가기</h2>
             <p>
-              45년을 살아온 이야기를 AI가 인터뷰 원고, 에세이, 영상 대본, 교육 자료로 정리해 드립니다. 글을 쓸 줄
-              몰라도 괜찮습니다.
+              45년을 살아온 이야기를 AI가 인터뷰 원고, 에세이, 영상 대본, 교육 자료로 정리해 드립니다.{' '}
+              <strong>글을 쓸 줄 몰라도 괜찮습니다.</strong>
             </p>
           </div>
           <ButtonLink to={PATHS.story} variant="gold" aria-label="나만의 이야기 만들기 시작하기">
+            <Icon name="edit" size={18} />
             시작하기
           </ButtonLink>
         </section>
 
         <section className={styles.rankbox} aria-label="나의 랭킹">
-          <div className={styles.panelHead}>
-            <h2>나의 랭킹</h2>
+          <div className={styles.rankHead}>
+            <div>
+              <h2>나의 랭킹</h2>
+              <p>{ranking.clusterName} 군집 기준</p>
+            </div>
+            <Icon name="trophy" size={22} className={styles.trophy} />
           </div>
-          <p className={styles.panelSub}>{ranking.clusterName} 군집 기준</p>
           {myIndex >= 0 && (
             <div className={styles.myrank}>
               <b>
                 {myIndex + 1}
                 <small>위</small>
               </b>
-              <p>
-                전체 {formatNumber(ranking.totalMembers)}명 중
-                <br />
-                <em>
-                  {ranking.weeklyChange > 0
-                    ? `지난주보다 ${ranking.weeklyChange}계단 올랐습니다`
-                    : ranking.weeklyChange < 0
-                      ? `지난주보다 ${Math.abs(ranking.weeklyChange)}계단 내려갔습니다`
-                      : '지난주와 순위가 같습니다'}
-                </em>
+              <p>전체 {formatNumber(ranking.totalMembers)}명 중</p>
+              <p className={styles.trend}>
+                <Icon name="trendUp" size={16} />
+                {weeklyChangeText(ranking.weeklyChange)}
               </p>
             </div>
           )}
           <ButtonLink to={PATHS.ranking} variant="line">
-            나의 랭킹 보기
+            나의 랭킹 보기 <Icon name="arrowRight" size={18} />
           </ButtonLink>
         </section>
       </div>

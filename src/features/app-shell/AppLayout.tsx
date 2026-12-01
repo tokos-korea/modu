@@ -1,11 +1,12 @@
 import type { MouseEvent } from 'react';
-import { NavLink, Outlet } from 'react-router';
+import { Link, NavLink, Outlet } from 'react-router';
 import { useCurrentUser } from '../../app/routeData';
-import { SITE_NAME } from '../../config/routes';
+import { Icon } from '../../components/ui/Icon';
+import { PATHS, SITE_NAME } from '../../config/routes';
 import { NAV_ITEMS } from './navItems';
 import styles from './AppLayout.module.css';
 
-/** 메인 앱 공통 틀: 상단 메뉴(PC) + 본문 + 하단 내비게이션(모바일·태블릿 세로) */
+/** 메인 앱 공통 틀: 상단 헤더(PC 메뉴) + 본문 + 하단 내비게이션(모바일·태블릿 세로) */
 export function AppLayout() {
   const user = useCurrentUser();
 
@@ -15,28 +16,38 @@ export function AppLayout() {
         본문 바로가기
       </a>
 
-      <header className={styles.nav}>
-        <div className={styles.navIn}>
-          <div className={styles.logo}>{SITE_NAME}</div>
+      <header className={styles.header}>
+        <div className={styles.headerIn}>
+          <Link to={PATHS.home} className={styles.brand}>
+            <span className={styles.brandMark}>
+              <Icon name="groups" size={20} />
+            </span>
+            <span className={styles.brandText}>
+              <strong>{SITE_NAME}</strong>
+              <small>모두를 위한 경험 연결</small>
+            </span>
+          </Link>
+
           <nav className={styles.menu} aria-label="주 메뉴">
             {NAV_ITEMS.map((item) => (
-              <NavLink key={item.to} to={item.to} className="hit-area">
+              <NavLink key={item.to} to={item.to}>
                 {item.label}
               </NavLink>
             ))}
           </nav>
+
           <div className={styles.me}>
-            <div className={styles.avatar} aria-hidden="true">
-              {user.initial}
-            </div>
-            <div className={styles.meText}>
-              {user.name} 님<em>내 정보</em>
-            </div>
+            <span className={styles.meText}>
+              {user.name} 님 <span>· 내 정보</span>
+            </span>
+            <span className={styles.avatar} aria-hidden="true">
+              <Icon name="user" size={18} />
+            </span>
           </div>
         </div>
       </header>
 
-      <main id="main" tabIndex={-1}>
+      <main id="main" tabIndex={-1} className={styles.main}>
         <Outlet />
       </main>
 
@@ -45,7 +56,7 @@ export function AppLayout() {
           {NAV_ITEMS.map((item) => (
             <li key={item.to}>
               <NavLink to={item.to} aria-label={item.label}>
-                {item.icon}
+                <Icon name={item.icon} size={24} />
                 <span aria-hidden="true">{item.shortLabel}</span>
               </NavLink>
             </li>

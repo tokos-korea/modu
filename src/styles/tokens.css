@@ -1,41 +1,60 @@
 /* ══════════════════════════════════════════
-   디자인 토큰 — 원본 index.html 의 :root 를 그대로 옮김.
+   디자인 토큰 — Stitch 디자인(2026-12) 기준.
    값 변경 시 DESIGN.md 의 표도 함께 갱신할 것.
    ══════════════════════════════════════════ */
 :root {
-  --ink: #131c18;
-  --pine: #26418f;
-  --pine-deep: #16234d;
-  --moss: #3d6bd6;
-  --gold: #f0b03c;
-  --gold-soft: #f7cb6e;
+  /* — 브랜드 — */
+  --primary: #052978; /* 진한 남색: 로고 · 제목 · 주요 숫자 */
+  --primary-container: #26418f; /* 남색: 선택된 메뉴 · 배지 */
+  --secondary: #2558c2; /* 행동 파랑: 주요 버튼 · 링크 · 적합도 */
+  --secondary-hover: #1d47a3;
+  --primary-fixed: #dce1ff; /* 옅은 남색 배경 */
+  --primary-fixed-dim: #b5c4ff; /* 남색 위 보조 글자 */
+  --secondary-fixed: #dae2ff; /* 개수 배지 배경 */
+  --on-secondary-fixed: #001848;
+  --on-secondary-fixed-variant: #003fa3; /* 옅은 파랑 위 글자 */
+
+  /* — 강조(금색) — */
+  --gold: #fcbb46; /* 온보딩 '다음' · 점수 강조 */
   --gold-hi: #ffd37a;
-  --emerald: #35a77c;
-  --violet: #6e5ae0;
-  --paper: #fbfaf7;
-  --surface: #ffffff;
-  --mist: #e4e6e0;
-  --mist-2: #f0f1ec;
+  --gold-soft: #ffdead; /* 홈 이야기 버튼 배경 · 남색 위 강조 글자 */
+  --gold-ink: #604100; /* 금색 배경 위 글자 · 흰 배경 위 금색 글자 */
 
-  /* 접근성(대비 4.5:1 이상) 보정 — 원본: --muted #6B7269, --muted-2 #969C92 */
-  --muted: #5f665d;
-  --muted-2: #676e65;
+  /* — 면 — */
+  --bg: #f8f9ff; /* 페이지 배경 */
+  --surface: #ffffff; /* 카드 */
+  --surface-low: #eef4ff; /* 카드 안 목록 · 정보 칸 */
+  --surface-container: #e4effe;
+  --surface-high: #dfe9f8; /* 마우스 올림 · 진행 바 바탕 */
+  --border: #e2e8f0;
 
-  /* 글자 전용 색 — 밝은 배경 위 글자에서 대비 4.5:1 확보용.
-     채움·선·그라데이션에는 원래 --moss / --gold 를 그대로 사용한다. */
-  --moss-ink: #3461c8;
-  --gold-ink: #8f5d08;
+  /* — 글자 — */
+  --text: #121c27;
+  --text-variant: #444651; /* 본문 설명 */
+  --text-muted: #5b6577; /* 보조 정보 (Stitch #64748B 를 옅은 파랑 배경 대비 4.5:1 이상으로 보정) */
 
+  /* — 상태 — */
+  --success: #047857;
+  --success-bg: #d1fae5;
+  --danger: #be123c;
+  --danger-bg: #ffe4e6;
+
+  /* — 모양 — */
   --r-s: 8px;
-  --r-m: 14px;
-  --r-l: 22px;
+  --r-m: 12px;
+  --r-l: 16px;
+  --r-xl: 24px;
+  --shadow-sm: 0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-md: 0 8px 24px rgba(16, 24, 40, 0.08);
+  --shadow-header: 0 1px 8px rgba(0, 0, 0, 0.04);
 
-  --sans: 'Pretendard', 'Pretendard Variable', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+  /* — 글꼴 — */
+  --sans: 'Plus Jakarta Sans', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
     'Malgun Gothic', sans-serif;
-  --serif: 'Gowun Batang', 'Nanum Myeongjo', serif;
 
-  /* 레이아웃 */
-  --bp-mobile-nav: 900px; /* 참고용: 미디어쿼리는 변수를 쓸 수 없어 숫자를 직접 적는다 */
+  /* — 레이아웃 — */
+  --content-max: 1024px;
+  --header-h: 64px;
   --bottom-nav-h: 68px;
   --touch-min: 48px;
 }

@@ -1,10 +1,24 @@
 # PROGRESS.md — 진행 상황
 
-최종 갱신: 2026-12-01 · 브랜치 `migration/react-vite` · **GitHub Push 완료(브랜치만, main 변경 없음) · 배포 안 함 — Cloudflare Pages 배포 예정 (설정: README “Cloudflare Pages 연결 설정”)**
+최종 갱신: 2026-12-02 · 브랜치 `migration/react-vite` · **GitHub Push 완료(브랜치만, main 변경 없음) · 배포 안 함 — Cloudflare Pages 배포 예정 (설정: README “Cloudflare Pages 연결 설정”)**
 
 ## 요약
 
 단일 HTML 프로토타입(`index.html` 1,521줄)을 **React 19 + TypeScript(strict) + Vite 8 + React Router 8 + CSS Modules**로 옮겼습니다. 원본의 화면 · 문구 · 시간 연출 · 애니메이션을 유지했고, 모바일 메뉴 문제 수정과 시니어 대상 접근성 개선을 함께 했습니다. 원본 HTML과 이미지는 그대로 보존했습니다.
+
+## 2026-12-02 — Stitch 디자인 적용 (디자인만 변경)
+
+`design/stitch-reference.html`(Stitch 시안 8화면)을 기준으로 전체 화면의 디자인을 바꿨습니다. **기능 · 화면 흐름 · 데이터 · 문구는 그대로**입니다. 기준과 시안 대비 차이는 [DESIGN.md](DESIGN.md)에 있습니다.
+
+- 색상: 남색(#052978) · 파랑(#2558C2) · 금색 체계, 옅은 파랑-회색 배경 + 흰 카드 + 부드러운 그림자
+- 글꼴: Pretendard · Gowun Batang → Plus Jakarta Sans + Noto Sans KR (본문 16px)
+- 헤더(로고 아이콘 · 알약 메뉴 · 회원 칩), 하단 내비게이션 재디자인, 메뉴 전환 폭 900px → 1024px
+- 미션 · 팀 카드: 원형 적합도 게이지, 아이콘 정보 칸, 팀 충원 막대(확정/전체 인원으로 계산), 목록 요약(추천 건수 · 평균 적합도 — 데이터에서 계산)
+- 이야기 만들기: 형식 선택 알약, 큰 음성 입력 영역(여전히 연출만), 글자 수 표시(실제 입력 길이)
+- 시안에 없던 AI 인터뷰 · 랭킹 화면도 같은 디자인 언어로 정리
+- 아이콘은 인라인 SVG(아이콘 글꼴 미사용), 쓰지 않게 된 jsDelivr 글꼴 CDN은 CSP에서 제거
+- 시안의 새 기능(필터 · 정렬 · 이전 버튼 · 추천 질문 · 자동 저장)과 사실이 아닌 문구(공공 인증 · 행정안전부 · 상담 전화 · 활동비 · 마감 D-day · 푸터)는 **넣지 않았습니다**
+- 디자인 비교 테스트를 “원본 HTML 대비”에서 “새 디자인 기준 이미지 대비 회귀 검사”로 교체 (원본 비교용 정적 서버 · pixelmatch · pngjs 제거)
 
 ## 단계별 진행
 
@@ -81,19 +95,19 @@
 
 원본은 그대로 두고 `src/assets/images/`에 변환본을 추가하는 방식으로 적용할 수 있습니다.
 
-## 검증 결과 (2026-12-01, Windows 11 · Node 26.13.1)
+## 검증 결과 (2026-12-02 Stitch 디자인 적용 후, Windows 11 · Node 26.13.1)
 
 | 검사 | 결과 |
 |---|---|
 | 타입 검사 `tsc -b` (strict + noUncheckedIndexedAccess + exactOptionalPropertyTypes) | ✅ 오류 0 |
 | ESLint | ✅ 오류 0 · 경고 0 |
-| 단위 · 통합 테스트 (Vitest) | ✅ 27/27 |
-| 프로덕션 빌드 | ✅ JS 361KB (gzip 115KB), CSS 29KB (gzip 7KB) |
-| 브라우저 테스트 (Playwright) | ✅ 94/94 — 전체 검증 2회 연속 통과 |
+| 단위 · 통합 테스트 (Vitest) | ✅ 28/28 |
+| 프로덕션 빌드 | ✅ JS 369KB (gzip 약 117KB), CSS 36KB |
+| 브라우저 테스트 (Playwright) | ✅ 92/92 |
 | └ 기능 흐름 (Chromium 데스크톱 · 모바일 · 태블릿, **Microsoft Edge 158**) | ✅ 28 |
 | └ 접근성 axe WCAG 2.2 AA (9화면 × 4환경) | ✅ 36 — 위반 0 |
 | └ 반응형 (320 · 390 · 768 · 1024 · 1440px 가로 넘침 없음, 글자 크기 설정 반영) | ✅ 6 |
-| └ 원본 대비 디자인 비교 (12상태 × 데스크톱 · 모바일) | ✅ 24 — 데스크톱 차이 ≤1.6%, 모바일 ≤5.5% (DESIGN.md) |
+| └ 디자인 회귀 검사 (11상태 × 데스크톱 · 모바일, 기준 이미지 대비) | ✅ 22 |
 | 프로덕션 빌드에서 CSP · SRI 위반 / 콘솔 오류 | ✅ 없음 |
 | `npm audit` | ✅ 취약점 0 |
 | 개발 서버 `npm run dev` (Windows) | ✅ 실행 확인 |

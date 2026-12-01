@@ -17,9 +17,9 @@ export async function waitForFonts(page: Page): Promise<void> {
   });
 }
 
-/** 현재 뷰포트 폭이 모바일 하단 내비게이션 구간(≤900px)인지 */
+/** 현재 뷰포트 폭이 모바일 하단 내비게이션 구간(1024px 미만)인지 */
 export function isNarrow(page: Page): boolean {
-  return (page.viewportSize()?.width ?? 1280) <= 900;
+  return (page.viewportSize()?.width ?? 1280) < 1024;
 }
 
 export const APP_ROUTES = [

@@ -3,7 +3,7 @@ import { Link, type LinkProps } from 'react-router';
 import { cx } from '../../lib/cx';
 import styles from './Button.module.css';
 
-export type ButtonVariant = 'lg' | 'gold' | 'fill' | 'line' | 'sm' | 'smSolid';
+export type ButtonVariant = 'lg' | 'gold' | 'primary' | 'line' | 'sm' | 'smSolid';
 
 function variantClass(variant: ButtonVariant): string {
   return variant === 'smSolid' ? cx(styles.sm, styles.smSolid) : (styles[variant] ?? '');

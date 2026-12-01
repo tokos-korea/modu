@@ -1,10 +1,10 @@
 import { defineConfig, devices } from '@playwright/test';
-import { APP_URL, LEGACY_URL } from './tests/e2e/urls';
+import { APP_URL } from './tests/e2e/urls';
 
 /**
  * 실제 브라우저 테스트.
  *   - 새 앱: 프로덕션 빌드(dist)를 vite preview 로 띄워 검사 (실제 배포물과 동일)
- *   - 원본: legacy/index.html 을 정적 서버로 띄워 디자인 비교 기준으로 사용
+ *   - 디자인 회귀: tests/e2e/visual.spec.ts-snapshots/ 의 기준 이미지와 비교
  * 브라우저: Playwright Chromium + Windows 에 설치된 Microsoft Edge
  * 실행 전 `npm run build` 가 필요하다 (`npm run verify` 는 자동으로 수행).
  */
@@ -43,19 +43,16 @@ export default defineConfig({
       testMatch: /flows|a11y/,
     },
   ],
-  webServer: [
-    ...(REMOTE_URL ? [] : [{
-      command: 'npm run preview',
-      url: APP_URL,
-      reuseExistingServer: !process.env.CI,
-      timeout: 60_000,
-    }]),
-    {
-      command: 'node scripts/serve-static.mjs 4174',
-      url: `${LEGACY_URL}/legacy/index.html`,
-      reuseExistingServer: !process.env.CI,
-      timeout: 30_000,
-    },
-  ],
+  // 배포된 사이트를 검사할 때는 로컬 서버를 띄우지 않는다
+  webServer: REMOTE_URL
+    ? []
+    : [
+        {
+          command: 'npm run preview',
+          url: APP_URL,
+          reuseExistingServer: !process.env.CI,
+          timeout: 60_000,
+        },
+      ],
 });
 

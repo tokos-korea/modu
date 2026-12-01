@@ -1,88 +1,90 @@
-/* 온보딩 공통 무대 (원본 .stage / .brandmark / .stage-foot / .steps / .next) */
+/* 온보딩 공통 무대 — Stitch 디자인 기준 */
 .stage {
   min-height: 100vh;
   min-height: 100dvh;
-  background:
-    radial-gradient(88% 62% at 50% -12%, #dcedff 0%, rgba(220, 237, 255, 0) 64%),
-    radial-gradient(70% 55% at 8% 104%, #e8e4fb 0%, rgba(232, 228, 251, 0) 58%),
-    radial-gradient(60% 48% at 96% 92%, #e2e7ff 0%, rgba(226, 231, 255, 0) 62%),
-    linear-gradient(178deg, #fcfdff 0%, #f0f3f8 100%);
-  color: #16202b;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 48px 24px 84px;
+  padding: 104px 20px 88px;
   position: relative;
   text-align: center;
+  background:
+    radial-gradient(70% 45% at 50% 0%, rgba(218, 226, 255, 0.55), transparent 70%),
+    var(--bg);
+  color: var(--text);
 }
 .brandmark {
   position: absolute;
-  top: 32px;
+  top: 36px;
   left: 0;
   right: 0;
   font-size: 0.75rem;
-  letter-spacing: 0.34em;
-  color: rgba(22, 32, 43, 0.4);
-  font-weight: 600;
+  font-weight: 800;
+  letter-spacing: 0.32em;
+  color: var(--text-muted);
 }
 .stageFoot {
   position: absolute;
   bottom: 28px;
   left: 0;
   right: 0;
-  font-size: 0.75rem;
-  /* 원본 .36 → 대비 4.5:1 확보를 위해 .62 */
-  color: rgba(22, 32, 43, 0.62);
   padding: 0 16px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
 }
 
 /* — 진행 표시 — */
 .steps {
+  position: absolute;
+  top: 62px;
+  left: 0;
+  right: 0;
   display: flex;
   gap: 8px;
   justify-content: center;
-  margin-bottom: 44px;
 }
 .steps i {
-  width: 26px;
-  height: 3px;
-  border-radius: 2px;
-  background: rgba(22, 32, 43, 0.13);
+  width: 28px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--surface-high);
   transition: background 0.5s;
 }
 .steps i.on {
-  background: var(--moss);
+  background: var(--secondary);
 }
 
 /* — 다음 버튼 — */
 .next {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(12px);
   pointer-events: none;
-  margin-top: 52px;
+  margin-top: 40px;
   transition:
-    opacity 0.7s ease,
-    transform 0.7s cubic-bezier(0.2, 0.7, 0.3, 1);
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
 }
-@media (max-width: 640px) {
-  .next {
-    margin-top: 38px;
-  }
-}
-/* 1번 화면은 위 요소들이 이미 여백을 갖고 있어 간격을 줄임 */
 .compact {
   margin-top: 20px;
-}
-@media (max-width: 640px) {
-  .compact {
-    margin-top: 14px;
-  }
 }
 .show {
   opacity: 1;
   transform: none;
   pointer-events: auto;
+}
+
+@media (max-width: 640px) {
+  .stage {
+    justify-content: flex-start;
+    padding-top: 100px;
+  }
+  .next {
+    margin-top: 32px;
+  }
+  .compact {
+    margin-top: 12px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

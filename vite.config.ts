@@ -10,9 +10,9 @@ import react from '@vitejs/plugin-react';
 const CSP = [
   "default-src 'self'",
   "script-src 'self'",
-  // React의 style 속성(파형 애니메이션 시간, 진행 바 너비)과 CDN 글꼴 CSS
-  "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com",
-  "font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com",
+  // React의 style 속성(파형 애니메이션 시간, 진행 바 너비)과 Google Fonts CSS
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com",
   "img-src 'self' data:",
   "connect-src 'self'",
   "object-src 'none'",

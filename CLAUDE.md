@@ -10,10 +10,11 @@
 
 1. **GitHub Push · 배포는 저장소 소유자의 명시적 승인 없이 하지 않는다.** 커밋은 작업 브랜치에서만 한다.
 2. **보존 파일은 수정하지 않는다.**
-   - `legacy/index.html` — 원본 프로토타입. 디자인 비교 테스트의 기준.
+   - `legacy/index.html` — 원본 프로토타입(마이그레이션 전 기록).
+   - `design/stitch-reference.html` — 현재 디자인의 기준이 된 Stitch 시안.
    - `image/` — 원본 이미지(한글 파일명).
 3. **구현되지 않은 기능을 구현된 것처럼 만들지 않는다.** 가짜 결과를 보여주는 기능은 코드 주석(`⚠️`)과 [PROGRESS.md](PROGRESS.md)에 미구현으로 표시하고, 버튼은 `notifyPrototype()`(“프로토타입 화면입니다.”)을 호출한다.
-4. **기존 디자인을 임의로 바꾸지 않는다.** 바꿔야 하면 [DESIGN.md](DESIGN.md)의 “원본 대비 변경 내역”에 이유와 함께 기록한다.
+4. **디자인은 [DESIGN.md](DESIGN.md)(Stitch 기준)를 따른다.** 바꿔야 하면 DESIGN.md에 이유와 함께 기록하고 디자인 회귀 기준 이미지를 갱신한다.
 5. 작업 후 `npm run verify`(타입 검사 → 린트 → 단위 테스트 → 빌드 → 브라우저 테스트)가 통과해야 완료로 본다. 통과하지 못했거나 실행하지 못한 검사는 숨기지 말고 보고한다.
 
 ## 코드 구조 규칙
@@ -72,8 +73,8 @@
 ## 테스트 규칙
 
 - 단위·통합: `src/**/*.test.ts(x)` (Vitest + Testing Library). 시간 흐름은 가짜 타이머로 검사하고, **언마운트 후 타이머가 남지 않는지** 확인한다.
-- 브라우저: `tests/e2e/` (Playwright). `flows`(기능), `a11y`(axe), `responsive`(320~1440px), `visual`(원본 대비 픽셀 비교).
-- 디자인 비교 허용치를 넘으면 `tests/e2e/__output__/visual/` 의 diff 이미지를 확인한다. 의도한 변경이면 DESIGN.md에 기록하고 허용치를 조정한다.
+- 브라우저: `tests/e2e/` (Playwright). `flows`(기능), `a11y`(axe), `responsive`(320~1440px), `visual`(디자인 회귀: 기준 이미지와 비교).
+- 디자인 회귀 검사가 실패하면 `test-results/` 의 비교 이미지를 확인한다. 의도한 변경이면 DESIGN.md에 기록하고 `npx playwright test visual --update-snapshots` 로 기준 이미지를 갱신한다 (화면을 눈으로 확인한 뒤).
 
 ## Windows 환경 메모
 

@@ -1,272 +1,356 @@
-/* 홈 (원본 .hero / .scores / .grid / .panel / .item / .fit / .duo / .story / .rankbox / .myrank) */
+/* 홈 — Stitch 디자인 기준 */
 
-/* — 인사 배너 — */
+/* — 인사 배너 (남색) — */
 .hero {
-  background: linear-gradient(122deg, var(--pine) 0%, #3457b8 58%, #3d6bd6 100%);
-  color: #eff3ef;
-  border-radius: var(--r-l);
-  padding: 32px 34px;
-  margin-bottom: 26px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 26px;
-  flex-wrap: wrap;
   position: relative;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+  padding: 40px 36px;
+  border-radius: var(--r-l);
+  background: linear-gradient(100deg, var(--primary) 0%, var(--primary-container) 60%, #0b1b3d 100%);
+  color: #fff;
+  box-shadow: var(--shadow-md);
 }
 .heroImg {
   position: absolute;
-  inset: 0;
-  width: 100%;
+  inset: 0 0 0 auto;
+  width: 58%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 46%;
-  z-index: 0;
+  object-position: 70% 40%;
+  opacity: 0.55;
 }
-.heroOverlay {
+.heroShade {
   position: absolute;
   inset: 0;
-  z-index: 1;
-  pointer-events: none;
   background:
-    linear-gradient(
-      100deg,
-      rgba(10, 16, 36, 0.92) 0%,
-      rgba(10, 16, 36, 0.72) 30%,
-      rgba(10, 16, 36, 0.38) 52%,
-      rgba(10, 16, 36, 0.18) 70%,
-      rgba(10, 16, 36, 0.1) 100%
-    ),
-    linear-gradient(122deg, rgba(38, 65, 143, 0.55) 0%, rgba(52, 87, 184, 0.42) 58%, rgba(61, 107, 214, 0.3) 100%);
+    linear-gradient(90deg, var(--primary) 42%, rgba(5, 41, 120, 0.55) 70%, rgba(11, 27, 61, 0.65) 100%),
+    radial-gradient(40% 80% at 100% 100%, rgba(102, 145, 255, 0.18), transparent 70%);
 }
-.hero::after {
-  content: '';
-  position: absolute;
-  right: -70px;
-  top: -90px;
-  width: 290px;
-  height: 290px;
-  border-radius: 50%;
-  border: 1px solid rgba(228, 184, 96, 0.2);
-  z-index: 1;
+.heroText {
+  position: relative;
+  max-width: 600px;
 }
 .hero h1 {
-  font-family: var(--serif);
-  font-size: clamp(1.375rem, 3.4vw, 1.875rem);
-  font-weight: 700;
-  line-height: 1.35;
-  position: relative;
-  z-index: 2;
+  font-size: 2.125rem;
+  font-weight: 800;
+  line-height: 1.3;
 }
 .hero h1 span {
   color: var(--gold-soft);
+  text-decoration: underline;
+  text-decoration-color: rgba(252, 187, 70, 0.45);
+  text-underline-offset: 6px;
 }
 .hero p {
-  font-size: 0.875rem;
-  color: rgba(239, 243, 239, 0.62);
-  margin-top: 8px;
-  position: relative;
-  z-index: 2;
+  margin-top: 10px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: var(--primary-fixed-dim);
+}
+.hero p strong {
+  color: #fff;
+  font-weight: 700;
+}
+.divider {
+  display: inline-block;
+  margin: 0 10px;
+  opacity: 0.4;
 }
 .scores {
-  display: flex;
-  gap: 14px;
   position: relative;
-  z-index: 2;
+  display: flex;
+  gap: 10px;
 }
 .score {
-  background: rgba(8, 14, 34, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  min-width: 120px;
+  padding: 12px 18px;
   border-radius: var(--r-m);
-  padding: 14px 20px;
-  min-width: 112px;
-  -webkit-backdrop-filter: blur(3px);
-  backdrop-filter: blur(3px);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
 }
 .score dt {
-  display: block;
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.88);
-  margin-bottom: 4px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--primary-fixed-dim);
 }
 .score dd {
-  font-size: 1.5625rem;
+  margin-top: 2px;
+  font-size: 1.625rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #fff;
 }
 .score dd small {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.78);
-  margin-left: 3px;
+  margin-left: 2px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--primary-fixed-dim);
+}
+.scoreGold {
+  color: var(--gold);
 }
 
-/* — 그리드 — */
+/* — 미션 / 팀 패널 — */
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: 24px;
 }
 .panel {
-  background: var(--surface);
-  border: 1px solid var(--mist);
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
   border-radius: var(--r-l);
-  padding: 24px 26px 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
 }
 .panelHead {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 6px;
-}
-.panelHead h2 {
-  font-size: 1.0938rem;
-  font-weight: 700;
-}
-.panelHead a {
-  font-size: 0.8125rem;
-  color: var(--moss-ink);
-  font-weight: 600;
-}
-.panelHead a:hover {
-  text-decoration: underline;
-}
-.panelSub {
-  font-size: 0.7813rem;
-  color: var(--muted-2);
-  margin-bottom: 18px;
-}
-
-.item {
-  display: flex;
-  gap: 14px;
   align-items: flex-start;
-  padding: 15px 0;
-  border-top: 1px solid var(--mist-2);
+  gap: 12px;
+  margin-bottom: 16px;
 }
-/* 원본의 .item:first-of-type 규칙은 앞에 .panel-hd(div)가 있어 실제로 적용되지 않았다.
-   목록을 <ul><li> 로 바꾸면 적용되어 버리므로, 원본 모습 유지를 위해 옮기지 않았다. */
-.fit {
-  flex-shrink: 0;
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  background: var(--mist-2);
-  color: var(--pine);
-  display: grid;
-  place-items: center;
-  font-size: 0.8438rem;
+.panelHead h2,
+.rankHead h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.375rem;
   font-weight: 800;
 }
-.fitHigh {
-  background: rgba(61, 107, 214, 0.13);
-  color: var(--moss-ink);
+.panelHead p,
+.rankHead p {
+  margin-top: 2px;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
 }
-.itemBody {
-  flex: 1;
-  min-width: 0;
+.count {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--secondary-fixed);
+  color: var(--on-secondary-fixed);
+  font-size: 0.75rem;
+  font-weight: 700;
 }
-.itemBody h3 {
-  font-size: 0.925rem;
-  font-weight: 600;
-  margin-bottom: 4px;
-  line-height: 1.42;
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  margin-top: 4px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--secondary);
 }
-.itemBody p {
-  font-size: 0.7813rem;
-  color: var(--muted-2);
+.more:hover {
+  text-decoration: underline;
 }
 
-/* — 이야기 만들기 / 랭킹 — */
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--r-m);
+  background: var(--surface-low);
+}
+.fit {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r-m);
+  background: var(--surface);
+  color: var(--primary-container);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+}
+.fit b {
+  font-size: 1.0625rem;
+  font-weight: 800;
+}
+.fit small {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.fitHigh {
+  background: var(--secondary-fixed);
+  color: var(--secondary);
+}
+.itemBody {
+  min-width: 0;
+}
+.item h3 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.item p {
+  margin-top: 2px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.teamItem {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+.badges {
+  display: flex;
+  gap: 6px;
+}
+.badge {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.badgeStrong {
+  background: var(--secondary);
+  color: #fff;
+}
+.badgeSoft {
+  background: var(--surface-high);
+  color: var(--text-variant);
+}
+.badgeGold {
+  background: var(--gold-soft);
+  color: var(--gold-ink);
+}
+.teamBar {
+  display: block;
+  height: 5px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: var(--surface-high);
+  overflow: hidden;
+}
+.teamBar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--secondary);
+}
+
+/* — 이야기 / 랭킹 — */
 .duo {
   display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  gap: 20px;
-  margin-top: 20px;
+  grid-template-columns: 1.9fr 1fr;
+  gap: 24px;
+  margin-top: 24px;
 }
 .story {
-  background:
-    radial-gradient(80% 90% at 88% 8%, rgba(255, 211, 122, 0.22) 0%, rgba(255, 211, 122, 0) 58%),
-    linear-gradient(132deg, #5b8df7 0%, #6e5ae0 52%, #4331a8 100%);
-  color: #f4fbf7;
-  border-radius: var(--r-l);
-  padding: 32px 34px;
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
-}
-.story::after {
-  content: '';
-  position: absolute;
-  right: -40px;
-  bottom: -60px;
-  width: 200px;
-  height: 200px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(228, 184, 96, 0.16), transparent 70%);
+  padding: 36px;
+  border-radius: var(--r-l);
+  background:
+    radial-gradient(60% 90% at 95% 0%, rgba(255, 222, 173, 0.22), transparent 60%),
+    linear-gradient(120deg, #2f5fd0 0%, #3d63d8 45%, #5b4fd6 100%);
+  color: #fff;
+  box-shadow: var(--shadow-md);
 }
 .story h2 {
-  font-family: var(--serif);
-  font-size: 1.625rem;
-  font-weight: 700;
-  line-height: 1.36;
-  margin-bottom: 10px;
+  font-size: 1.875rem;
+  font-weight: 800;
+  line-height: 1.3;
 }
 .story p {
-  font-size: 0.8625rem;
-  color: rgba(255, 255, 255, 0.86);
-  line-height: 1.72;
-  max-width: 40ch;
+  margin-top: 12px;
+  max-width: 46ch;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.92);
+}
+.story p strong {
+  color: var(--gold-soft);
 }
 
 .rankbox {
-  background: var(--surface);
-  border: 1px solid var(--mist);
-  border-radius: var(--r-l);
-  padding: 24px 26px;
-}
-.myrank {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 16px;
-  padding: 16px 18px;
-  border-radius: var(--r-m);
-  background: var(--mist-2);
-  margin: 14px 0 16px;
+  padding: 24px;
+  border-radius: var(--r-l);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.rankHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.trophy {
+  color: var(--primary);
 }
 .myrank b {
-  font-size: 2.125rem;
+  font-size: 2.75rem;
   font-weight: 800;
-  color: var(--pine);
-  line-height: 1;
+  line-height: 1.1;
+  color: var(--primary);
 }
 .myrank b small {
-  font-size: 0.875rem;
-  margin-left: 1px;
+  margin-left: 2px;
+  font-size: 1.375rem;
 }
 .myrank p {
-  font-size: 0.7813rem;
-  color: var(--muted);
+  font-size: 0.9375rem;
+  color: var(--text-variant);
 }
-.myrank p em {
-  font-style: normal;
-  color: var(--moss-ink);
+.trend {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
   font-weight: 700;
+  color: var(--secondary) !important;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   .grid,
   .duo {
     grid-template-columns: 1fr;
   }
   .hero {
-    padding: 26px 22px;
+    padding: 28px 22px;
+  }
+  .hero h1 {
+    font-size: 1.75rem;
+  }
+  /* 좁은 화면에서는 구분선 대신 줄을 바꿔 "경험자산 카드"를 따로 보여 준다 */
+  .divider {
+    display: none;
+  }
+  .hero p strong {
+    display: block;
+    margin-top: 2px;
+  }
+  .heroImg {
+    width: 100%;
+    opacity: 0.35;
+  }
+  .heroShade {
+    background: linear-gradient(180deg, rgba(5, 41, 120, 0.92) 40%, rgba(5, 41, 120, 0.75) 100%);
   }
   .scores {
     width: 100%;
@@ -275,7 +359,13 @@
     flex: 1;
     min-width: 0;
   }
-  .heroImg {
-    object-position: 74% 46%;
+  .story {
+    padding: 28px 22px;
+  }
+  .story h2 {
+    font-size: 1.5rem;
+  }
+  .panel {
+    padding: 20px 16px;
   }
 }

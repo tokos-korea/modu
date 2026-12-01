@@ -16,3 +16,13 @@ describe('withSubjectParticle', () => {
     expect(withSubjectParticle('교육 자료')).toBe('교육 자료가');
   });
 });
+
+describe('teamFillPercent', () => {
+  it('확정 인원 / 전체 인원', async () => {
+    const { teamFillPercent } = await import('./team');
+    expect(teamFillPercent({ confirmedMembers: ['박', '이'], openSlots: 3 })).toBe(40);
+    expect(teamFillPercent({ confirmedMembers: ['최', '한', '정', '윤'], openSlots: 2 })).toBe(67);
+    expect(teamFillPercent({ confirmedMembers: ['서'], openSlots: 3 })).toBe(25);
+    expect(teamFillPercent({ confirmedMembers: [], openSlots: 0 })).toBe(0);
+  });
+});
