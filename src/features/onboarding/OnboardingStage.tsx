@@ -7,15 +7,17 @@ import styles from './OnboardingStage.module.css';
 interface OnboardingStageProps {
   /** 1부터 시작하는 현재 단계 */
   step: number;
+  /** true 면 위 여백을 줄여 내용을 위로 올린다 (PC에서 큰 그림 + '다음' 버튼을 한 화면에 담을 때) */
+  raised?: boolean;
   footer?: ReactNode;
   children: ReactNode;
 }
 
 /** 온보딩 화면 공통 틀: 브랜드 표기 + 진행 점 + 본문 + 하단 안내 */
-export function OnboardingStage({ step, footer, children }: OnboardingStageProps) {
+export function OnboardingStage({ step, raised = false, footer, children }: OnboardingStageProps) {
   const total = ONBOARDING_FLOW.length;
   return (
-    <div className={styles.stage}>
+    <div className={cx(styles.stage, raised && styles.raised)}>
       <div className={styles.brandmark} aria-hidden="true">
         {SITE_NAME}
       </div>

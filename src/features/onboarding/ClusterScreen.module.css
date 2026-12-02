@@ -81,8 +81,18 @@
 }
 
 /* PC: 그림과 이름 · 특징을 나란히 두고, 그림 크기를 화면 높이에 맞춰
-   카드 · 동일 군집 비율 · 안내 문구 · '다음' 버튼이 한 화면에 들어가도록 (430px = 그림 외 세로 공간) */
+   카드 · 동일 군집 비율 · 안내 문구 · '다음' 버튼이 한 화면에 들어가도록 (400px = 그림 외 세로 공간 + 아래 여유)
+   위 여백과 문단 간격도 줄여 그림을 위로 올린다 (OnboardingStage raised) */
 @media (min-width: 900px) {
+  .lead {
+    margin-bottom: 12px;
+  }
+  .stat {
+    margin-top: 20px;
+  }
+  .note {
+    margin-top: 12px;
+  }
   .card {
     display: flex;
     align-items: stretch;
@@ -90,7 +100,7 @@
   }
   .photo,
   .fallback {
-    width: min(60%, max(320px, calc((100dvh - 430px) * 1.5)));
+    width: min(60%, max(320px, calc((100dvh - 400px) * 1.5)));
     flex-shrink: 0;
   }
   .body {

@@ -76,6 +76,14 @@
   pointer-events: auto;
 }
 
+/* PC: 위 여백을 줄여 내용을 위로 올린다. 화면이 넉넉하면 그대로 가운데 정렬 */
+@media (min-width: 900px) {
+  .raised {
+    padding-top: 84px;
+    padding-bottom: 32px;
+  }
+}
+
 @media (max-width: 640px) {
   .stage {
     justify-content: flex-start;

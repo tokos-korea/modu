@@ -12,7 +12,7 @@ export function ClusterScreen() {
   const showNext = useDelayedReveal(TIMINGS.clusterRevealMs);
 
   return (
-    <OnboardingStage step={3}>
+    <OnboardingStage step={3} raised>
       <p className={styles.lead}>당신의 AI 군집은</p>
 
       <div className={styles.card}>
@@ -45,7 +45,7 @@ export function ClusterScreen() {
         한 사람은 하나의 군집에만 속하지 않습니다. 활동이 쌓이면 새로운 경험군이 함께 열립니다.
       </p>
 
-      <NextLink to={PATHS.profile} visible={showNext} />
+      <NextLink to={PATHS.profile} visible={showNext} compact />
     </OnboardingStage>
   );
 }
