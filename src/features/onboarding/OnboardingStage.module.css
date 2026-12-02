@@ -9,6 +9,8 @@
   padding: 104px 20px 88px;
   position: relative;
   text-align: center;
+  /* 카드 넘김 등 기울어진 요소가 옆으로 삐져나와 가로 스크롤이 생기지 않도록 (스크롤 영역은 만들지 않는 clip) */
+  overflow-x: clip;
   background:
     radial-gradient(70% 45% at 50% 0%, rgba(218, 226, 255, 0.55), transparent 70%),
     var(--bg);

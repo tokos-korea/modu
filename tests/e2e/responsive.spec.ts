@@ -11,10 +11,13 @@ test.describe('반응형 · 가독성', () => {
       await page.setViewportSize({ width, height: 900 });
       for (const route of APP_ROUTES) {
         await page.goto(appUrl(route.path));
-        await page.keyboard.press('s');
         await waitForFonts(page);
-        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-        expect(overflow, `${route.path} @ ${width}px`).toBeLessThanOrEqual(0);
+        // 대기 · 로딩 중 상태(카드 넘김 포함)와 건너뛰기 후 상태를 모두 검사
+        for (const phase of ['진행 중', '완료']) {
+          if (phase === '완료') await page.keyboard.press('s');
+          const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+          expect(overflow, `${route.path} @ ${width}px (${phase})`).toBeLessThanOrEqual(0);
+        }
       }
     });
   }
