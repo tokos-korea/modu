@@ -63,7 +63,7 @@ test.describe('기능 흐름', () => {
       await page.goto(appUrl(route.path));
       await page.reload();
       await expect(page.getByRole('heading', { level: 1 })).toContainText(route.heading);
-      await expect(page).toHaveTitle(/ALL FOR ONE/);
+      await expect(page).toHaveTitle(/나이태/);
     }
     assertNoErrors();
   });

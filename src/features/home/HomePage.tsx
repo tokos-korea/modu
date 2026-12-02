@@ -1,18 +1,18 @@
-import type { ReactNode } from 'react';
-import { Link } from 'react-router';
-import { useCurrentUser, useHomeData } from '../../app/routeData';
-import { PageContainer } from '../../components/layout/Page';
-import { ButtonLink } from '../../components/ui/Button';
-import { FallbackImage } from '../../components/ui/FallbackImage';
-import { Icon } from '../../components/ui/Icon';
-import { IMAGES } from '../../config/assets';
-import { HIGH_FIT_THRESHOLD } from '../../config/display';
-import { PATHS, type AppPath } from '../../config/routes';
-import { cx } from '../../lib/cx';
-import { formatNumber } from '../../lib/format';
-import { teamFillPercent } from '../../lib/team';
-import type { Mission, TeamProject } from '../../types/domain';
-import styles from './HomePage.module.css';
+import type { ReactNode } from "react";
+import { Link } from "react-router";
+import { useCurrentUser, useHomeData } from "../../app/routeData";
+import { PageContainer } from "../../components/layout/Page";
+import { ButtonLink } from "../../components/ui/Button";
+import { FallbackImage } from "../../components/ui/FallbackImage";
+import { Icon } from "../../components/ui/Icon";
+import { IMAGES } from "../../config/assets";
+import { HIGH_FIT_THRESHOLD } from "../../config/display";
+import { PATHS, type AppPath } from "../../config/routes";
+import { cx } from "../../lib/cx";
+import { formatNumber } from "../../lib/format";
+import { teamFillPercent } from "../../lib/team";
+import type { Mission, TeamProject } from "../../types/domain";
+import styles from "./HomePage.module.css";
 
 interface PanelProps {
   title: string;
@@ -33,7 +33,11 @@ function Panel({ title, subtitle, to, count, children }: PanelProps) {
           </h2>
           <p>{subtitle}</p>
         </div>
-        <Link to={to} className={`${styles.more} hit-area`} aria-label={`${title} 전체보기`}>
+        <Link
+          to={to}
+          className={`${styles.more} hit-area`}
+          aria-label={`${title} 전체보기`}
+        >
           전체보기 <Icon name="chevronRight" size={16} />
         </Link>
       </div>
@@ -45,7 +49,12 @@ function Panel({ title, subtitle, to, count, children }: PanelProps) {
 function MissionItem({ mission }: { mission: Mission }) {
   return (
     <li className={styles.item}>
-      <div className={cx(styles.fit, mission.fitScore >= HIGH_FIT_THRESHOLD && styles.fitHigh)}>
+      <div
+        className={cx(
+          styles.fit,
+          mission.fitScore >= HIGH_FIT_THRESHOLD && styles.fitHigh,
+        )}
+      >
         <span className="sr-only">적합도 </span>
         <b>{mission.fitScore}%</b>
         <small aria-hidden="true">일치</small>
@@ -65,11 +74,20 @@ function TeamItem({ team }: { team: TeamProject }) {
   return (
     <li className={cx(styles.item, styles.teamItem)}>
       <div className={styles.badges}>
-        <span className={cx(styles.badge, team.fitScore >= HIGH_FIT_THRESHOLD ? styles.badgeStrong : styles.badgeSoft)}>
+        <span
+          className={cx(
+            styles.badge,
+            team.fitScore >= HIGH_FIT_THRESHOLD
+              ? styles.badgeStrong
+              : styles.badgeSoft,
+          )}
+        >
           <span className="sr-only">적합도 </span>
           {team.fitScore}% 적합
         </span>
-        <span className={cx(styles.badge, styles.badgeGold)}>{team.openSlots}자리 남음</span>
+        <span className={cx(styles.badge, styles.badgeGold)}>
+          {team.openSlots}자리 남음
+        </span>
       </div>
       <h3>{team.title}</h3>
       <p>
@@ -85,7 +103,7 @@ function TeamItem({ team }: { team: TeamProject }) {
 function weeklyChangeText(change: number): string {
   if (change > 0) return `지난주보다 ${change}계단 올랐습니다`;
   if (change < 0) return `지난주보다 ${Math.abs(change)}계단 내려갔습니다`;
-  return '지난주와 순위가 같습니다';
+  return "지난주와 순위가 같습니다";
 }
 
 export function HomePage() {
@@ -96,36 +114,42 @@ export function HomePage() {
   return (
     <PageContainer>
       <section className={styles.hero}>
-        <FallbackImage src={IMAGES.homeHero} alt="" className={styles.heroImg} />
-        <div className={styles.heroShade} aria-hidden="true" />
-        <div className={styles.heroText}>
-          <h1 tabIndex={-1}>
-            {user.name} 님은 <span>{user.clusterName}</span>입니다
-          </h1>
-          <p>
-            {user.highlights.join(' · ')}
-            <span className={styles.divider} aria-hidden="true">
-              |
-            </span>
-            <strong>경험자산 카드 {user.assets.length}장</strong>
-          </p>
+        <div className={styles.heroMain}>
+          <div className={styles.heroText}>
+            <h1 tabIndex={-1}>
+              {user.name} 님은 <span>{user.clusterName}</span>입니다
+            </h1>
+            <p>
+              {user.highlights.join(" · ")}
+              <span className={styles.divider} aria-hidden="true">
+                |
+              </span>
+              <strong>경험자산 카드 {user.assets.length}장</strong>
+            </p>
+          </div>
+          <dl className={styles.scores}>
+            <div className={styles.score}>
+              <dt>경험 점수</dt>
+              <dd>
+                {formatNumber(user.experienceScore)}
+                <small>점</small>
+              </dd>
+            </div>
+            <div className={styles.score}>
+              <dt>신뢰 지수</dt>
+              <dd className={styles.scoreGold}>
+                {user.trustScore}
+                <small>%</small>
+              </dd>
+            </div>
+          </dl>
         </div>
-        <dl className={styles.scores}>
-          <div className={styles.score}>
-            <dt>경험 점수</dt>
-            <dd>
-              {formatNumber(user.experienceScore)}
-              <small>점</small>
-            </dd>
-          </div>
-          <div className={styles.score}>
-            <dt>신뢰 지수</dt>
-            <dd className={styles.scoreGold}>
-              {user.trustScore}
-              <small>%</small>
-            </dd>
-          </div>
-        </dl>
+        {/* 경험 카드 이미지(3:2, 글자가 그림 안에 있음)는 자르지 않고 전체를 보여 준다 */}
+        <FallbackImage
+          src={IMAGES.homeHero}
+          alt=""
+          className={styles.heroImg}
+        />
       </section>
 
       <div className={styles.grid}>
@@ -139,7 +163,12 @@ export function HomePage() {
             <MissionItem key={mission.id} mission={mission} />
           ))}
         </Panel>
-        <Panel title="팀 프로젝트" subtitle="같은 경험군끼리 팀으로 수행하는 프로젝트" to={PATHS.teams} count={teams.length}>
+        <Panel
+          title="팀 프로젝트"
+          subtitle="같은 경험군끼리 팀으로 수행하는 프로젝트"
+          to={PATHS.teams}
+          count={teams.length}
+        >
           {teams.map((team) => (
             <TeamItem key={team.id} team={team} />
           ))}
@@ -151,11 +180,16 @@ export function HomePage() {
           <div>
             <h2>나만의 이야기 만들러 가기</h2>
             <p>
-              45년을 살아온 이야기를 AI가 인터뷰 원고, 에세이, 영상 대본, 교육 자료로 정리해 드립니다.{' '}
+              45년을 살아온 이야기를 AI가 인터뷰 원고, 에세이, 영상 대본, 교육
+              자료로 정리해 드립니다.{" "}
               <strong>글을 쓸 줄 몰라도 괜찮습니다.</strong>
             </p>
           </div>
-          <ButtonLink to={PATHS.story} variant="gold" aria-label="나만의 이야기 만들기 시작하기">
+          <ButtonLink
+            to={PATHS.story}
+            variant="gold"
+            aria-label="나만의 이야기 만들기 시작하기"
+          >
             <Icon name="edit" size={18} />
             시작하기
           </ButtonLink>

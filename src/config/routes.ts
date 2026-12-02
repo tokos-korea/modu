@@ -32,4 +32,4 @@ export const PAGE_TITLES: Record<AppPath, string> = {
   [PATHS.ranking]: '나의 랭킹',
 };
 
-export const SITE_NAME = 'ALL FOR ONE';
+export const SITE_NAME = '나이태';

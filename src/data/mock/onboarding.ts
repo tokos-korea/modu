@@ -52,7 +52,7 @@ export const MOCK_ONBOARDING: OnboardingContent = {
     tags: ['한 지역 45년 거주', '지역 상권 변화', '생활·돌봄', '방언·음식문화'],
     sameClusterPercent: 8,
     imageUrl: IMAGES.clusterRegional,
-    imageAlt: '한 지역에 오래 뿌리내린 마을 풍경',
+    imageAlt: '지역 경험자형 경험 카드 — 지도를 든 어르신과 성곽이 보이는 도시 풍경. 오랜 거주와 생활 경험으로 지역의 변화와 가치를 잘 아는 전문가',
   },
 };
 

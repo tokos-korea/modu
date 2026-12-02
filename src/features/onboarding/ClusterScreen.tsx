@@ -22,7 +22,6 @@ export function ClusterScreen() {
           className={styles.photo}
           fallback={<div className={styles.fallback} />}
         />
-        <div className={styles.scrim} aria-hidden="true" />
         <div className={styles.body}>
           <h1 className={styles.name} tabIndex={-1}>
             {cluster.name}

@@ -4,7 +4,7 @@
 
 ## 프로젝트 한 줄 요약
 
-시니어 경험자산 플랫폼 **ALL FOR ONE**의 시연용 프로토타입. React 19 + TypeScript(strict) + Vite 8 + React Router 8 + CSS Modules. 주 사용자는 **시니어**입니다.
+시니어 경험자산 플랫폼 **나이태**(구 ALL FOR ONE)의 시연용 프로토타입. React 19 + TypeScript(strict) + Vite 8 + React Router 8 + CSS Modules. 주 사용자는 **시니어**입니다.
 
 ## 절대 규칙
 

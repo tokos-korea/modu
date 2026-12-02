@@ -1,14 +1,14 @@
 /* 홈 — Stitch 디자인 기준 */
 
 /* — 인사 배너 (남색) — */
+/* 왼쪽: 인사 · 점수 / 오른쪽: 경험 카드 이미지 전체 (3:2) */
 .hero {
   position: relative;
   overflow: hidden;
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  flex-wrap: wrap;
+  gap: 32px;
   margin-bottom: 32px;
   padding: 40px 36px;
   border-radius: var(--r-l);
@@ -16,21 +16,20 @@
   color: #fff;
   box-shadow: var(--shadow-md);
 }
-.heroImg {
-  position: absolute;
-  inset: 0 0 0 auto;
-  width: 58%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 70% 40%;
-  opacity: 0.55;
+.heroMain {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  min-width: 0;
 }
-.heroShade {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, var(--primary) 42%, rgba(5, 41, 120, 0.55) 70%, rgba(11, 27, 61, 0.65) 100%),
-    radial-gradient(40% 80% at 100% 100%, rgba(102, 145, 255, 0.18), transparent 70%);
+.heroImg {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--r-m);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
 }
 .heroText {
   position: relative;
@@ -345,12 +344,16 @@
     display: block;
     margin-top: 2px;
   }
-  .heroImg {
-    width: 100%;
-    opacity: 0.35;
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
   }
-  .heroShade {
-    background: linear-gradient(180deg, rgba(5, 41, 120, 0.92) 40%, rgba(5, 41, 120, 0.75) 100%);
+  .heroMain {
+    align-items: stretch;
+  }
+  .heroImg {
+    width: min(100%, 560px);
+    justify-self: center;
   }
   .scores {
     width: 100%;
