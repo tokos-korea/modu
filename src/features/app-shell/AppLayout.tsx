@@ -18,7 +18,7 @@ export function AppLayout() {
 
       <header className={styles.header}>
         <div className={styles.headerIn}>
-          <Link to={PATHS.home} className={styles.brand}>
+          <Link to={PATHS.home} className={`${styles.brand} hit-area`}>
             <span className={styles.brandMark}>
               <Icon name="groups" size={20} />
             </span>

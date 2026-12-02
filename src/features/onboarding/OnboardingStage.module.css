@@ -87,6 +87,26 @@
   }
 }
 
+/* 휴대폰 가로 모드: 위쪽 여백을 줄여 내용이 한 화면에 더 많이 들어오게 */
+@media (max-height: 500px) and (orientation: landscape) {
+  .stage {
+    justify-content: flex-start;
+    padding: 64px 20px 56px;
+  }
+  .brandmark {
+    top: 14px;
+  }
+  .steps {
+    top: 38px;
+  }
+  .stageFoot {
+    bottom: 12px;
+  }
+  .next {
+    margin-top: 20px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .next {
     transition: none !important;

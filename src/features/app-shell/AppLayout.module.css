@@ -45,7 +45,7 @@
   letter-spacing: -0.02em;
 }
 .brandText small {
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--text-muted);
   margin-top: 3px;
@@ -179,6 +179,23 @@
   }
   .bottomNav a[aria-current='page'] svg {
     background: var(--secondary-fixed);
+  }
+}
+
+/* 휴대폰 가로 모드: 헤더는 고정하지 않고, 하단 메뉴는 아이콘 · 글자를 한 줄로 */
+@media (max-height: 500px) and (orientation: landscape) {
+  .header {
+    position: static;
+  }
+  .bottomNav a {
+    flex-direction: row;
+    gap: 6px;
+    padding: 4px;
+  }
+  .bottomNav a svg {
+    width: 40px;
+    height: 26px;
+    padding: 1px 8px;
   }
 }
 

@@ -26,4 +26,21 @@ test.describe('반응형 · 가독성', () => {
     const larger = await page.getByRole('heading', { level: 1 }).evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
     expect(larger).toBeGreaterThan(base);
   });
+
+  test('휴대폰 가로 모드(844×390): 가로 넘침 없음 · 첫 화면에 제목이 보임 · 하단 메뉴 터치 영역 48px 이상', async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    for (const route of APP_ROUTES) {
+      await page.goto(appUrl(route.path));
+      await page.keyboard.press('s');
+      await waitForFonts(page);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      expect(overflow, `${route.path} 가로 넘침`).toBeLessThanOrEqual(0);
+      await expect(page.getByRole('heading', { level: 1 }), `${route.path} 제목`).toBeInViewport();
+    }
+    await page.goto(appUrl('/home'));
+    for (const link of await page.getByRole('navigation', { name: '하단 메뉴' }).getByRole('link').all()) {
+      const box = await link.boundingBox();
+      expect(box?.height ?? 0).toBeGreaterThanOrEqual(48);
+    }
+  });
 });

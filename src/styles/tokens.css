@@ -60,3 +60,10 @@
   --bottom-nav-h: 68px;
   --touch-min: 48px;
 }
+
+/* 휴대폰 가로 모드: 세로 공간이 좁으므로 하단 내비게이션을 낮춘다 */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --bottom-nav-h: 52px;
+  }
+}

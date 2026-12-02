@@ -155,6 +155,33 @@
   animation: global(blink) 1.4s infinite;
 }
 
+/* 휴대폰 가로 모드: 로봇을 줄여 질문 문구가 첫 화면에 보이도록 */
+@media (max-height: 500px) and (orientation: landscape) {
+  .orbWrap {
+    width: 128px;
+    height: 128px;
+    margin-bottom: 12px;
+  }
+  .orb {
+    width: 92px;
+    height: 92px;
+  }
+  .bot {
+    width: 60px;
+    height: 60px;
+  }
+  .wave {
+    margin-bottom: 12px;
+  }
+  .ask {
+    font-size: 1.75rem;
+    margin-bottom: 4px;
+  }
+  .askSub {
+    margin-bottom: 12px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .orb,
   .wave span,
