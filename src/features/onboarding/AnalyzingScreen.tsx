@@ -12,14 +12,15 @@ import styles from './AnalyzingScreen.module.css';
 
 /**
  * 카드 더미에서의 위치 (현재 카드 기준 몇 번째 뒤인지).
- * 0: 맨 앞(크게)  1·2: 뒤에서 위로 살짝 보임  마지막: 방금 지나간 카드(아래로 내려가며 사라짐)
+ * 0: 맨 앞(크게)  1·2: 뒤에서 위로 살짝 보임  마지막: 방금 지나간 카드(옆으로 비켜나 맨 뒤로 들어감)
+ * 첫 화면(current 0)에서는 아직 지나간 카드가 없으므로 마지막 카드도 숨김으로 둔다.
  */
 function deckPosition(index: number, current: number, total: number): string | undefined {
   const offset = (index - current + total) % total;
   if (offset === 0) return styles.pos0;
   if (offset === 1) return styles.pos1;
   if (offset === 2) return styles.pos2;
-  if (offset === total - 1) return styles.posLeaving;
+  if (offset === total - 1 && current > 0) return styles.posLeaving;
   return styles.posHidden;
 }
 

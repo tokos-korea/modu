@@ -53,21 +53,19 @@
   stroke-linejoin: round;
 }
 
-/* — 군집/프로필 카드 더미 —
+/* — 군집/프로필 카드 더미 (카드 슬라이더) —
    맨 앞 카드는 크게, 뒤의 두 장은 위로 살짝 보인다.
-   2.5초마다 맨 앞 카드가 아래로 내려가며 사라지고, 뒤 카드가 내려와 앞자리를 채운다. */
+   2.5초마다 맨 앞 카드가 왼쪽으로 비켜나면서 더미 맨 뒤로 들어가고,
+   바로 뒤 카드가 앞으로 나오며 커진다. (카드 간격은 config/timings.ts 의 분석 시간 ÷ 카드 수) */
 .cardStage {
   --card-w: min(640px, 92vw);
   --strip-h: 108px;
-  /* 넘어가는 동작 시간 (카드 간격 2.5초는 config/timings.ts 의 분석 시간 ÷ 카드 수) */
-  --deck-move: 1.2s;
-  --deck-ease: cubic-bezier(0.45, 0, 0.2, 1);
+  --deck-move: 1.6s;
+  --deck-ease: cubic-bezier(0.45, 0, 0.25, 1);
   position: relative;
   width: var(--card-w);
   height: max(calc(var(--card-w) / 2 + var(--strip-h)), 330px);
   margin: 48px auto 40px;
-  /* 아래로 내려가는 카드가 제목 글자를 덮지 않도록 카드 아랫부분 바깥은 잘라낸다 (위쪽 겹친 카드 · 그림자는 보이게) */
-  clip-path: inset(-80px -60px -44px -60px);
 }
 .fcard {
   position: absolute;
@@ -78,7 +76,7 @@
   text-align: left;
   border-radius: var(--r-xl);
   background: var(--surface);
-  box-shadow: 0 10px 24px rgba(5, 41, 120, 0.14);
+  box-shadow: 0 12px 28px rgba(5, 41, 120, 0.14);
   transform-origin: top center;
   transition:
     transform var(--deck-move) var(--deck-ease),
@@ -91,6 +89,8 @@
   z-index: 3;
   transform: none;
   opacity: 1;
+  /* 앞 카드가 비켜나기 시작한 뒤에 앞으로 나온다 */
+  transition-delay: 0.2s;
 }
 .pos1 {
   z-index: 2;
@@ -106,20 +106,52 @@
   filter: brightness(0.9);
   box-shadow: 0 6px 14px rgba(5, 41, 120, 0.08);
 }
-/* 맨 앞 카드: 아래 모서리를 축으로 앞쪽으로 넘어가며(탁상 달력처럼) 아래로 내려간다.
-   투명해지는 것은 동작 끝무렵에만 일어나 넘어가는 모습이 끝까지 보인다. */
+/* 방금 지나간 카드: 왼쪽으로 비켜났다가 더미 맨 뒤로 들어간다 */
 .posLeaving {
-  z-index: 4;
-  transform-origin: bottom center;
-  transform: perspective(1400px) translateY(36px) rotateX(-78deg);
+  z-index: 0;
+  transform: translateY(-62px) scale(0.8);
   opacity: 0;
-  transition:
-    transform var(--deck-move) var(--deck-ease),
-    opacity var(--deck-move) cubic-bezier(0.7, 0, 0.9, 0.4);
+  animation: sendToBack var(--deck-move) var(--deck-ease) both;
+}
+@keyframes sendToBack {
+  /* 0~45%: 더미 위에서 왼쪽으로 비켜난다 */
+  0% {
+    z-index: 4;
+    transform: none;
+    opacity: 1;
+    filter: none;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
+  }
+  45% {
+    z-index: 4;
+    transform: translateX(-60%) translateY(-6px) rotate(-6deg) scale(0.95);
+    opacity: 1;
+    filter: none;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
+  }
+  /* 45% 이후: 더미 뒤로 들어가 맨 뒤 자리로 올라간다 */
+  46% {
+    z-index: 0;
+    transform: translateX(-60%) translateY(-6px) rotate(-6deg) scale(0.95);
+    opacity: 1;
+    filter: brightness(0.95);
+  }
+  85% {
+    z-index: 0;
+    transform: translateY(-60px) scale(0.8);
+    opacity: 1;
+    filter: brightness(0.88);
+  }
+  100% {
+    z-index: 0;
+    transform: translateY(-62px) scale(0.8);
+    opacity: 0;
+    filter: brightness(0.88);
+  }
 }
 .posHidden {
   z-index: 0;
-  transform: translateY(-60px) scale(0.8);
+  transform: translateY(-62px) scale(0.8);
   opacity: 0;
 }
 .fcMedia {
@@ -299,6 +331,9 @@
 @media (prefers-reduced-motion: reduce) {
   .fcard {
     transition: none !important;
+  }
+  .posLeaving {
+    animation: none !important;
   }
   .check {
     animation: none !important;
