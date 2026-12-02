@@ -4,7 +4,7 @@ import type { OnboardingContent } from '../../types/domain';
 /** 시연용 온보딩 콘텐츠. 로딩 카드는 군집 → 프로필 → 군집 … 순서로 표시된다. */
 export const MOCK_ONBOARDING: OnboardingContent = {
   sampleCards: [
-    { kind: 'cluster', id: 'c-culture', name: '생활문화 전승형', sameClusterPercent: 11, imageUrl: IMAGES.clusterCulture },
+    { kind: 'cluster', id: 'c-living', name: '생활 노하우형', sameClusterPercent: 11, imageUrl: IMAGES.clusterLiving },
     {
       kind: 'profile',
       id: 'p-kwon',
@@ -12,7 +12,7 @@ export const MOCK_ONBOARDING: OnboardingContent = {
       initial: '경',
       age: 68,
       region: '경북 안동',
-      clusterName: '생활문화 전승형',
+      clusterName: '생활 노하우형',
       chips: ['원도심 45년 거주', '포목점 28년', '안동 방언', '제례 음식'],
       cardCount: 6,
       experienceScore: 1980,

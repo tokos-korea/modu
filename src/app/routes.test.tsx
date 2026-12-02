@@ -96,10 +96,10 @@ describe('시간 흐름이 있는 화면', () => {
     const { container } = renderRoute('/analyzing', { fakeTimers: true });
     expect(await screen.findByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
     const cardTitles = () => Array.from(container.querySelectorAll('article h3'), (el) => el.textContent);
-    expect(cardTitles()).toEqual(['생활문화 전승형']);
+    expect(cardTitles()).toEqual(['생활 노하우형']);
     // 카드 표시 시간(2초)이 지나면: 이전 카드와 다음 카드가 동시에 존재 (교차 중)
     await act(() => vi.advanceTimersByTimeAsync(TIMINGS.analyzingCardMs));
-    expect(cardTitles()).toEqual(['생활문화 전승형', '권경자']);
+    expect(cardTitles()).toEqual(['생활 노하우형', '권경자']);
     // 교차 시간(0.5초) 뒤: 이전 카드가 내려가고 다음 카드만 남는다
     await act(() => vi.advanceTimersByTimeAsync(TIMINGS.analyzingCrossfadeMs));
     expect(cardTitles()).toEqual(['권경자']);

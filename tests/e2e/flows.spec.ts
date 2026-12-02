@@ -142,7 +142,7 @@ test.describe('기능 흐름', () => {
   });
 
   test('이미지를 불러오지 못해도 화면이 깨지지 않는다', async ({ page }) => {
-    await page.route(/\.png$/, (route) => route.abort());
+    await page.route(/\.(png|webp)$/, (route) => route.abort());
     await page.goto(appUrl('/cluster'));
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('지역 경험자형');
     await expect(page.locator('img')).toHaveCount(0);
