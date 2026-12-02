@@ -10,10 +10,23 @@ import { useOnboardingData } from '../../app/routeData';
 import { NextLink, OnboardingStage } from './OnboardingStage';
 import styles from './AnalyzingScreen.module.css';
 
-function SampleCardView({ card, active }: { card: SampleCard; active: boolean }) {
+/**
+ * 카드 더미에서의 위치 (현재 카드 기준 몇 번째 뒤인지).
+ * 0: 맨 앞(크게)  1·2: 뒤에서 위로 살짝 보임  마지막: 방금 지나간 카드(아래로 내려가며 사라짐)
+ */
+function deckPosition(index: number, current: number, total: number): string | undefined {
+  const offset = (index - current + total) % total;
+  if (offset === 0) return styles.pos0;
+  if (offset === 1) return styles.pos1;
+  if (offset === 2) return styles.pos2;
+  if (offset === total - 1) return styles.posLeaving;
+  return styles.posHidden;
+}
+
+function SampleCardView({ card, position }: { card: SampleCard; position: string | undefined }) {
   if (card.kind === 'cluster') {
     return (
-      <article className={cx(styles.fcard, active && styles.on)}>
+      <article className={cx(styles.fcard, position)}>
         <div className={styles.fcMedia}>
           <FallbackImage
             src={card.imageUrl}
@@ -35,7 +48,7 @@ function SampleCardView({ card, active }: { card: SampleCard; active: boolean })
     );
   }
   return (
-    <article className={cx(styles.fcard, styles.profileCard, active && styles.on)}>
+    <article className={cx(styles.fcard, styles.profileCard, position)}>
       <div className={styles.fpTop}>
         <div className={styles.fpAvatar}>{card.initial}</div>
         <div>
@@ -96,7 +109,7 @@ export function AnalyzingScreen() {
         <div>
           <div className={styles.cardStage} aria-hidden="true">
             {cards.map((card, index) => (
-              <SampleCardView key={card.id} card={card} active={index === cardIndex} />
+              <SampleCardView key={card.id} card={card} position={deckPosition(index, cardIndex, cards.length)} />
             ))}
           </div>
 
