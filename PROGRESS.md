@@ -1,6 +1,6 @@
 # PROGRESS.md — 진행 상황
 
-최종 갱신: 2026-12-02 · 브랜치 `migration/react-vite` · **GitHub Push 완료(브랜치만, main 변경 없음) · 배포 안 함 — Cloudflare Pages 배포 예정 (설정: README “Cloudflare Pages 연결 설정”)**
+최종 갱신: 2026-12-03 · 브랜치 `migration/react-vite` · **GitHub Push 완료(브랜치만, main 변경 없음) · 배포 안 함 — Cloudflare Pages 배포 예정 (설정: README “Cloudflare Pages 연결 설정”)**
 
 ## 요약
 
@@ -19,6 +19,14 @@
 - 아이콘은 인라인 SVG(아이콘 글꼴 미사용), 쓰지 않게 된 jsDelivr 글꼴 CDN은 CSP에서 제거
 - 시안의 새 기능(필터 · 정렬 · 이전 버튼 · 추천 질문 · 자동 저장)과 사실이 아닌 문구(공공 인증 · 행정안전부 · 상담 전화 · 활동비 · 마감 D-day · 푸터)는 **넣지 않았습니다**
 - 디자인 비교 테스트를 “원본 HTML 대비”에서 “새 디자인 기준 이미지 대비 회귀 검사”로 교체 (원본 비교용 정적 서버 · pixelmatch · pngjs 제거)
+
+## 2026-12-03 — 분석 로딩: 카드 교차(crossfade) · 분석 진행과 연출 분리
+
+- 카드 전환을 같은 자리에서 투명도만 바뀌는 교차 방식으로 변경 (표시 5초 · 교차 0.5초 ease-in-out). 이전 카드와 다음 카드 두 장만 동시에 렌더링하고, 교차가 끝나면 이전 카드를 내림. 이동 · 회전 · 확대와 뒤 카드 겹쳐 보이기는 없앰
+- 분석 진행과 카드 연출을 분리: `useAnalysis`(완료는 `DataSource.analyzeExperience()` 응답으로만 결정) · `useCardCrossfade`(분석이 끝날 때까지 반복, 전환 횟수와 무관). 결과가 준비되면 카드를 내리고 기존 완료 화면 → 다음(군집 결과)으로 진행
+- ⚠️ `analyzeExperience()` 는 mock: 실제 분석 없이 `TIMINGS.mockAnalysisMs`(15초, 테스트용으로 조절 가능) 뒤 완료. 실제 API 실패 시 화면(다시 시도)은 아직 없음
+- 상태 문구 5단계로 변경(대화 추출 → 구조화 → 유사 이용자 비교 → 경험군 분석 → 확정 · 프로필 생성), 진행률에 따라 바뀌며 부드럽게 나타남
+- 군집 카드 이미지를 미리 불러옴, 언마운트 시 분석 요청 취소 · 타이머 정리 (테스트로 확인)
 
 ## 2026-12-02 — 분석 로딩 카드: 뒤로 넘어가는 카드 슬라이더
 
@@ -69,7 +77,7 @@
 
 - URL 라우팅 9개 화면 (HashRouter, 새로고침해도 유지, 뒤로가기 동작, 없는 주소 → 처음 화면)
 - 1단계: 로봇 이미지(실패 시 기본 SVG 로봇), 무작위 음파 28개, 15초 후 '다음'
-- 2단계: 15초 진행 바, 상태 문구 4단계, 군집/프로필 카드 6장 2.5초마다 교체, 완료 화면
+- 2단계: 15초 진행 바, 상태 문구 5단계, 군집/프로필 카드 5초마다 교차(crossfade), 완료 화면 (2026-12-03 변경)
 - 3단계: 군집 사진(실패 시 그라데이션), 5초 후 '다음'
 - 4단계: AI 프로필 카드, 3초 후 '다음'
 - 숨은 건너뛰기: 더블클릭 / `S` 키 (입력창 · Ctrl/Alt/⌘ 조합 제외)
@@ -97,7 +105,7 @@
 | 데이터베이스(Supabase) | 없음. 모든 데이터가 `src/data/mock/` 고정값 | `DataSource` 인터페이스 구현 |
 | AI 음성 인터뷰 | 화면 연출만 (녹음 안 함) | `features/onboarding/InterviewScreen.tsx` |
 | 음성 텍스트 변환(STT) | 버튼 연출만 (3.2초 후 안내 문구) | `features/story/useMicPrototype.ts` |
-| AI 경험 분석 · 자산화 | 15초 연출 후 고정 결과 | `DataSource.getOnboarding()` |
+| AI 경험 분석 · 자산화 | mock 분석 15초 후 고정 결과 | `DataSource.analyzeExperience()` · `getOnboarding()` |
 | 사용자별 프로필 생성 · 수정 | 고정 프로필, 수정 기능 없음 | `DataSource.getCurrentUser()` |
 | 개인 미션 · 팀 프로젝트 매칭 | 고정 목록, '수락'·'합류' 미동작 | `getMissions()` / `getTeamProjects()` |
 | 이야기 AI 생성 | 3.4초 후 **항상 같은 인터뷰 원고** | `DataSource.generateStory()` |

@@ -5,10 +5,17 @@
 export const TIMINGS = {
   /** 1단계 AI 인터뷰: '다음' 버튼 노출까지 */
   interviewRevealMs: 15_000,
-  /** 2단계 분석 로딩 전체 길이 */
-  analyzingTotalMs: 15_000,
-  /** 2단계 진행 바 갱신 간격 */
+  /**
+   * 2단계 분석: mock 데이터 소스가 분석을 "완료"하기까지 걸리는 시간 (테스트·시연용으로 조절 가능).
+   * 실제 AI API 를 붙이면 이 값은 쓰이지 않고 API 응답 시점에 완료된다.
+   */
+  mockAnalysisMs: 15_000,
+  /** 2단계 분석: mock 진행률 보고 간격 */
   analyzingTickMs: 100,
+  /** 2단계 분석 로딩: 카드 한 장을 보여주는 시간 (분석 완료 여부와 무관하게 반복) */
+  analyzingCardMs: 5_000,
+  /** 2단계 분석 로딩: 두 카드가 교차(crossfade)하는 시간 */
+  analyzingCrossfadeMs: 500,
   /** 3단계 군집 결과: '다음' 버튼 노출까지 */
   clusterRevealMs: 5_000,
   /** 4단계 AI 프로필: '다음' 버튼 노출까지 */

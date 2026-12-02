@@ -12,6 +12,11 @@
   font-size: 1rem;
   color: var(--text-muted);
 }
+/* 단계 문구가 바뀔 때 부드럽게 나타난다 (위치는 고정) */
+.statusText {
+  display: inline-block;
+  animation: crossIn 0.5s ease-in-out both;
+}
 .loadStatusDone {
   margin-bottom: 0;
 }
@@ -53,23 +58,22 @@
   stroke-linejoin: round;
 }
 
-/* — 군집/프로필 카드 더미 (카드 슬라이더) —
-   맨 앞 카드는 크게, 뒤의 두 장은 위로 살짝 보인다.
-   2.5초마다 맨 앞 카드가 왼쪽으로 비켜나면서 더미 맨 뒤로 들어가고,
-   바로 뒤 카드가 앞으로 나오며 커진다. (카드 간격은 config/timings.ts 의 분석 시간 ÷ 카드 수) */
+/* — 군집/프로필 카드 교차 (crossfade) —
+   카드 영역의 크기는 고정. 이전 카드와 다음 카드를 같은 자리(inset: 0)에 겹쳐 두고
+   이전 카드는 1→0, 다음 카드는 0→1 로 동시에 투명도만 바꾼다. 움직임·회전·확대 없음.
+   (표시 시간·교차 시간은 config/timings.ts — 교차 시간은 --fade-ms 로 전달) */
 .cardStage {
   --card-w: min(640px, 92vw);
   --strip-h: 108px;
-  --deck-move: 1.6s;
-  --deck-ease: cubic-bezier(0.45, 0, 0.25, 1);
   position: relative;
   width: var(--card-w);
   height: max(calc(var(--card-w) / 2 + var(--strip-h)), 330px);
-  margin: 48px auto 40px;
+  margin: 0 auto 36px;
 }
 .fcard {
   position: absolute;
   inset: 0;
+  z-index: 2;
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -77,82 +81,30 @@
   border-radius: var(--r-xl);
   background: var(--surface);
   box-shadow: 0 12px 28px rgba(5, 41, 120, 0.14);
-  transform-origin: top center;
-  transition:
-    transform var(--deck-move) var(--deck-ease),
-    opacity var(--deck-move) ease,
-    filter var(--deck-move) ease,
-    box-shadow var(--deck-move) ease;
   pointer-events: none;
 }
-.pos0 {
-  z-index: 3;
-  transform: none;
-  opacity: 1;
-  /* 앞 카드가 비켜나기 시작한 뒤에 앞으로 나온다 */
-  transition-delay: 0.2s;
+.fadeIn {
+  animation: crossIn var(--fade-ms, 500ms) ease-in-out both;
 }
-.pos1 {
-  z-index: 2;
-  transform: translateY(-24px) scale(0.93);
-  opacity: 1;
-  filter: brightness(0.95);
-  box-shadow: 0 8px 20px rgba(5, 41, 120, 0.1);
-}
-.pos2 {
+.fadeOut {
   z-index: 1;
-  transform: translateY(-46px) scale(0.86);
-  opacity: 1;
-  filter: brightness(0.9);
-  box-shadow: 0 6px 14px rgba(5, 41, 120, 0.08);
+  animation: crossOut var(--fade-ms, 500ms) ease-in-out both;
 }
-/* 방금 지나간 카드: 왼쪽으로 비켜났다가 더미 맨 뒤로 들어간다 */
-.posLeaving {
-  z-index: 0;
-  transform: translateY(-62px) scale(0.8);
-  opacity: 0;
-  animation: sendToBack var(--deck-move) var(--deck-ease) both;
-}
-@keyframes sendToBack {
-  /* 0~45%: 더미 위에서 왼쪽으로 비켜난다 */
-  0% {
-    z-index: 4;
-    transform: none;
-    opacity: 1;
-    filter: none;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
-  }
-  45% {
-    z-index: 4;
-    transform: translateX(-60%) translateY(-6px) rotate(-6deg) scale(0.95);
-    opacity: 1;
-    filter: none;
-    animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
-  }
-  /* 45% 이후: 더미 뒤로 들어가 맨 뒤 자리로 올라간다 */
-  46% {
-    z-index: 0;
-    transform: translateX(-60%) translateY(-6px) rotate(-6deg) scale(0.95);
-    opacity: 1;
-    filter: brightness(0.95);
-  }
-  85% {
-    z-index: 0;
-    transform: translateY(-60px) scale(0.8);
-    opacity: 1;
-    filter: brightness(0.88);
-  }
-  100% {
-    z-index: 0;
-    transform: translateY(-62px) scale(0.8);
+@keyframes crossIn {
+  from {
     opacity: 0;
-    filter: brightness(0.88);
+  }
+  to {
+    opacity: 1;
   }
 }
-.posHidden {
-  z-index: 0;
-  transform: translateY(-62px) scale(0.8);
-  opacity: 0;
+@keyframes crossOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 .fcMedia {
   position: relative;
@@ -289,7 +241,6 @@
 @media (max-width: 480px) {
   .cardStage {
     --strip-h: 92px;
-    margin-top: 40px;
   }
   .fcStrip {
     padding: 0 18px;
@@ -328,13 +279,8 @@
   }
 }
 
+/* 카드 교차와 문구 전환은 움직임 없는 투명도 변화뿐이라 동작 줄이기 설정에서도 유지한다 */
 @media (prefers-reduced-motion: reduce) {
-  .fcard {
-    transition: none !important;
-  }
-  .posLeaving {
-    animation: none !important;
-  }
   .check {
     animation: none !important;
   }

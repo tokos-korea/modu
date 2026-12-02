@@ -18,11 +18,23 @@ import type {
  * 모든 메서드는 Promise 를 반환한다 (실제 네트워크 호출과 같은 형태 유지).
  * signal 을 받는 메서드는 화면을 벗어나면 취소된다.
  */
+/** 경험 분석 실행 옵션 */
+export interface AnalysisOptions {
+  /** 진행률(0~1). 실제 API 가 진행률을 주지 않으면 호출하지 않아도 된다. */
+  onProgress?: (ratio: number) => void;
+  signal?: AbortSignal;
+}
+
 export interface DataSource {
   /** 로그인한 회원의 프로필. (미구현: 실제 인증 — 현재는 항상 시연용 회원) */
   getCurrentUser(): Promise<UserProfile>;
   /** 온보딩 로딩 카드와 군집 결과. (미구현: 실제 AI 경험 분석) */
   getOnboarding(): Promise<OnboardingContent>;
+  /**
+   * 인터뷰 내용으로 경험 분석을 실행하고, 결과가 준비되면 끝난다.
+   * (미구현: 실제 AI 분석 — mock 은 TIMINGS.mockAnalysisMs 뒤 완료되고 결과는 getOnboarding() 의 고정값)
+   */
+  analyzeExperience(options?: AnalysisOptions): Promise<void>;
   /** 개인 미션 추천 목록. (미구현: 실제 매칭) */
   getMissions(): Promise<Mission[]>;
   /** 팀 프로젝트 추천 목록. (미구현: 실제 매칭) */

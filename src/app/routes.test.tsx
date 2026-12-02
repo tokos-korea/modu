@@ -91,13 +91,33 @@ describe('시간 흐름이 있는 화면', () => {
     expect(screen.getByRole('link', { name: '다음' })).toBeInTheDocument();
   });
 
-  it('분석 로딩: 15초 뒤 완료 화면', async () => {
-    renderRoute('/analyzing', { fakeTimers: true });
+  it('분석 로딩: 카드가 같은 자리에서 교차하고, 분석이 끝나면(15초) 완료 화면', async () => {
+    const { container } = renderRoute('/analyzing', { fakeTimers: true });
     expect(await screen.findByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
-    act(() => vi.advanceTimersByTime(15000));
+    const cardTitles = () => Array.from(container.querySelectorAll('article h3'), (el) => el.textContent);
+    expect(cardTitles()).toEqual(['생활문화 전승형']);
+    // 5초: 이전 카드와 다음 카드가 동시에 존재 (교차 중)
+    await act(() => vi.advanceTimersByTimeAsync(5000));
+    expect(cardTitles()).toEqual(['생활문화 전승형', '권경자']);
+    // 0.5초 뒤: 이전 카드가 내려가고 다음 카드만 남는다
+    await act(() => vi.advanceTimersByTimeAsync(500));
+    expect(cardTitles()).toEqual(['권경자']);
+    await act(() => vi.advanceTimersByTimeAsync(9500));
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('AI 군집 및 프로필 설정이완료되었습니다.');
     expect(screen.getByText('경험자산 카드 6장이 만들어졌습니다')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '다음' })).toHaveAttribute('href', '/cluster');
+    expect(container.querySelectorAll('article')).toHaveLength(0);
+  });
+
+  it('분석 로딩: 화면을 벗어나면 분석 요청 · 카드 타이머가 정리된다', async () => {
+    const baseline = vi.getTimerCount();
+    const { unmount } = renderRoute('/analyzing', { fakeTimers: true });
+    await screen.findByRole('progressbar');
+    await act(() => vi.advanceTimersByTimeAsync(5100)); // 교차 중에 벗어나기
+    expect(vi.getTimerCount()).toBeGreaterThan(baseline);
+    unmount();
+    act(() => vi.advanceTimersByTime(20));
+    expect(vi.getTimerCount()).toBe(baseline);
   });
 
   it('이야기 만들기: 생성 중 버튼 비활성 → 3.4초 뒤 결과', async () => {

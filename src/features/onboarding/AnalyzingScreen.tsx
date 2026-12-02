@@ -1,33 +1,23 @@
+import type { CSSProperties } from 'react';
 import { FallbackImage } from '../../components/ui/FallbackImage';
 import { PATHS } from '../../config/routes';
 import { TIMINGS } from '../../config/timings';
 import { ANALYZING_STAGES } from '../../data/mock/onboarding';
-import { useLoadingSequence } from '../../hooks/useLoadingSequence';
+import { usePreloadImages } from '../../hooks/usePreloadImages';
 import { formatNumber } from '../../lib/format';
 import { cx } from '../../lib/cx';
 import type { SampleCard } from '../../types/domain';
 import { useOnboardingData } from '../../app/routeData';
 import { NextLink, OnboardingStage } from './OnboardingStage';
+import { useAnalysis } from './useAnalysis';
+import { useCardCrossfade } from './useCardCrossfade';
 import styles from './AnalyzingScreen.module.css';
 
-/**
- * 카드 더미에서의 위치 (현재 카드 기준 몇 번째 뒤인지).
- * 0: 맨 앞(크게)  1·2: 뒤에서 위로 살짝 보임  마지막: 방금 지나간 카드(옆으로 비켜나 맨 뒤로 들어감)
- * 첫 화면(current 0)에서는 아직 지나간 카드가 없으므로 마지막 카드도 숨김으로 둔다.
- */
-function deckPosition(index: number, current: number, total: number): string | undefined {
-  const offset = (index - current + total) % total;
-  if (offset === 0) return styles.pos0;
-  if (offset === 1) return styles.pos1;
-  if (offset === 2) return styles.pos2;
-  if (offset === total - 1 && current > 0) return styles.posLeaving;
-  return styles.posHidden;
-}
-
-function SampleCardView({ card, position }: { card: SampleCard; position: string | undefined }) {
+/** fade: 교차 중 나타나는 카드(in) · 사라지는 카드(out) · 그대로 있는 카드(undefined) */
+function SampleCardView({ card, fade }: { card: SampleCard; fade: string | undefined }) {
   if (card.kind === 'cluster') {
     return (
-      <article className={cx(styles.fcard, position)}>
+      <article className={cx(styles.fcard, fade)}>
         <div className={styles.fcMedia}>
           <FallbackImage
             src={card.imageUrl}
@@ -49,7 +39,7 @@ function SampleCardView({ card, position }: { card: SampleCard; position: string
     );
   }
   return (
-    <article className={cx(styles.fcard, styles.profileCard, position)}>
+    <article className={cx(styles.fcard, styles.profileCard, fade)}>
       <div className={styles.fpTop}>
         <div className={styles.fpAvatar}>{card.initial}</div>
         <div>
@@ -85,17 +75,20 @@ function SampleCardView({ card, position }: { card: SampleCard; position: string
 
 /**
  * 2단계 — AI 분석 로딩 (시연 화면).
- * ⚠️ 실제 분석은 수행하지 않는다. 15초 연출 후 고정된 결과로 넘어간다.
+ * - 분석 진행(useAnalysis)과 카드 교차 연출(useCardCrossfade)은 서로 독립이다.
+ *   카드는 분석이 끝날 때까지 같은 자리에서 반복해서 교차하고, 완료는 분석 응답으로만 정해진다.
+ * ⚠️ 실제 분석은 수행하지 않는다. mock 은 TIMINGS.mockAnalysisMs 뒤 고정된 결과로 넘어간다.
  */
 export function AnalyzingScreen() {
   const { onboarding, user } = useOnboardingData();
   const cards = onboarding.sampleCards;
-  const { progress, stageIndex, cardIndex, done } = useLoadingSequence({
-    totalMs: TIMINGS.analyzingTotalMs,
-    tickMs: TIMINGS.analyzingTickMs,
-    stageCount: ANALYZING_STAGES.length,
-    cardCount: cards.length,
+  const { progress, stageIndex, done } = useAnalysis(ANALYZING_STAGES.length);
+  const { current, previous } = useCardCrossfade(cards.length, {
+    intervalMs: TIMINGS.analyzingCardMs,
+    fadeMs: TIMINGS.analyzingCrossfadeMs,
+    active: !done,
   });
+  usePreloadImages(cards.flatMap((card) => (card.kind === 'cluster' ? [card.imageUrl] : [])));
   const stageText = ANALYZING_STAGES[stageIndex] ?? '';
   const doneText = `경험자산 카드 ${user.assets.length}장이 만들어졌습니다`;
 
@@ -108,16 +101,25 @@ export function AnalyzingScreen() {
 
       {!done ? (
         <div>
-          <div className={styles.cardStage} aria-hidden="true">
-            {cards.map((card, index) => (
-              <SampleCardView key={card.id} card={card} position={deckPosition(index, cardIndex, cards.length)} />
-            ))}
+          {/* 고정된 카드 영역: 이전 카드와 다음 카드를 같은 자리에 겹쳐 두고 투명도만 교차한다 */}
+          <div className={styles.cardStage} aria-hidden="true" style={{ '--fade-ms': `${TIMINGS.analyzingCrossfadeMs}ms` } as CSSProperties}>
+            {cards.map((card, index) => {
+              if (index === previous) return <SampleCardView key={card.id} card={card} fade={styles.fadeOut} />;
+              if (index === current) {
+                return <SampleCardView key={card.id} card={card} fade={previous === null ? undefined : styles.fadeIn} />;
+              }
+              return null;
+            })}
           </div>
 
           <h1 className={styles.loadTitle} tabIndex={-1}>
             AI 군집 및 프로필을 생성중 입니다...
           </h1>
-          <p className={styles.loadStatus}>{stageText}</p>
+          <p className={styles.loadStatus}>
+            <span key={stageIndex} className={styles.statusText}>
+              {stageText}
+            </span>
+          </p>
           <div
             className={styles.bar}
             role="progressbar"

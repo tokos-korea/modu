@@ -1,4 +1,5 @@
 import { HIGH_FIT_THRESHOLD } from '../../config/display';
+import { TIMINGS } from '../../config/timings';
 import { mockDataSource } from './mockDataSource';
 
 afterEach(() => vi.useRealTimers());
@@ -26,6 +27,28 @@ describe('mockDataSource', () => {
     const promise = mockDataSource.generateStory({ format: 'interview', text: '' }, controller.signal);
     controller.abort();
     await expect(promise).rejects.toMatchObject({ name: 'AbortError' });
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('가짜 분석은 진행률을 0→1 로 알리고 mockAnalysisMs 뒤 끝난다 · 취소 시 타이머가 남지 않는다', async () => {
+    vi.useFakeTimers();
+    const ratios: number[] = [];
+    let settled = false;
+    const promise = mockDataSource.analyzeExperience({ onProgress: (r) => ratios.push(r) }).then(() => {
+      settled = true;
+    });
+    await vi.advanceTimersByTimeAsync(TIMINGS.mockAnalysisMs - TIMINGS.analyzingTickMs);
+    expect(settled).toBe(false);
+    await vi.advanceTimersByTimeAsync(TIMINGS.analyzingTickMs);
+    await promise;
+    expect(ratios.at(-1)).toBe(1);
+    expect(ratios).toEqual([...ratios].sort((a, b) => a - b));
+    expect(vi.getTimerCount()).toBe(0);
+
+    const controller = new AbortController();
+    const cancelled = mockDataSource.analyzeExperience({ signal: controller.signal });
+    controller.abort();
+    await expect(cancelled).rejects.toMatchObject({ name: 'AbortError' });
     expect(vi.getTimerCount()).toBe(0);
   });
 
