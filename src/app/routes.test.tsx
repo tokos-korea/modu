@@ -1,4 +1,5 @@
 import { act, fireEvent, screen, within } from '@testing-library/react';
+import { TIMINGS } from '../config/timings';
 import { renderRoute } from '../test/renderRoute';
 
 describe('라우팅 · 화면 통합', () => {
@@ -96,13 +97,13 @@ describe('시간 흐름이 있는 화면', () => {
     expect(await screen.findByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
     const cardTitles = () => Array.from(container.querySelectorAll('article h3'), (el) => el.textContent);
     expect(cardTitles()).toEqual(['생활문화 전승형']);
-    // 5초: 이전 카드와 다음 카드가 동시에 존재 (교차 중)
-    await act(() => vi.advanceTimersByTimeAsync(5000));
+    // 카드 표시 시간(2초)이 지나면: 이전 카드와 다음 카드가 동시에 존재 (교차 중)
+    await act(() => vi.advanceTimersByTimeAsync(TIMINGS.analyzingCardMs));
     expect(cardTitles()).toEqual(['생활문화 전승형', '권경자']);
-    // 0.5초 뒤: 이전 카드가 내려가고 다음 카드만 남는다
-    await act(() => vi.advanceTimersByTimeAsync(500));
+    // 교차 시간(0.5초) 뒤: 이전 카드가 내려가고 다음 카드만 남는다
+    await act(() => vi.advanceTimersByTimeAsync(TIMINGS.analyzingCrossfadeMs));
     expect(cardTitles()).toEqual(['권경자']);
-    await act(() => vi.advanceTimersByTimeAsync(9500));
+    await act(() => vi.advanceTimersByTimeAsync(TIMINGS.mockAnalysisMs - TIMINGS.analyzingCardMs - TIMINGS.analyzingCrossfadeMs));
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('AI 군집 및 프로필 설정이완료되었습니다.');
     expect(screen.getByText('경험자산 카드 6장이 만들어졌습니다')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: '다음' })).toHaveAttribute('href', '/cluster');
@@ -113,7 +114,7 @@ describe('시간 흐름이 있는 화면', () => {
     const baseline = vi.getTimerCount();
     const { unmount } = renderRoute('/analyzing', { fakeTimers: true });
     await screen.findByRole('progressbar');
-    await act(() => vi.advanceTimersByTimeAsync(5100)); // 교차 중에 벗어나기
+    await act(() => vi.advanceTimersByTimeAsync(TIMINGS.analyzingCardMs + 100)); // 교차 중에 벗어나기
     expect(vi.getTimerCount()).toBeGreaterThan(baseline);
     unmount();
     act(() => vi.advanceTimersByTime(20));

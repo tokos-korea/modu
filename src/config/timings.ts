@@ -13,7 +13,7 @@ export const TIMINGS = {
   /** 2단계 분석: mock 진행률 보고 간격 */
   analyzingTickMs: 100,
   /** 2단계 분석 로딩: 카드 한 장을 보여주는 시간 (분석 완료 여부와 무관하게 반복) */
-  analyzingCardMs: 5_000,
+  analyzingCardMs: 2_000,
   /** 2단계 분석 로딩: 두 카드가 교차(crossfade)하는 시간 */
   analyzingCrossfadeMs: 500,
   /** 3단계 군집 결과: '다음' 버튼 노출까지 */
