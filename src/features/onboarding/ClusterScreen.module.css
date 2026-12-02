@@ -80,6 +80,28 @@
   color: var(--text-muted);
 }
 
+/* PC: 그림과 이름 · 특징을 나란히 두고, 그림 크기를 화면 높이에 맞춰
+   카드 · 동일 군집 비율 · 안내 문구 · '다음' 버튼이 한 화면에 들어가도록 (430px = 그림 외 세로 공간) */
+@media (min-width: 900px) {
+  .card {
+    display: flex;
+    align-items: stretch;
+    width: min(1000px, 94vw);
+  }
+  .photo,
+  .fallback {
+    width: min(60%, max(320px, calc((100dvh - 430px) * 1.5)));
+    flex-shrink: 0;
+  }
+  .body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 28px 36px;
+  }
+}
+
 /* 휴대폰 가로 모드: 그림과 이름을 나란히 두어 제목이 첫 화면에 보이도록 */
 @media (max-height: 500px) and (orientation: landscape) {
   .card {

@@ -64,6 +64,9 @@
    (표시 시간·교차 시간은 config/timings.ts — 교차 시간은 --fade-ms 로 전달) */
 .cardStage {
   --card-w: min(640px, 92vw);
+  /* 화면 높이에 맞춰 카드 폭을 줄인다: 카드 · 제목 · 상태 문구 · 진행 바가 한 화면에 들어가도록
+     (400px = 위 여백 · 카드 아래 줄 · 제목 · 문구 · 진행 바 · 아래 여유) */
+  --card-w: min(640px, 92vw, max(300px, calc((100dvh - 400px) * 1.5)));
   --strip-h: 108px;
   position: relative;
   width: var(--card-w);
