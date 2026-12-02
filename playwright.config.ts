@@ -28,6 +28,12 @@ export default defineConfig({
   projects: [
     { name: 'chromium-desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } } },
     {
+      // PC 큰 모니터 (Full HD) — 디자인 회귀 검사만
+      name: 'chromium-wide',
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1080 } },
+      testMatch: /visual/,
+    },
+    {
       name: 'chromium-mobile',
       use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 }, hasTouch: true },
       testMatch: /flows|a11y|visual/,

@@ -13,7 +13,7 @@
   animation: global(pop) 0.5s cubic-bezier(0.2, 1.2, 0.4, 1);
 }
 .profile {
-  width: min(900px, 94vw);
+  width: min(1040px, 94vw);
   overflow: hidden;
   text-align: left;
   border-radius: var(--r-xl);

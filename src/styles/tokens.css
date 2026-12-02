@@ -53,7 +53,9 @@
     'Malgun Gothic', sans-serif;
 
   /* — 레이아웃 — */
-  --content-max: 1024px;
+  --content-max: 1360px; /* PC 넓은 화면에서도 내용이 화면을 채우도록 (이전 1024px) */
+  --content-narrow: 1080px; /* 글쓰기 · 랭킹처럼 한 줄 길이를 제한하는 화면 */
+  --page-gutter: clamp(16px, 4vw, 56px); /* 화면 폭에 비례하는 좌우 여백 */
   --header-h: 64px;
   --bottom-nav-h: 68px;
   --touch-min: 48px;

@@ -1,11 +1,11 @@
 /* 메인 앱 서브 페이지 공통 — 본문 폭 · 머리 · 안내 상자 */
 .wrap {
-  max-width: var(--content-max);
+  max-width: calc(var(--content-max) + 2 * var(--page-gutter));
   margin: 0 auto;
-  padding: 28px 24px 80px;
+  padding: 28px var(--page-gutter) 80px;
 }
 .narrow {
-  max-width: 816px;
+  max-width: calc(var(--content-narrow) + 2 * var(--page-gutter));
 }
 
 .back {
@@ -46,7 +46,7 @@
   font-size: 1.0625rem;
   line-height: 1.7;
   color: var(--text-variant);
-  max-width: 62ch;
+  max-width: 72ch;
 }
 
 .notice {

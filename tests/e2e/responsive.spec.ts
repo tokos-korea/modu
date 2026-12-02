@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { APP_ROUTES, appUrl, waitForFonts } from './helpers';
 
-const WIDTHS = [320, 390, 768, 1024, 1440];
+const WIDTHS = [320, 390, 768, 1024, 1440, 1920];
 
 test.describe('반응형 · 가독성', () => {
   test.skip(({ browserName }) => browserName !== 'chromium');

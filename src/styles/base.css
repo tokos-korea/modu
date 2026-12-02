@@ -12,6 +12,18 @@ html,
 body {
   height: 100%;
 }
+/* 큰 모니터에서는 기준 글자 크기를 키워 글자 · 버튼 · 간격이 비율에 맞게 함께 커지도록 한다.
+   % 단위라 사용자의 브라우저 글자 크기 설정도 그대로 반영된다. */
+@media (min-width: 1440px) {
+  html {
+    font-size: 106.25%; /* 17px */
+  }
+}
+@media (min-width: 1800px) {
+  html {
+    font-size: 112.5%; /* 18px */
+  }
+}
 body {
   font-family: var(--sans);
   font-size: 1rem;

@@ -7,7 +7,7 @@
 }
 .card {
   position: relative;
-  width: min(840px, 94vw);
+  width: min(1000px, 94vw);
   overflow: hidden;
   border-radius: var(--r-xl);
   box-shadow: 0 24px 48px rgba(5, 41, 120, 0.18);
