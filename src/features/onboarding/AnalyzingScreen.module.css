@@ -113,16 +113,9 @@
   min-height: 0;
   background: var(--surface-low);
 }
-.fcImg {
-  width: 100%;
+/* 경험 카드 그림(3:2)이 사진 영역을 꽉 채운다 */
+.fcArt {
   height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.fcFallback {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(150deg, #6691ff 0%, var(--secondary) 50%, var(--primary) 100%);
 }
 .fcStrip {
   flex-shrink: 0;
@@ -141,9 +134,10 @@
   font-weight: 700;
   color: var(--text-muted);
 }
-.fcStrip h3 {
-  font-size: 1.625rem;
-  font-weight: 800;
+.fcStrip p {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
 }
 .fcStrip b {
   flex-shrink: 0;
@@ -246,8 +240,8 @@
   .fcStrip {
     padding: 0 18px;
   }
-  .fcStrip h3 {
-    font-size: 1.25rem;
+  .fcStrip p {
+    font-size: 1rem;
   }
   .fcStrip b {
     font-size: 1.625rem;

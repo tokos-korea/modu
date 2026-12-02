@@ -95,14 +95,20 @@ describe('시간 흐름이 있는 화면', () => {
   it('분석 로딩: 카드가 같은 자리에서 교차하고, 분석이 끝나면(15초) 완료 화면', async () => {
     const { container } = renderRoute('/analyzing', { fakeTimers: true });
     expect(await screen.findByRole('progressbar')).toHaveAttribute('aria-valuenow', '0');
-    const cardTitles = () => Array.from(container.querySelectorAll('article h3'), (el) => el.textContent);
-    expect(cardTitles()).toEqual(['생활 노하우형']);
+    const shownCards = () => Array.from(container.querySelectorAll('article[data-card]'), (el) => el.getAttribute('data-card'));
+    expect(shownCards()).toEqual(['s-regional']);
+    // 경험 카드 예시: 테두리 없는 예시 그림의 빈칸에 키워드 · 기간 등이 얹힌다 (유형 이름은 그림에만 — 글자로 중복하지 않음)
+    const first = container.querySelector('article[data-card="s-regional"]');
+    expect(first?.querySelector('figure')).toHaveAttribute('data-art', 'example-regional');
+    expect(first).toHaveTextContent('원도심 골목 변천사');
+    expect(first).toHaveTextContent('45년');
+    expect(first).not.toHaveTextContent('지역 경험자형');
     // 카드 표시 시간(2초)이 지나면: 이전 카드와 다음 카드가 동시에 존재 (교차 중)
     await act(() => vi.advanceTimersByTimeAsync(TIMINGS.analyzingCardMs));
-    expect(cardTitles()).toEqual(['생활 노하우형', '권경자']);
+    expect(shownCards()).toEqual(['s-regional', 's-living']);
     // 교차 시간(0.5초) 뒤: 이전 카드가 내려가고 다음 카드만 남는다
     await act(() => vi.advanceTimersByTimeAsync(TIMINGS.analyzingCrossfadeMs));
-    expect(cardTitles()).toEqual(['권경자']);
+    expect(shownCards()).toEqual(['s-living']);
     await act(() => vi.advanceTimersByTimeAsync(TIMINGS.mockAnalysisMs - TIMINGS.analyzingCardMs - TIMINGS.analyzingCrossfadeMs));
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('AI 군집 및 프로필 설정이완료되었습니다.');
     expect(screen.getByText('경험자산 카드 6장이 만들어졌습니다')).toBeInTheDocument();

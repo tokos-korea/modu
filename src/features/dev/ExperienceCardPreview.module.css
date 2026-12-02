@@ -1,0 +1,43 @@
+/* 개발 모드 전용 확인 화면 */
+.page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px var(--page-gutter) 64px;
+}
+.page h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+.page h2 {
+  margin: 40px 0 16px;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.note {
+  margin-top: 6px;
+  color: var(--text-muted);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr));
+  gap: 24px;
+}
+.item {
+  margin: 0;
+}
+.caption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+.caption strong {
+  color: var(--text);
+}
+.small {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 280px);
+  gap: 16px;
+}

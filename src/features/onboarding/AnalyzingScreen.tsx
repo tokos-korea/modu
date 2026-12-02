@@ -1,5 +1,7 @@
 import type { CSSProperties } from 'react';
-import { FallbackImage } from '../../components/ui/FallbackImage';
+import { ExperienceCard } from '../../components/experience/ExperienceCard';
+import { EXPERIENCE_ART_IMAGES } from '../../config/assets';
+import { resolveArtId } from '../../config/experienceTypes';
 import { PATHS } from '../../config/routes';
 import { TIMINGS } from '../../config/timings';
 import { ANALYZING_STAGES } from '../../data/mock/onboarding';
@@ -15,21 +17,17 @@ import styles from './AnalyzingScreen.module.css';
 
 /** fade: 교차 중 나타나는 카드(in) · 사라지는 카드(out) · 그대로 있는 카드(undefined) */
 function SampleCardView({ card, fade }: { card: SampleCard; fade: string | undefined }) {
-  if (card.kind === 'cluster') {
+  if (card.kind === 'experience') {
+    // 유형 이름 · 설명은 그림 안에 있으므로 아래 줄에는 다시 쓰지 않는다 (동일 군집 비율만)
     return (
-      <article className={cx(styles.fcard, fade)}>
+      <article className={cx(styles.fcard, fade)} data-card={card.id}>
         <div className={styles.fcMedia}>
-          <FallbackImage
-            src={card.imageUrl}
-            alt=""
-            className={styles.fcImg}
-            fallback={<div className={styles.fcFallback} />}
-          />
+          <ExperienceCard card={card.card} variant="example" decorative className={styles.fcArt} />
         </div>
         <div className={styles.fcStrip}>
           <div>
             <em>AI 경험 군집</em>
-            <h3>{card.name}</h3>
+            <p>같은 경험군에 속한 이용자</p>
           </div>
           <b>
             {card.sameClusterPercent}%<small>동일 군집</small>
@@ -39,7 +37,7 @@ function SampleCardView({ card, fade }: { card: SampleCard; fade: string | undef
     );
   }
   return (
-    <article className={cx(styles.fcard, styles.profileCard, fade)}>
+    <article className={cx(styles.fcard, styles.profileCard, fade)} data-card={card.id}>
       <div className={styles.fpTop}>
         <div className={styles.fpAvatar}>{card.initial}</div>
         <div>
@@ -88,7 +86,10 @@ export function AnalyzingScreen() {
     fadeMs: TIMINGS.analyzingCrossfadeMs,
     active: !done,
   });
-  usePreloadImages(cards.flatMap((card) => (card.kind === 'cluster' ? [card.imageUrl] : [])));
+  // 카드가 바뀔 때 그림이 늦게 뜨지 않도록 예시 그림을 미리 불러온다
+  usePreloadImages(
+    cards.flatMap((card) => (card.kind === 'experience' ? [EXPERIENCE_ART_IMAGES[resolveArtId(card.card, 'example')]] : [])),
+  );
   const stageText = ANALYZING_STAGES[stageIndex] ?? '';
   const doneText = `경험자산 카드 ${user.assets.length}장이 만들어졌습니다`;
 

@@ -30,13 +30,50 @@ export interface UserProfile {
   assets: ExperienceAsset[];
 }
 
-/** 온보딩 로딩 화면에 순환 표시되는 군집 예시 카드 */
-export interface SampleCluster {
-  kind: 'cluster';
+/**
+ * 경험 유형 ID — 나이태 경험 카드 12종.
+ * 이름 · 설명 · 그림 연결은 config/experienceTypes.ts (분류 기능은 아직 없음: 유형 목록만 정리해 둔 것)
+ */
+export type ExperienceTypeId =
+  | 'regional' // 지역 경험자형
+  | 'craft' // 연륜 기술형
+  | 'heritage' // 생활문화 전승형
+  | 'care' // 돌봄·양육 경험형
+  | 'living' // 생활 노하우형
+  | 'industrial' // 산업현장 경험형
+  | 'business' // 경영·상업 경험형
+  | 'history' // 문화·역사 경험형
+  | 'hobby' // 취미·여가 경험형
+  | 'consumer' // 소비·사용 경험형
+  | 'education' // 교육·지식 전수형
+  | 'agriculture'; // 농업·자연 경험형
+
+/**
+ * 경험 카드 한 장의 내용 (AI 분석 결과). 한 회원이 여러 장을 가질 수 있다.
+ * 흐름: 대화 → 경험 추출 → 구조화 → 유형 분류 → 이 데이터 생성 → ExperienceCard 가 그림 위에 표시.
+ * 실제 API 응답은 services/mappers/experienceCard.ts 에서 이 형태로 변환한다.
+ * 값이 없는 칸은 비워 둔다 (임의로 채우지 않는다).
+ */
+export interface ExperienceCardData {
+  /** 경험자산 고유 ID */
   id: string;
-  name: string;
+  experienceType: ExperienceTypeId;
+  /** 경험 키워드 — 앞에서부터 최대 3개를 표시 */
+  keywords: string[];
+  /** 경험 기간. 예: "38년" */
+  duration?: string;
+  /** 주요 활동 지역. 예: "수원시" */
+  region?: string;
+  /** 주요 경험 분야. 예: "지역 조사" */
+  expertise?: string;
+}
+
+/** 온보딩 로딩 화면에 순환 표시되는 경험 카드 예시 (시연용 예시 — 실제 회원 데이터 아님) */
+export interface SampleExperience {
+  kind: 'experience';
+  id: string;
+  card: ExperienceCardData;
   sameClusterPercent: number;
-  imageUrl: string;
 }
 
 /** 온보딩 로딩 화면에 순환 표시되는 프로필 예시 카드 */
@@ -54,7 +91,7 @@ export interface SampleProfile {
   trustScore: number;
 }
 
-export type SampleCard = SampleCluster | SampleProfile;
+export type SampleCard = SampleExperience | SampleProfile;
 
 /** 온보딩 3단계 — 사용자에게 배정된 군집 */
 export interface ClusterResult {

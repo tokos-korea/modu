@@ -1,5 +1,5 @@
 import { Navigate, type RouteObject } from 'react-router';
-import { PATHS } from '../config/routes';
+import { DEV_PATHS, PATHS } from '../config/routes';
 import { AppLayout } from '../features/app-shell/AppLayout';
 import { HomePage } from '../features/home/HomePage';
 import { MissionsPage } from '../features/missions/MissionsPage';
@@ -28,7 +28,17 @@ import {
  *   온보딩 4단계 → /interview, /analyzing, /cluster, /profile
  *   메인 앱 5개  → /home, /missions, /teams, /story, /ranking
  *   그 외 주소   → / 로 이동
+ *   (개발 모드 전용) /dev/experience-cards → 경험 카드 미리보기 — 배포 빌드에서는 코드째 빠진다
  */
+const devRoutes: RouteObject[] = import.meta.env.DEV
+  ? [
+      {
+        path: DEV_PATHS.experienceCards,
+        lazy: async () => ({ Component: (await import('../features/dev/ExperienceCardPreview')).ExperienceCardPreview }),
+      },
+    ]
+  : [];
+
 export const routes: RouteObject[] = [
   {
     element: <RootLayout />,
@@ -60,6 +70,7 @@ export const routes: RouteObject[] = [
           { path: PATHS.ranking, loader: rankingLoader, element: <RankingPage /> },
         ],
       },
+      ...devRoutes,
       { path: '*', element: <Navigate to="/" replace /> },
     ],
   },

@@ -16,6 +16,11 @@ export const PATHS = {
 
 export type AppPath = (typeof PATHS)[keyof typeof PATHS];
 
+/** 개발 모드(npm run dev)에서만 열리는 확인용 화면 — 배포 빌드에는 없다 */
+export const DEV_PATHS = {
+  experienceCards: '/dev/experience-cards',
+} as const;
+
 /** 온보딩 진행 순서 (진행 표시 점과 '다음' 버튼 목적지에 사용) */
 export const ONBOARDING_FLOW = [PATHS.interview, PATHS.analyzing, PATHS.cluster, PATHS.profile] as const;
 

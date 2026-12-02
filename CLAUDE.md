@@ -29,12 +29,15 @@
 | 시연용 가상 데이터 | `src/data/mock/` |
 | 라우트 로더 · 로더 데이터 훅 | `src/app/routeData.ts` |
 | 시간 · 경로 · 이미지 · 환경 · 표시 규칙 | `src/config/` |
+| 경험 유형 12종 · 그림 연결 · 그림별 글자 좌표 | `config/experienceTypes.ts` · `config/assets.ts` · `config/experienceCardLayouts.ts` |
+| 외부 응답 → 도메인 타입 변환 | `src/services/mappers/` |
 | 디자인 토큰 · 전역 CSS | `src/styles/` |
 
 - **UI 컴포넌트는 `dataSource`를 직접 부르지 않는다.** 화면 진입 시 필요한 데이터는 `routeData.ts`의 로더로 불러오고, 사용자 동작으로 생기는 요청(예: 이야기 생성)만 기능 훅에서 호출한다.
 - **화면 문구에 데이터 값을 직접 쓰지 않는다.** 이름 · 점수 · 개수 등은 데이터에서 계산한다 (예: “경험자산 카드 6장” → `user.assets.length`).
 - 대기 시간 같은 숫자는 `config/timings.ts`에만 둔다.
 - 화면 이동은 `config/routes.ts`의 `PATHS` 상수만 사용한다.
+- 경험 카드는 `components/experience/ExperienceCard` 하나로 그린다. 로고 · 제목 · 설명 · 아이콘 · 공란은 그림에 이미 있으므로 HTML로 다시 만들지 않고, 그림의 빈 6칸에 데이터만 얹는다. 그림을 바꾸면 `experienceCardLayouts.ts`의 좌표를 그림을 보고 다시 측정한다(그림마다 위치가 다름).
 - 이미지는 `config/assets.ts`에서 import 한다. 이미지가 없거나 깨져도 화면이 망가지지 않도록 `FallbackImage`를 쓴다.
 
 ## 실제 서비스 연결 시 (Supabase · AI · STT)
