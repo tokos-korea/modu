@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ONBOARDING_FLOW, SITE_NAME, type AppPath } from '../../config/routes';
+import { ONBOARDING_FLOW, SITE_NAME, SITE_TAGLINE, type AppPath } from '../../config/routes';
 import { ButtonLink } from '../../components/ui/Button';
 import { cx } from '../../lib/cx';
 import styles from './OnboardingStage.module.css';
@@ -13,13 +13,14 @@ interface OnboardingStageProps {
   children: ReactNode;
 }
 
-/** 온보딩 화면 공통 틀: 브랜드 표기 + 진행 점 + 본문 + 하단 안내 */
+/** 온보딩 화면 공통 틀: 브랜드 표기(이름 + 부제목) + 진행 점 + 본문 + 하단 안내 */
 export function OnboardingStage({ step, raised = false, footer, children }: OnboardingStageProps) {
   const total = ONBOARDING_FLOW.length;
   return (
     <div className={cx(styles.stage, raised && styles.raised)}>
       <div className={styles.brandmark} aria-hidden="true">
-        {SITE_NAME}
+        <span className={styles.brandName}>{SITE_NAME}</span>
+        <span className={styles.brandTagline}>{SITE_TAGLINE}</span>
       </div>
       <div
         className={styles.steps}

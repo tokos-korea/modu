@@ -67,7 +67,6 @@ export function InterviewScreen() {
       <h1 className={styles.ask} tabIndex={-1}>
         어떤 삶을 살아오셨습니까?
       </h1>
-      <p className={styles.askSub}>편하게 이야기하듯 말씀해 주세요.</p>
 
       <div className={styles.listening}>
         <b aria-hidden="true" /> 듣고 있습니다

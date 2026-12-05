@@ -160,7 +160,7 @@ export interface RankingBoard {
   entries: RankEntry[];
 }
 
-export type StoryFormatId = 'interview' | 'essay' | 'video-script' | 'lesson';
+export type StoryFormatId = 'essay' | 'video' | 'self-help';
 
 export interface StoryFormat {
   id: StoryFormatId;
@@ -178,7 +178,7 @@ export interface StoryQna {
 }
 
 export interface StoryResult {
-  /** 실제로 만들어진 형식 (현재 mock 은 요청과 무관하게 항상 interview) */
+  /** 실제로 만들어진 형식 (현재 mock 은 요청한 형식 이름만 따르고 내용은 항상 같은 예시 글) */
   format: StoryFormatId;
   title: string;
   sections: StoryQna[];

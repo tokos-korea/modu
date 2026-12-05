@@ -78,7 +78,7 @@ function SampleCardView({ card, fade }: { card: SampleCard; fade: string | undef
  * ⚠️ 실제 분석은 수행하지 않는다. mock 은 TIMINGS.mockAnalysisMs 뒤 고정된 결과로 넘어간다.
  */
 export function AnalyzingScreen() {
-  const { onboarding, user } = useOnboardingData();
+  const { onboarding } = useOnboardingData();
   const cards = onboarding.sampleCards;
   const { progress, stageIndex, done } = useAnalysis(ANALYZING_STAGES.length);
   const { current, previous } = useCardCrossfade(cards.length, {
@@ -91,13 +91,12 @@ export function AnalyzingScreen() {
     cards.flatMap((card) => (card.kind === 'experience' ? [EXPERIENCE_ART_IMAGES[resolveArtId(card.card, 'example')]] : [])),
   );
   const stageText = ANALYZING_STAGES[stageIndex] ?? '';
-  const doneText = `경험자산 카드 ${user.assets.length}장이 만들어졌습니다`;
 
   return (
     <OnboardingStage step={2}>
       {/* 화면 읽기 프로그램용 진행 알림 (항상 존재해야 변경이 읽힌다) */}
       <p className="sr-only" role="status">
-        {done ? `AI 군집 및 프로필 설정이 완료되었습니다. ${doneText}` : stageText}
+        {done ? 'AI 경험 카드 및 프로필 생성이 완료되었습니다.' : stageText}
       </p>
 
       {!done ? (
@@ -114,7 +113,7 @@ export function AnalyzingScreen() {
           </div>
 
           <h1 className={styles.loadTitle} tabIndex={-1}>
-            AI 군집 및 프로필을 생성중 입니다...
+            AI 경험 카드 및 프로필을 생성 중입니다.
           </h1>
           <p className={styles.loadStatus}>
             <span key={stageIndex} className={styles.statusText}>
@@ -140,11 +139,10 @@ export function AnalyzingScreen() {
             </svg>
           </div>
           <h1 className={styles.loadTitle} tabIndex={-1}>
-            AI 군집 및 프로필 설정이
+            AI 경험 카드 및 프로필
             <br />
-            완료되었습니다.
+            생성이 완료되었습니다.
           </h1>
-          <p className={cx(styles.loadStatus, styles.loadStatusDone)}>{doneText}</p>
           <NextLink to={PATHS.cluster} visible />
         </div>
       )}

@@ -1,8 +1,10 @@
 import type { MouseEvent } from 'react';
 import { Link, NavLink, Outlet } from 'react-router';
 import { useCurrentUser } from '../../app/routeData';
+import { FallbackImage } from '../../components/ui/FallbackImage';
 import { Icon } from '../../components/ui/Icon';
-import { PATHS, SITE_NAME } from '../../config/routes';
+import { IMAGES } from '../../config/assets';
+import { PATHS, SITE_NAME, SITE_TAGLINE } from '../../config/routes';
 import { BOTTOM_NAV_ITEMS, NAV_ITEMS } from './navItems';
 import styles from './AppLayout.module.css';
 
@@ -19,12 +21,20 @@ export function AppLayout() {
       <header className={styles.header}>
         <div className={styles.headerIn}>
           <Link to={PATHS.home} className={`${styles.brand} hit-area`}>
-            <span className={styles.brandMark}>
-              <Icon name="groups" size={20} />
-            </span>
+            {/* 로고는 옆 글자(나이태)와 같은 뜻이라 화면 읽기에서는 건너뛴다 */}
+            <FallbackImage
+              src={IMAGES.logo}
+              alt=""
+              className={styles.brandLogo}
+              fallback={
+                <span className={styles.brandMark}>
+                  <Icon name="groups" size={20} />
+                </span>
+              }
+            />
             <span className={styles.brandText}>
               <strong>{SITE_NAME}</strong>
-              <small>나무의 나이태처럼 당신의 경험과 삶을 선명하게</small>
+              <small>{SITE_TAGLINE}</small>
             </span>
           </Link>
 

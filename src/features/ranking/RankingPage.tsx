@@ -9,10 +9,10 @@ export function RankingPage() {
   const { ranking } = useRankingData();
 
   return (
-    <PageContainer narrow>
+    <PageContainer narrow className={styles.page}>
       <PageHeader
         title="나의 랭킹"
-        description={`${ranking.clusterName} 군집 ${formatNumber(ranking.totalMembers)}명 기준입니다. 점수는 사람의 가치를 매기는 숫자가 아니라, 얼마나 활동하고 검증되었는지를 보여주는 기록입니다.`}
+        description="미션을 통해 회원님이 쌓아둔 활동 점수를 매긴 랭킹입니다. 상위권 회원님께는 특별 프로모션이 제공됩니다."
       />
 
       <ol className={styles.list} aria-label={`${ranking.clusterName} 군집 순위`}>
@@ -46,7 +46,7 @@ export function RankingPage() {
         ))}
       </ol>
 
-      <Notice icon="info">순위는 매주 월요일에 갱신됩니다. 경험 카드를 추가하거나 미션을 완료하면 점수가 오릅니다.</Notice>
+      <Notice icon="info">순위는 매주 월요일에 갱신됩니다. 미션을 완료하면 점수가 오릅니다.</Notice>
     </PageContainer>
   );
 }

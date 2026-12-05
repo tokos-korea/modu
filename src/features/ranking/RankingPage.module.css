@@ -1,4 +1,10 @@
 /* 랭킹 — Stitch 디자인 언어 적용 */
+/* PC: 내용이 위쪽에 붙어 보여 위 여백을 늘린다 (2026-12-05 요청) */
+@media (min-width: 1024px) {
+  .page {
+    --page-pad-top: 64px;
+  }
+}
 .list {
   display: flex;
   flex-direction: column;

@@ -2,7 +2,7 @@
 .wrap {
   max-width: calc(var(--content-max) + 2 * var(--page-gutter));
   margin: 0 auto;
-  padding: 28px var(--page-gutter) 80px;
+  padding: var(--page-pad-top, 28px) var(--page-gutter) 80px;
 }
 .narrow {
   max-width: calc(var(--content-narrow) + 2 * var(--page-gutter));

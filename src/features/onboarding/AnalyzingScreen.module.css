@@ -17,9 +17,6 @@
   display: inline-block;
   animation: crossIn 0.5s ease-in-out both;
 }
-.loadStatusDone {
-  margin-bottom: 0;
-}
 .bar {
   width: min(440px, 80vw);
   height: 6px;

@@ -71,6 +71,7 @@ export const mockDataSource: DataSource = {
   getMissions: () => Promise.resolve(MOCK_MISSIONS),
   getTeamProjects: () => Promise.resolve(MOCK_TEAM_PROJECTS),
   getRanking: () => Promise.resolve(MOCK_RANKING),
-  // 알려진 한계: request.format / request.text 를 반영하지 않는다 (PROGRESS.md 참고)
-  generateStory: (_request, signal) => delay(TIMINGS.storyGenerateMs, MOCK_STORY_RESULT, signal),
+  // 알려진 한계: 형식 이름만 요청을 따르고, 내용은 request.text 와 무관한 고정 예시 글이다 (PROGRESS.md 참고)
+  generateStory: (request, signal) =>
+    delay(TIMINGS.storyGenerateMs, { ...MOCK_STORY_RESULT, format: request.format }, signal),
 };

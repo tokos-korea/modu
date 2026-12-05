@@ -157,6 +157,15 @@
   color: var(--secondary);
   flex-shrink: 0;
 }
+.actions {
+  display: flex;
+  gap: 8px;
+}
+/* 임시저장: 생성하기 옆 보조 버튼 (같은 높이) */
+.draftButton {
+  width: auto;
+  padding: 12px 20px;
+}
 
 .genLoading {
   display: flex;
@@ -239,6 +248,14 @@
   }
   .tools > :last-child {
     width: 100%;
+  }
+  /* 생성하기가 주 동작이라 넓게, 임시저장은 글자 폭만큼 */
+  .actions > * {
+    flex: 1;
+    white-space: nowrap;
+  }
+  .actions > .draftButton {
+    flex: 0 0 auto;
   }
   .result {
     padding: 22px 18px;

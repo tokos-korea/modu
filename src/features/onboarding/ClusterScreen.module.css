@@ -9,6 +9,8 @@
 .card {
   position: relative;
   width: min(720px, 94vw);
+  /* 태블릿 세로 · 휴대폰: 화면 높이가 모자라면 카드 폭을 줄여 '다음' 버튼까지 한 화면에 (그림 3:2 비율 유지) */
+  width: min(720px, 94vw, max(300px, calc((100dvh - 600px) * 1.5)));
   background: var(--surface);
   overflow: hidden;
   border-radius: var(--r-xl);
@@ -91,6 +93,7 @@
     margin-top: 20px;
   }
   .note {
+    max-width: none;
     margin-top: 12px;
   }
   .card {

@@ -1,10 +1,9 @@
 import type { StoryFormat, StoryResult } from '../../types/domain';
 
 export const STORY_FORMATS: StoryFormat[] = [
-  { id: 'interview', label: '인터뷰 원고' },
-  { id: 'essay', label: '에세이' },
-  { id: 'video-script', label: '영상 대본' },
-  { id: 'lesson', label: '교육 자료' },
+  { id: 'essay', label: '소설/에세이' },
+  { id: 'video', label: '영상 컨텐츠' },
+  { id: 'self-help', label: '자기계발서' },
 ];
 
 /** 입력창에 미리 채워 두는 예시 원문 */
@@ -18,16 +17,16 @@ export const STORY_PLACEHOLDER =
 export const STORY_PROGRESS_MESSAGES = [
   '이야기를 읽고 있습니다',
   '시간 순서를 정리하고 있습니다',
-  '인터뷰 형식으로 다듬고 있습니다',
+  '선택하신 형식으로 다듬고 있습니다',
 ] as const;
 
 /**
  * 시연용 고정 결과.
- * ⚠️ 알려진 한계: 형식 선택과 입력 내용에 관계없이 항상 이 인터뷰 원고가 나온다.
+ * ⚠️ 알려진 한계: 형식 선택과 입력 내용에 관계없이 항상 이 예시 글(질문·답 형태)이 나온다. 결과 제목의 형식 이름만 선택을 따른다.
  *    실제 AI 연동 단계에서 해결한다 (PROGRESS.md 참고).
  */
 export const MOCK_STORY_RESULT: StoryResult = {
-  format: 'interview',
+  format: 'essay',
   title: '우물이 있던 자리 — 안동 구시장 45년',
   sections: [
     {

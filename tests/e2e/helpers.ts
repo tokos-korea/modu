@@ -24,7 +24,7 @@ export function isNarrow(page: Page): boolean {
 
 export const APP_ROUTES = [
   { path: '/interview', heading: '어떤 삶을 살아오셨습니까?' },
-  { path: '/analyzing', heading: 'AI 군집 및 프로필을 생성중 입니다...' },
+  { path: '/analyzing', heading: 'AI 경험 카드 및 프로필을 생성 중입니다.' },
   { path: '/cluster', heading: '지역 경험자형' },
   { path: '/profile', heading: 'AI 프로필 작성이 완료되었습니다' },
   { path: '/home', heading: '김순자 님은 지역 경험자형입니다' },

@@ -118,8 +118,8 @@ describe('시간 흐름이 있는 화면', () => {
     await act(() => vi.advanceTimersByTimeAsync(TIMINGS.analyzingCrossfadeMs));
     expect(shownCards()).toEqual(['s-living']);
     await act(() => vi.advanceTimersByTimeAsync(TIMINGS.mockAnalysisMs - TIMINGS.analyzingCardMs - TIMINGS.analyzingCrossfadeMs));
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('AI 군집 및 프로필 설정이완료되었습니다.');
-    expect(screen.getByText('경험자산 카드 6장이 만들어졌습니다')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('AI 경험 카드 및 프로필생성이 완료되었습니다.');
+    expect(screen.queryByText(/경험자산 카드 \d+장이 만들어졌습니다/)).toBeNull();
     expect(screen.getByRole('link', { name: '다음' })).toHaveAttribute('href', '/cluster');
     expect(container.querySelectorAll('article')).toHaveLength(0);
   });
@@ -139,8 +139,13 @@ describe('시간 흐름이 있는 화면', () => {
     const { user } = renderRoute('/story', { fakeTimers: true });
     const generate = await screen.findByRole('button', { name: 'AI로 생성하기' });
 
-    await user.click(screen.getByRole('button', { name: '에세이' }));
-    expect(screen.getByRole('button', { name: '에세이' })).toHaveAttribute('aria-pressed', 'true');
+    // 기록 형태: 소설/에세이 · 영상 컨텐츠 · 자기계발서 (인터뷰 원고 없음)
+    expect(screen.getAllByRole('button', { pressed: false }).map((el) => el.textContent)).toEqual(
+      expect.arrayContaining(['영상 컨텐츠', '자기계발서']),
+    );
+    expect(screen.queryByRole('button', { name: '인터뷰 원고' })).toBeNull();
+    await user.click(screen.getByRole('button', { name: '자기계발서' }));
+    expect(screen.getByRole('button', { name: '자기계발서' })).toHaveAttribute('aria-pressed', 'true');
 
     await user.click(generate);
     expect(generate).toBeDisabled();
@@ -152,8 +157,13 @@ describe('시간 흐름이 있는 화면', () => {
     await act(() => vi.advanceTimersByTimeAsync(2300));
     expect(screen.getByRole('heading', { name: '우물이 있던 자리 — 안동 구시장 45년' })).toBeInTheDocument();
     expect(generate).toBeEnabled();
-    // 알려진 한계: 에세이를 골라도 인터뷰 원고가 나온다
-    expect(screen.getAllByText(/인터뷰 원고가 만들어졌습니다/).length).toBeGreaterThan(0);
+    // 결과 제목은 고른 형식 이름을 따른다 (내용은 같은 예시 글 — 알려진 한계)
+    expect(screen.getAllByText(/자기계발서가 만들어졌습니다/).length).toBeGreaterThan(0);
+    // 임시저장은 미구현 → 프로토타입 안내
+    const alert = vi.spyOn(window, 'alert').mockImplementation(() => {});
+    await user.click(screen.getByRole('button', { name: '임시저장' }));
+    expect(alert).toHaveBeenCalledWith('프로토타입 화면입니다.');
+    alert.mockRestore();
   });
 
   it('이야기 만들기: 화면을 벗어나면 생성 요청과 타이머가 정리된다', async () => {

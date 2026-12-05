@@ -10,7 +10,7 @@ export function TeamsPage() {
     <PageContainer>
       <PageHeader
         title="팀 프로젝트"
-        description="혼자서는 맡기 어려운 규모의 과제를, 경험이 비슷하거나 서로 보완되는 분들이 한 팀으로 수행합니다. 팀 구성은 AI가 제안하고 참여는 회원님이 결정하십니다."
+        description="혼자서는 맡기 어려운 규모의 과제를, 경험이 비슷하거나 서로 보완되는 분들이 한 팀으로 수행합니다."
         aside={<OpportunitySummary items={teams} countLabel="추천 프로젝트" />}
       />
       <OpportunityList items={teams} />

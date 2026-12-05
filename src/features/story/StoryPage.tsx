@@ -17,10 +17,9 @@ import { useStoryGenerator } from './useStoryGenerator';
 import styles from './StoryPage.module.css';
 
 const FORMAT_ICONS: Record<StoryFormatId, IconName> = {
-  interview: 'chat',
   essay: 'book',
-  'video-script': 'video',
-  lesson: 'school',
+  video: 'video',
+  'self-help': 'school',
 };
 
 function prefersReducedMotion(): boolean {
@@ -29,12 +28,12 @@ function prefersReducedMotion(): boolean {
 
 /**
  * 나만의 이야기 만들기.
- * ⚠️ AI 생성은 시연용: 형식 선택·입력 내용과 관계없이 고정된 인터뷰 원고가 나온다 (PROGRESS.md 참고).
+ * ⚠️ AI 생성은 시연용: 형식 선택·입력 내용과 관계없이 고정된 예시 글이 나온다(제목의 형식 이름만 선택을 따름). 임시저장도 미구현 (PROGRESS.md 참고).
  */
 export function StoryPage() {
   const inputId = useId();
   const formatLabelId = useId();
-  const [format, setFormat] = useState<StoryFormatId>('interview');
+  const [format, setFormat] = useState<StoryFormatId>('essay');
   const [text, setText] = useState(STORY_DEFAULT_DRAFT);
   const mic = useMicPrototype();
   const story = useStoryGenerator(STORY_PROGRESS_MESSAGES.length);
@@ -62,7 +61,7 @@ export function StoryPage() {
     <PageContainer narrow>
       <PageHeader
         title="나만의 이야기 만들기"
-        description="기억나는 대로 적어 주세요. 문장이 매끄럽지 않아도, 순서가 뒤섞여도 괜찮습니다. AI가 정리해 드립니다."
+        description="회원님의 경험을 하나의 컨텐츠 자산으로 만들어 드립니다. 가장 아름다웠던 이야기를 말해주세요."
       />
 
       <p className={styles.formatLabel} id={formatLabelId}>
@@ -108,7 +107,7 @@ export function StoryPage() {
             <Icon name="mic" size={24} />
           </button>
           <div>
-            <p className={styles.voiceTitle}>음성으로 편하게 말씀하셔도 됩니다</p>
+            <p className={styles.voiceTitle}>음성으로 제작하기</p>
             <p className={styles.voiceSub} aria-hidden="true">
               {mic.hintVisible ? mic.hintText : '마이크 버튼을 누르고 말씀해 주세요.'}
             </p>
@@ -117,12 +116,19 @@ export function StoryPage() {
 
         <div className={styles.tools}>
           <span className={styles.hint}>
-            <Icon name="clock" size={18} />약 30초 정도 걸립니다. 결과는 언제든 고치실 수 있습니다.
+            <Icon name="clock" size={18} />
+            결과는 언제든 수정이 가능합니다.
           </span>
-          <Button variant="primary" onClick={runGenerate} disabled={loading}>
-            <Icon name="sparkle" size={18} />
-            AI로 생성하기
-          </Button>
+          <div className={styles.actions}>
+            {/* ⚠️ 임시저장 미구현 — 프로토타입 안내만 띄운다 */}
+            <Button variant="line" className={styles.draftButton} onClick={notifyPrototype}>
+              임시저장
+            </Button>
+            <Button variant="primary" onClick={runGenerate} disabled={loading}>
+              <Icon name="sparkle" size={18} />
+              AI로 생성하기
+            </Button>
+          </div>
         </div>
 
         <p className="sr-only" role="status">
@@ -161,7 +167,7 @@ export function StoryPage() {
               내 프로필에 저장
             </Button>
             <Button variant="sm" onClick={notifyPrototype}>
-              영상 대본으로 바꾸기
+              영상 컨텐츠로 바꾸기
             </Button>
             <Button variant="sm" onClick={notifyPrototype}>
               가족에게 보내기
@@ -174,8 +180,10 @@ export function StoryPage() {
       )}
 
       <Notice icon="shield" title="원문 보관 및 공개 범위 안내">
-        원문은 그대로 보관됩니다. AI가 정리한 글은 회원님이 확인하고 승인하기 전에는 어디에도 공개되지 않으며,
-        음성·사진·글의 이용 범위는 회원님이 직접 정하실 수 있습니다.
+        원문은 대외 비공개로 약 30일 동안 보관되며 30일 이후 자동 삭제 처리됩니다.
+        <br />
+        AI가 제작한 컨텐츠는 회원님이 확인하고 승인하기 전에는 어디에도 공개되지 않으며, 음성·사진·글의 이용 범위는
+        회원님이 직접 정하실 수 있습니다.
       </Notice>
     </PageContainer>
   );

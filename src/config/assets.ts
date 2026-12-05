@@ -5,6 +5,7 @@
  *
  * 원본 → 사이트용 파일 (경험 카드 그림은 1536×1024 PNG → WebP 품질 86 으로 변환해 용량 축소)
  *   image/첫번째 이미지.png → ai-guide-robot.png (1단계 AI 로봇, 1:1 투명 PNG)
+ *   파비콘 원본(naitae-favicon.zip 의 512px) → naitae-logo.png (헤더 로고, 둥근 사각만 잘라 144px · 모서리 투명)
  *
  *   경험 카드 12종 (원본: new image/시니어 이미지(카드)/<유형 이름>.png — 금색 테두리 · 둥근 모서리까지 포함된 카드 규격)
  *     → exp-card-<유형 ID>.webp
@@ -19,6 +20,7 @@
  * 이미지가 없거나 불러오지 못하면 각 화면이 그라데이션/기본 그림으로 자동 대체한다.
  */
 import aiGuideRobot from '../assets/images/ai-guide-robot.png';
+import logo from '../assets/images/naitae-logo.png';
 import cardAgriculture from '../assets/images/exp-card-agriculture.webp';
 import cardBusiness from '../assets/images/exp-card-business.webp';
 import cardCare from '../assets/images/exp-card-care.webp';
@@ -40,6 +42,7 @@ import type { ExperienceTypeId } from '../types/domain';
 
 export const IMAGES = {
   aiGuideRobot,
+  logo,
   clusterRegional: exampleRegional,
   homeHero: exampleHobby,
 } as const;

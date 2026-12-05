@@ -16,15 +16,15 @@ describe('mockDataSource', () => {
     expect(settled).toBe(false);
     await vi.advanceTimersByTimeAsync(1);
     const result = await promise;
-    // 알려진 한계: 요청 형식과 무관하게 interview 결과 (PROGRESS.md)
-    expect(result.format).toBe('interview');
+    // 알려진 한계: 형식 이름만 요청을 따르고 내용은 같은 예시 글 (PROGRESS.md)
+    expect(result.format).toBe('essay');
     expect(result.sections).toHaveLength(3);
   });
 
   it('취소하면 AbortError 로 끝나고 타이머가 남지 않는다', async () => {
     vi.useFakeTimers();
     const controller = new AbortController();
-    const promise = mockDataSource.generateStory({ format: 'interview', text: '' }, controller.signal);
+    const promise = mockDataSource.generateStory({ format: 'video', text: '' }, controller.signal);
     controller.abort();
     await expect(promise).rejects.toMatchObject({ name: 'AbortError' });
     expect(vi.getTimerCount()).toBe(0);

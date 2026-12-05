@@ -38,3 +38,5 @@ export const PAGE_TITLES: Record<AppPath, string> = {
 };
 
 export const SITE_NAME = '나이태';
+/** 사이트 부제목 — 헤더 로고 아래 · 온보딩 화면 위쪽 */
+export const SITE_TAGLINE = '나무의 나이태처럼 당신의 경험과 삶을 선명하게';

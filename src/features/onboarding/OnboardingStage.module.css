@@ -6,7 +6,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 104px 20px 88px;
+  padding: 124px 20px 88px;
   position: relative;
   text-align: center;
   /* 카드 넘김 등 기울어진 요소가 옆으로 삐져나와 가로 스크롤이 생기지 않도록 (스크롤 영역은 만들지 않는 clip) */
@@ -18,13 +18,28 @@
 }
 .brandmark {
   position: absolute;
-  top: 36px;
+  top: 24px;
   left: 0;
   right: 0;
-  font-size: 0.75rem;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+}
+.brandName {
+  font-size: 0.875rem;
   font-weight: 800;
   letter-spacing: 0.32em;
-  color: var(--text-muted);
+  /* 자간이 오른쪽 끝에도 붙어 글자가 왼쪽으로 치우쳐 보이지 않도록 */
+  margin-right: -0.32em;
+  color: var(--primary);
+}
+.brandTagline {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.4;
 }
 .stageFoot {
   position: absolute;
@@ -39,7 +54,7 @@
 /* — 진행 표시 — */
 .steps {
   position: absolute;
-  top: 62px;
+  top: 90px;
   left: 0;
   right: 0;
   display: flex;
@@ -79,7 +94,7 @@
 /* PC: 위 여백을 줄여 내용을 위로 올린다. 화면이 넉넉하면 그대로 가운데 정렬 */
 @media (min-width: 900px) {
   .raised {
-    padding-top: 84px;
+    padding-top: 120px;
     padding-bottom: 32px;
   }
 }
@@ -87,7 +102,7 @@
 @media (max-width: 640px) {
   .stage {
     justify-content: flex-start;
-    padding-top: 100px;
+    padding-top: 116px;
   }
   .next {
     margin-top: 32px;
@@ -103,11 +118,15 @@
     justify-content: flex-start;
     padding: 64px 20px 56px;
   }
+  /* 높이가 낮으므로 이름과 부제목을 한 줄로 */
   .brandmark {
-    top: 14px;
+    top: 12px;
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
   }
   .steps {
-    top: 38px;
+    top: 40px;
   }
   .stageFoot {
     bottom: 12px;

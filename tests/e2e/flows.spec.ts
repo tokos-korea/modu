@@ -29,8 +29,7 @@ test.describe('기능 흐름', () => {
     await expect(page).toHaveURL(urlFor('/analyzing'));
     await expect(page.getByRole('progressbar')).toBeVisible();
     await page.clock.runFor(15_000);
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/완료되었습니다/);
-    await expect(page.getByText('경험자산 카드 6장이 만들어졌습니다', { exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('AI 경험 카드 및 프로필생성이 완료되었습니다.');
     await page.getByRole('link', { name: '다음' }).click();
 
     await expect(page).toHaveURL(urlFor('/cluster'));
@@ -114,8 +113,9 @@ test.describe('기능 흐름', () => {
   test('이야기 만들기: 형식 선택 · 생성 · 프로토타입 안내', async ({ page }) => {
     await freezeClock(page);
     await page.goto(appUrl('/story'));
-    await page.getByRole('button', { name: '에세이' }).click();
-    await expect(page.getByRole('button', { name: '에세이' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByRole('button', { name: '인터뷰 원고' })).toHaveCount(0);
+    await page.getByRole('button', { name: '영상 컨텐츠' }).click();
+    await expect(page.getByRole('button', { name: '영상 컨텐츠' })).toHaveAttribute('aria-pressed', 'true');
 
     const generate = page.getByRole('button', { name: 'AI로 생성하기' });
     await generate.click();
