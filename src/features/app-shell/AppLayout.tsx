@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet } from 'react-router';
 import { useCurrentUser } from '../../app/routeData';
 import { Icon } from '../../components/ui/Icon';
 import { PATHS, SITE_NAME } from '../../config/routes';
-import { NAV_ITEMS } from './navItems';
+import { BOTTOM_NAV_ITEMS, NAV_ITEMS } from './navItems';
 import styles from './AppLayout.module.css';
 
 /** 메인 앱 공통 틀: 상단 헤더(PC 메뉴) + 본문 + 하단 내비게이션(모바일·태블릿 세로) */
@@ -24,7 +24,7 @@ export function AppLayout() {
             </span>
             <span className={styles.brandText}>
               <strong>{SITE_NAME}</strong>
-              <small>모두를 위한 경험 연결</small>
+              <small>나무의 나이태처럼 당신의 경험과 삶을 선명하게</small>
             </span>
           </Link>
 
@@ -53,7 +53,7 @@ export function AppLayout() {
 
       <nav className={styles.bottomNav} aria-label="하단 메뉴">
         <ul>
-          {NAV_ITEMS.map((item) => (
+          {BOTTOM_NAV_ITEMS.map((item) => (
             <li key={item.to}>
               <NavLink to={item.to} aria-label={item.label}>
                 <Icon name={item.icon} size={24} />

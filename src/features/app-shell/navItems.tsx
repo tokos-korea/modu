@@ -17,3 +17,12 @@ export const NAV_ITEMS: NavItem[] = [
   { to: PATHS.story, label: '나만의 이야기 만들기', shortLabel: '이야기', icon: 'edit' },
   { to: PATHS.ranking, label: '랭킹', shortLabel: '랭킹', icon: 'bars' },
 ];
+
+/** 휴대폰 하단 메뉴 순서 — 홈을 가운데(엄지가 가장 쉽게 닿는 자리)에 둔다. PC 상단 메뉴는 NAV_ITEMS 순서 그대로 */
+const BOTTOM_NAV_ORDER: AppPath[] = [PATHS.missions, PATHS.teams, PATHS.home, PATHS.story, PATHS.ranking];
+
+export const BOTTOM_NAV_ITEMS: NavItem[] = BOTTOM_NAV_ORDER.map((to) => {
+  const item = NAV_ITEMS.find((nav) => nav.to === to);
+  if (!item) throw new Error(`하단 메뉴 항목이 없습니다: ${to}`);
+  return item;
+});

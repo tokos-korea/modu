@@ -35,7 +35,15 @@ describe('라우팅 · 화면 통합', () => {
     expect(within(mainMenu).getByRole('link', { name: '홈' })).toHaveAttribute('aria-current', 'page');
 
     const bottomMenu = screen.getByRole('navigation', { name: '하단 메뉴' });
-    expect(within(bottomMenu).getAllByRole('link')).toHaveLength(5);
+    // 휴대폰 하단 메뉴는 홈이 가운데
+    expect(within(bottomMenu).getAllByRole('link').map((el) => el.getAttribute('aria-label'))).toEqual([
+      '개인 미션',
+      '팀 프로젝트',
+      '홈',
+      '나만의 이야기 만들기',
+      '랭킹',
+    ]);
+    expect(screen.getByText('나무의 나이태처럼 당신의 경험과 삶을 선명하게')).toBeInTheDocument();
   });
 
   it('메뉴로 이동하면 주소와 화면이 바뀐다', async () => {

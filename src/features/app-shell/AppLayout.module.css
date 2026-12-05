@@ -199,10 +199,14 @@
   }
 }
 
-@media (max-width: 420px) {
+/* 소제목이 길어(2026-12-05) 좁은 휴대폰에서는 회원 칩을 밀어내므로 숨긴다 */
+@media (max-width: 540px) {
   .brandText small {
     display: none;
   }
+}
+
+@media (max-width: 420px) {
   .meText span {
     display: none;
   }
