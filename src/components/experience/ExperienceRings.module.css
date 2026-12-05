@@ -1,0 +1,43 @@
+/* 나이테 그래프 — 고리 색은 부모가 --ring-1~3 으로 정한다 (범례와 같은 값) */
+.rings {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.yearLine {
+  fill: none;
+  stroke: var(--wood-light);
+  stroke-width: 0.8;
+  opacity: 0.9;
+}
+.ring {
+  fill: none;
+  stroke-width: 4.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  /* 처음 한 번만: 고리가 그려진다 (드물게 보는 장면이라 조금 길게, 끝이 부드러운 곡선) */
+  animation: draw 900ms var(--ease-out) both;
+}
+.pith {
+  fill: var(--wood);
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* 움직임 줄이기: 그리는 움직임 대신 짧게 서서히 나타나기만 */
+@media (prefers-reduced-motion: reduce) {
+  .ring {
+    animation: fade 200ms ease both;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

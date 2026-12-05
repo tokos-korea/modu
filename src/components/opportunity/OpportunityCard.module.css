@@ -1,127 +1,123 @@
-/* 개인 미션 · 팀 프로젝트 카드 — Stitch 디자인 기준 */
+/* 개인 미션 · 팀 프로젝트 카드 — 디자인 v3: 채용 공고처럼 기관 → 제목 → 설명 → 조건 한 줄, 오른쪽에 적합도 고리 + 행동 */
 .list {
-  display: grid;
-  gap: 20px;
-}
-.card {
-  display: flex;
-  align-items: stretch;
-  gap: 28px;
-  padding: 32px 36px;
-  border-radius: var(--r-l);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
-  transition: box-shadow 0.2s;
-}
-.card:hover {
-  box-shadow: var(--shadow-md);
-}
-.main {
-  flex: 1;
-  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 16px;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color var(--dur) ease;
+}
+.main {
+  min-width: 0;
+  padding: 28px 32px;
 }
 .org {
-  align-self: flex-start;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: var(--primary-fixed);
-  color: var(--on-secondary-fixed);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-muted);
 }
 .card h2 {
-  font-size: 1.375rem;
+  margin-top: 4px;
+  font-size: 1.3125rem;
   font-weight: 700;
-  color: var(--text);
+  line-height: 1.4;
+  letter-spacing: -0.03em;
 }
 .description {
+  margin-top: 10px;
+  max-width: 68ch;
   font-size: 1rem;
   line-height: 1.7;
   color: var(--text-variant);
-  max-width: 80ch;
 }
 
-/* — 정보 칸 — */
+/* 조건: 칸 대신 세로선으로 나눈 한 줄 (좁으면 두 줄) */
 .meta {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 14px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
 }
 .metaTile {
-  display: flex;
-  align-items: center;
-  gap: 6px;
   min-width: 0;
-  padding: 9px 10px;
-  border-radius: var(--r-s);
-  background: var(--surface-low);
-  font-size: 0.875rem;
+  padding: 0 24px;
+  border-left: 1px solid var(--border);
 }
-.metaTile svg {
-  flex-shrink: 0;
-  color: var(--text-muted);
+.metaTile:first-child {
+  padding-left: 0;
+  border-left: none;
 }
 .metaTile dt {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
+  gap: 4px;
+  font-size: 0.8125rem;
+  font-weight: 500;
   color: var(--text-muted);
 }
-.metaTile dd {
-  min-width: 0;
-  font-weight: 700;
-  color: var(--text);
+.metaTile dt svg {
+  width: 14px;
+  height: 14px;
 }
-.metaDue svg {
+.metaTile dd {
+  margin-top: 2px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.metaDue dd {
   color: var(--danger);
 }
 
-/* — 관련 경험 태그 — */
+/* 관련 경험: 내 경험과 일치하는 것만 소나무색 */
 .chips {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 2px;
+  margin-top: 18px;
 }
 .chip {
   padding: 4px 10px;
   border-radius: var(--r-s);
-  background: var(--surface-high);
+  background: var(--surface-low);
   color: var(--text-variant);
-  font-size: 0.8125rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 .chipOn {
-  background: rgba(218, 226, 255, 0.6);
+  background: var(--secondary-fixed);
   color: var(--on-secondary-fixed-variant);
+  font-weight: 600;
 }
 
-/* — 팀 구성 — */
+/* 팀원 */
 .rosterRow {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto auto 1fr;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 4px;
+  gap: 8px 14px;
+  margin-top: 18px;
 }
 .rosterLabel {
-  font-size: 0.8125rem;
-  font-weight: 700;
+  font-size: 0.875rem;
+  font-weight: 500;
   color: var(--text-muted);
 }
 .roster {
   display: flex;
 }
 .face {
-  width: 34px;
-  height: 34px;
-  margin-right: -8px;
+  width: 32px;
+  height: 32px;
+  margin-left: -6px;
   border-radius: 50%;
   border: 2px solid var(--surface);
   background: var(--primary-container);
@@ -131,26 +127,28 @@
   font-size: 0.8125rem;
   font-weight: 700;
 }
+.face:first-child {
+  margin-left: 0;
+}
 .faceEmpty {
   background: var(--surface-high);
   color: var(--text-variant);
 }
 .rosterNote {
-  margin-left: 12px;
   font-size: 0.875rem;
-  color: var(--text-muted);
+  font-weight: 600;
+  color: var(--text-variant);
 }
 .progress {
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-left: auto;
-  min-width: 160px;
+  gap: 12px;
 }
 .progressBar {
   flex: 1;
-  height: 6px;
-  border-radius: 999px;
+  height: 4px;
+  border-radius: 2px;
   background: var(--surface-high);
   overflow: hidden;
 }
@@ -161,44 +159,41 @@
   background: var(--secondary);
 }
 .progress b {
-  font-size: 0.8125rem;
-  color: var(--secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-variant);
+  font-variant-numeric: tabular-nums;
 }
 
-/* — 오른쪽: 적합도 + 버튼 — */
+/* 오른쪽: 적합도 고리 + 행동 */
 .side {
-  flex-shrink: 0;
-  width: 208px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  padding-left: 28px;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px 24px;
   border-left: 1px solid var(--border);
 }
 .sideTinted {
-  padding: 24px 20px;
-  border-left: none;
-  border-radius: var(--r-l);
-  background: var(--surface-low);
+  background: transparent;
 }
 .score {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 .scoreLabel {
-  font-size: 0.9375rem;
-  font-weight: 700;
-  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-muted);
 }
 .action {
   width: 100%;
 }
 
-/* 원형 게이지 */
+/* 적합도 고리 (FitGauge) */
 .gauge {
   position: relative;
   display: grid;
@@ -214,73 +209,77 @@
 .gaugeTrack {
   fill: none;
   stroke: var(--surface-high);
-  stroke-width: 3.2;
+  stroke-width: 2.6;
 }
 .gaugeValue {
   fill: none;
   stroke: var(--secondary);
-  stroke-width: 3.2;
+  stroke-width: 2.6;
   stroke-linecap: round;
 }
 .gaugeText {
   position: relative;
-  font-size: 1.375rem;
-  font-weight: 800;
-  color: var(--secondary);
-  letter-spacing: -0.03em;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
 }
 .gaugeText small {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
+  letter-spacing: 0;
+  color: var(--text-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    border-color: var(--border-strong);
+  }
 }
 
 @media (max-width: 1023px) {
   .card {
-    flex-direction: column;
-    gap: 20px;
-    padding: 24px 20px;
+    grid-template-columns: minmax(0, 1fr);
   }
-  .meta {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .main {
+    padding: 24px 20px 20px;
   }
   .side {
-    width: auto;
     flex-direction: row;
-    justify-content: space-between;
-    padding: 18px 0 0;
+    align-items: center;
+    padding: 16px 20px 20px;
     border-left: none;
     border-top: 1px solid var(--border);
   }
-  .sideTinted {
-    padding: 16px;
-    border-top: none;
-  }
   .score {
     flex-direction: row;
-    gap: 10px;
+    gap: 12px;
   }
   .action {
     width: auto;
-    min-width: 148px;
-  }
-  .progress {
-    margin-left: 0;
-    width: 100%;
+    flex: 0 1 220px;
   }
 }
 
-@media (max-width: 380px) {
-  .meta {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 479px) {
+  .metaTile {
+    flex: 1 1 40%;
+    padding: 0 12px;
+  }
+  .metaTile:nth-child(odd) {
+    padding-left: 0;
+    border-left: none;
   }
   .side {
     flex-direction: column;
     align-items: stretch;
   }
   .score {
-    justify-content: center;
+    justify-content: flex-start;
   }
   .action {
+    flex: none;
     width: 100%;
   }
 }

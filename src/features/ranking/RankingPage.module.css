@@ -1,48 +1,120 @@
-/* 랭킹 — Stitch 디자인 언어 적용 */
-/* PC: 내용이 위쪽에 붙어 보여 위 여백을 늘린다 (2026-12-05 요청) */
-@media (min-width: 1024px) {
-  .page {
-    --page-pad-top: 64px;
-  }
+/* 랭킹 — v3: 내 위치 요약 + 가는 선으로 나눈 순위표 */
+
+/* 내 위치: 어두운 띠 (홈의 이야기 띠와 같은 재질) */
+.mySpot {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 32px;
+  margin-bottom: 28px;
+  padding: 28px 32px;
+  border-radius: var(--r-l);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--text);
+  color: #fff;
 }
-.list {
+.texture {
+  position: absolute;
+  right: -100px;
+  bottom: -170px;
+  z-index: -1;
+  width: 360px;
+  height: 360px;
+  color: rgba(255, 255, 255, 0.09);
+  pointer-events: none;
+}
+.myRank {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
+  gap: 2px;
+  padding-right: 32px;
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
+}
+.myLabel,
+.myOf {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+.myRank strong {
+  font-size: clamp(2.75rem, 2.3rem + 1.4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.myRank strong small {
+  margin-left: 2px;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.myStats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+}
+.myStats dt {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+.myStats dd {
+  margin-top: 2px;
+  font-size: 1.375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.myStats dd small {
+  margin-left: 2px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.up {
+  color: #8fdcb5;
+}
+.down {
+  color: #f3b0a8;
+}
+
+/* 순위표 */
+.list {
+  border: 1px solid var(--border);
   border-radius: var(--r-l);
   background: var(--surface);
-  box-shadow: var(--shadow-sm);
+  overflow: hidden;
 }
 .row {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 14px 16px;
-  border-radius: var(--r-m);
+  min-height: 72px;
+  padding: 14px 24px 14px 20px;
 }
-.row:nth-child(odd):not(.mine) {
-  background: var(--bg);
+.row + .row {
+  border-top: 1px solid var(--border);
 }
 .mine {
   background: var(--secondary-fixed);
-  box-shadow: inset 0 0 0 2px var(--secondary);
+}
+.mine::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--secondary);
 }
 .rank {
   flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--surface-high);
-  color: var(--text-variant);
-  display: grid;
-  place-items: center;
-  font-size: 1rem;
-  font-weight: 800;
+  width: 32px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--text-muted);
 }
 .top {
-  background: var(--gold-soft);
-  color: var(--gold-ink);
+  color: var(--wood);
 }
 .name {
   flex: 1;
@@ -53,9 +125,9 @@
   font-weight: 700;
 }
 .name h2 i {
-  margin-left: 4px;
-  padding: 1px 8px;
-  border-radius: 999px;
+  margin-left: 2px;
+  padding: 1px 7px;
+  border-radius: var(--r-s);
   background: var(--secondary);
   color: #fff;
   font-style: normal;
@@ -70,8 +142,9 @@
 .points {
   flex-shrink: 0;
   font-size: 1.125rem;
-  font-weight: 800;
-  color: var(--primary);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
 }
 .points small {
   margin-left: 2px;
@@ -80,16 +153,25 @@
   color: var(--text-muted);
 }
 
-@media (max-width: 480px) {
-  .list {
-    padding: 8px;
+@media (max-width: 640px) {
+  .mySpot {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 22px 20px;
+  }
+  .myRank {
+    padding: 0 0 18px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  .myStats {
+    gap: 12px 28px;
+  }
+  .myStats dd {
+    font-size: 1.1875rem;
   }
   .row {
     gap: 12px;
-    padding: 12px 10px;
-  }
-  .rank {
-    width: 34px;
-    height: 34px;
+    padding: 12px 16px 12px 12px;
   }
 }

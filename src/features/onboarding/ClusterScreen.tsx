@@ -41,9 +41,7 @@ export function ClusterScreen() {
         <span>회원님과 동일한 카드 소지 인원</span>
       </div>
 
-      <p className={styles.note}>
-        경험 카드는 하나만 존재하는 것이 아닙니다. 활동이 쌓이면 새로운 카드가 쌓입니다.
-      </p>
+      <p className={styles.note}>경험 카드는 하나만 존재하는 것이 아닙니다. 활동이 쌓이면 새로운 카드가 쌓입니다.</p>
 
       <NextLink to={PATHS.profile} visible={showNext} compact />
     </OnboardingStage>

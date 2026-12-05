@@ -49,7 +49,7 @@ export function Notice({ icon = 'shield', title, children }: { icon?: IconName; 
   return (
     <aside className={styles.notice}>
       <span className={styles.noticeIcon}>
-        <Icon name={icon} size={22} />
+        <Icon name={icon} size={18} />
       </span>
       <div>
         {title && <h2 className={styles.noticeTitle}>{title}</h2>}

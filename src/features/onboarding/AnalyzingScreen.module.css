@@ -1,9 +1,10 @@
-/* 2단계 AI 분석 로딩 — Stitch 디자인 기준 */
+/* 2단계 AI 분석 로딩 — v3 */
 .loadTitle {
   font-size: clamp(1.5rem, 4vw, 2rem);
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.35;
-  color: var(--primary);
+  letter-spacing: -0.02em;
+  color: var(--text);
   margin-bottom: 10px;
 }
 .loadStatus {
@@ -19,9 +20,9 @@
 }
 .bar {
   width: min(440px, 80vw);
-  height: 6px;
+  height: 4px;
   margin: 0 auto;
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--surface-high);
   overflow: hidden;
 }
@@ -30,7 +31,7 @@
   height: 100%;
   width: 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--secondary), #6691ff);
+  background: var(--secondary);
   transition: width 0.35s linear;
 }
 .check {
@@ -38,18 +39,19 @@
   height: 104px;
   margin: 0 auto 32px;
   border-radius: 50%;
-  background: var(--surface);
-  border: 2px solid var(--secondary-fixed);
-  box-shadow: 0 0 0 10px rgba(218, 226, 255, 0.4);
+  background: var(--primary);
+  box-shadow:
+    0 0 0 10px var(--secondary-fixed),
+    0 0 0 11px rgba(29, 107, 79, 0.18);
   display: grid;
   place-items: center;
-  animation: global(pop) 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+  animation: global(pop) 400ms var(--ease-out);
 }
 .check svg {
   width: 44px;
   height: 44px;
-  stroke: var(--secondary);
-  stroke-width: 2.8;
+  stroke: #fff;
+  stroke-width: 2.6;
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -79,9 +81,10 @@
   flex-direction: column;
   overflow: hidden;
   text-align: left;
-  border-radius: var(--r-xl);
+  border: 1px solid var(--border);
+  border-radius: var(--r-l);
   background: var(--surface);
-  box-shadow: 0 12px 28px rgba(5, 41, 120, 0.14);
+  box-shadow: 0 12px 32px rgba(24, 27, 25, 0.08);
   pointer-events: none;
 }
 .fadeIn {
@@ -143,9 +146,10 @@
   flex-shrink: 0;
   text-align: right;
   font-size: 2.125rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
-  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
 }
 .fcStrip b small {
   display: block;
@@ -172,16 +176,16 @@
   height: 64px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: var(--primary-container);
-  color: #fff;
+  background: var(--wood-faint);
+  color: var(--wood);
   display: grid;
   place-items: center;
   font-size: 1.5rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 .fpTop h3 {
   font-size: 1.5rem;
-  font-weight: 800;
+  font-weight: 700;
 }
 .fpTop p {
   font-size: 0.9375rem;
@@ -190,8 +194,8 @@
 .fpTag {
   margin-left: auto;
   flex-shrink: 0;
-  padding: 6px 14px;
-  border-radius: 999px;
+  padding: 5px 10px;
+  border-radius: var(--r-s);
   background: var(--secondary-fixed);
   color: var(--on-secondary-fixed-variant);
   font-size: 0.875rem;
@@ -203,22 +207,28 @@
   gap: 6px;
 }
 .fpChips span {
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--surface-low);
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-s);
+  background: var(--surface);
   color: var(--text-variant);
   font-size: 0.9375rem;
 }
 .fpStats {
   display: flex;
-  gap: 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
 }
 .fpStat {
   flex: 1;
-  padding: 14px 6px;
-  border-radius: var(--r-m);
-  background: var(--bg);
-  text-align: center;
+  padding: 0 16px;
+  text-align: left;
+}
+.fpStat:first-child {
+  padding-left: 0;
+}
+.fpStat + .fpStat {
+  border-left: 1px solid var(--border);
 }
 .fpStat em {
   display: block;
@@ -229,8 +239,9 @@
 }
 .fpStat b {
   font-size: 1.375rem;
-  font-weight: 800;
-  color: var(--primary);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
 }
 
 @media (max-width: 480px) {
@@ -267,7 +278,10 @@
   }
   .fpChips span {
     font-size: 0.8125rem;
-    padding: 5px 11px;
+    padding: 4px 8px;
+  }
+  .fpStat {
+    padding: 0 10px;
   }
   .fpStat b {
     font-size: 1.0625rem;

@@ -141,9 +141,9 @@ describe('시간 흐름이 있는 화면', () => {
     const { user } = renderRoute('/story', { fakeTimers: true });
     const generate = await screen.findByRole('button', { name: 'AI로 생성하기' });
 
-    // 기록 형태: 소설/에세이 · 영상 컨텐츠 · 자기계발서 (인터뷰 원고 없음)
+    // 기록 형태: 소설/에세이 · 영상 콘텐츠 · 자기계발서 (인터뷰 원고 없음)
     expect(screen.getAllByRole('button', { pressed: false }).map((el) => el.textContent)).toEqual(
-      expect.arrayContaining(['영상 컨텐츠', '자기계발서']),
+      expect.arrayContaining(['영상 콘텐츠', '자기계발서']),
     );
     expect(screen.queryByRole('button', { name: '인터뷰 원고' })).toBeNull();
     await user.click(screen.getByRole('button', { name: '자기계발서' }));

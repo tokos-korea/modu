@@ -10,7 +10,7 @@ export function MissionsPage() {
     <PageContainer>
       <PageHeader
         title="개인 미션"
-        description="회원님의 경험 카드와 활동 기록을 바탕으로 AI가 적합도를 계산해 골라둔 미션입니다."
+        description="경험 카드와 활동 기록으로 적합도를 계산해 골라 둔 미션입니다."
         aside={<OpportunitySummary items={missions} countLabel="추천 미션" />}
       />
       <OpportunityList items={missions} />

@@ -100,7 +100,7 @@ export function OpportunityCard({ item }: { item: Opportunity }) {
       </div>
       <div className={cx(styles.side, item.kind === 'team' && styles.sideTinted)}>
         <div className={styles.score}>
-          <FitGauge value={item.fitScore} label={copy.fitLabel} />
+          <FitGauge value={item.fitScore} label={copy.fitLabel} size={84} />
           <span className={styles.scoreLabel}>{copy.fitLabel}</span>
         </div>
         <Button variant="primary" onClick={notifyPrototype} aria-describedby={titleId} className={styles.action}>

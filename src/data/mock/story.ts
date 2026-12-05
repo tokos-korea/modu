@@ -2,7 +2,7 @@ import type { StoryFormat, StoryResult } from '../../types/domain';
 
 export const STORY_FORMATS: StoryFormat[] = [
   { id: 'essay', label: '소설/에세이' },
-  { id: 'video', label: '영상 컨텐츠' },
+  { id: 'video', label: '영상 콘텐츠' },
   { id: 'self-help', label: '자기계발서' },
 ];
 

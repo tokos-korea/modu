@@ -14,9 +14,17 @@ export function ProfileScreen() {
 
   const stats = [
     { label: '경험자산 카드', value: String(user.assets.length), unit: '장' },
-    { label: 'Experience Score', value: formatNumber(user.experienceScore), unit: '점' },
-    { label: 'Trust Score', value: String(user.trustScore), unit: '%' },
-    { label: '연결 가능 미션', value: String(user.connectableMissionCount), unit: '건' },
+    {
+      label: '경험 점수',
+      value: formatNumber(user.experienceScore),
+      unit: '점',
+    },
+    { label: '신뢰 지수', value: String(user.trustScore), unit: '%' },
+    {
+      label: '연결 가능 미션',
+      value: String(user.connectableMissionCount),
+      unit: '건',
+    },
   ];
 
   return (

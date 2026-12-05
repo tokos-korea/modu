@@ -60,7 +60,13 @@ export function InterviewScreen() {
 
       <div className={styles.wave} aria-hidden="true">
         {waveBars.map((bar, index) => (
-          <span key={index} style={{ animationDuration: bar.duration, animationDelay: bar.delay }} />
+          <span
+            key={index}
+            style={{
+              animationDuration: bar.duration,
+              animationDelay: bar.delay,
+            }}
+          />
         ))}
       </div>
 

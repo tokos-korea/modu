@@ -59,11 +59,11 @@ function SampleCardView({ card, fade }: { card: SampleCard; fade: string | undef
           <b>{card.cardCount}장</b>
         </div>
         <div className={styles.fpStat}>
-          <em>Experience</em>
+          <em>경험 점수</em>
           <b>{formatNumber(card.experienceScore)}</b>
         </div>
         <div className={styles.fpStat}>
-          <em>Trust</em>
+          <em>신뢰 지수</em>
           <b>{card.trustScore}%</b>
         </div>
       </div>
@@ -88,7 +88,9 @@ export function AnalyzingScreen() {
   });
   // 카드가 바뀔 때 그림이 늦게 뜨지 않도록 예시 그림을 미리 불러온다
   usePreloadImages(
-    cards.flatMap((card) => (card.kind === 'experience' ? [EXPERIENCE_ART_IMAGES[resolveArtId(card.card, 'example')]] : [])),
+    cards.flatMap((card) =>
+      card.kind === 'experience' ? [EXPERIENCE_ART_IMAGES[resolveArtId(card.card, 'example')]] : [],
+    ),
   );
   const stageText = ANALYZING_STAGES[stageIndex] ?? '';
 
@@ -102,11 +104,21 @@ export function AnalyzingScreen() {
       {!done ? (
         <div>
           {/* 고정된 카드 영역: 이전 카드와 다음 카드를 같은 자리에 겹쳐 두고 투명도만 교차한다 */}
-          <div className={styles.cardStage} aria-hidden="true" style={{ '--fade-ms': `${TIMINGS.analyzingCrossfadeMs}ms` } as CSSProperties}>
+          <div
+            className={styles.cardStage}
+            aria-hidden="true"
+            style={
+              {
+                '--fade-ms': `${TIMINGS.analyzingCrossfadeMs}ms`,
+              } as CSSProperties
+            }
+          >
             {cards.map((card, index) => {
               if (index === previous) return <SampleCardView key={card.id} card={card} fade={styles.fadeOut} />;
               if (index === current) {
-                return <SampleCardView key={card.id} card={card} fade={previous === null ? undefined : styles.fadeIn} />;
+                return (
+                  <SampleCardView key={card.id} card={card} fade={previous === null ? undefined : styles.fadeIn} />
+                );
               }
               return null;
             })}

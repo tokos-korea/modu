@@ -22,6 +22,8 @@ const PATHS = {
     </>
   ),
   trendUp: <path d="m3 17 6-6 4 4 8-8m0 0h-5m5 0v5" />,
+  /** 큰 글씨 전환: 큰 "가" + 작은 "가" 대신 쓰는 A 두 개 */
+  textSize: <path d="M3 19 8.5 5 14 19M5 14h7M16 19l2.75-7 2.75 7M16.9 16.6h3.7" />,
   trophy: (
     <>
       <path d="M8 4h8v5a4 4 0 0 1-8 0V4z" />

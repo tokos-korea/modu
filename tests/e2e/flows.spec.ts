@@ -114,8 +114,8 @@ test.describe('기능 흐름', () => {
     await freezeClock(page);
     await page.goto(appUrl('/story'));
     await expect(page.getByRole('button', { name: '인터뷰 원고' })).toHaveCount(0);
-    await page.getByRole('button', { name: '영상 컨텐츠' }).click();
-    await expect(page.getByRole('button', { name: '영상 컨텐츠' })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('button', { name: '영상 콘텐츠' }).click();
+    await expect(page.getByRole('button', { name: '영상 콘텐츠' })).toHaveAttribute('aria-pressed', 'true');
 
     const generate = page.getByRole('button', { name: 'AI로 생성하기' });
     await generate.click();

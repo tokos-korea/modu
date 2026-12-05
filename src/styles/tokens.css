@@ -1,37 +1,46 @@
 /* ══════════════════════════════════════════
-   디자인 토큰 — 디자인 v2 "나이테"(2026-12-06, design/v2 브랜치). 기존 Stitch 기준 값은 design/v1-stitch 브랜치에 보존.
+   디자인 토큰 — 디자인 v3 "나이테 데이터" (2026-12-06, design/v3 브랜치).
+   흰 면 + 옅은 회색 바탕 + 먹색 글자, 행동은 소나무색 하나, 나무색은 나이테 그래프 · 브랜드에만.
+   이전 값: v2 는 design/v2, Stitch(v1) 는 design/v1-stitch 브랜치.
    값 변경 시 DESIGN.md 의 표도 함께 갱신할 것.
    ══════════════════════════════════════════ */
 :root {
-  /* — 브랜드 — */
-  --primary: #173f30; /* 짙은 소나무: 로고 · 제목 · 주요 숫자 */
-  --primary-container: #1d5c45; /* 소나무: 선택된 메뉴 · 배지 */
-  --secondary: #1d6b4f; /* 행동 소나무색: 주요 버튼 · 링크 · 적합도 */
+  /* — 브랜드 · 행동 — */
+  --primary: #173f30; /* 짙은 소나무: 로고 글자 · 강조 숫자 */
+  --primary-container: #1d5c45; /* 팀원 얼굴 · 선택 상태 */
+  --secondary: #1d6b4f; /* 행동 소나무색: 주요 버튼 · 링크 · 적합도 · 진행 막대 (화면마다 강조 행동은 이 색 하나) */
   --secondary-hover: #165840;
-  --primary-fixed: #dcebe2; /* 옅은 소나무 배경 */
+  --primary-fixed: #e3f0e8; /* 옅은 소나무 배경 */
   --primary-fixed-dim: #b5d3c3; /* 짙은 바탕 위 보조 글자 */
-  --secondary-fixed: #e0eee6; /* 배지 · 선택 배경 */
+  --secondary-fixed: #e3f0e8; /* 선택 · 배지 배경 */
   --on-secondary-fixed: #0b2a1d;
-  --on-secondary-fixed-variant: #17573f; /* 옅은 소나무 위 글자 */
+  --on-secondary-fixed-variant: #17573f; /* 옅은 소나무 위 글자 (7.2:1) */
 
-  /* — 강조(변재 호박색) — */
-  --gold: #e3a740; /* 온보딩 '다음' · 짙은 바탕 위 주요 버튼 · 점수 강조 */
+  /* — 나무 (나이테 그래프 · 브랜드 표시 전용) — */
+  --wood: #8a5a2e; /* 흰 바탕 위 5.9:1 */
+  --wood-mid: #b98a5a;
+  --wood-light: #dcc4a4;
+  --wood-faint: #efe4d5; /* 5년마다 긋는 가는 나이테 */
+
+  /* — 강조(호박색) — 짙은 바탕 위 · 순위 1~3위 등 아주 제한적으로 — */
+  --gold: #e3a740;
   --gold-hi: #ecb757;
-  --gold-soft: #f5e2bd; /* 옅은 호박 배경 · 짙은 바탕 위 강조 글자 */
-  --gold-ink: #5a3a00; /* 호박 배경 위 글자 · 흰 배경 위 호박색 글자 */
+  --gold-soft: #f5e2bd;
+  --gold-ink: #5a3a00;
 
   /* — 면 — */
-  --bg: #f3f5f2; /* 페이지 배경 (안개: 차가운 회녹색) */
-  --surface: #ffffff; /* 카드 */
-  --surface-low: #eff3ef; /* 카드 안 정보 칸 */
-  --surface-container: #e6ece7;
-  --surface-high: #dde5df; /* 마우스 올림 · 진행 바 바탕 */
-  --border: #e1e6e1;
+  --bg: #f4f5f3; /* 페이지 바탕 (옅은 중성 회색) */
+  --surface: #ffffff; /* 흰 면 */
+  --surface-low: #f4f5f3; /* 흰 면 안의 옅은 칸 */
+  --surface-container: #eef0ee;
+  --surface-high: #e9ece9; /* 마우스 올림 · 진행 막대 바탕 */
+  --border: #e6e8e5; /* 구분선 · 흰 면 테두리 */
+  --border-strong: #d5d9d5;
 
   /* — 글자 — */
-  --text: #161c18;
-  --text-variant: #3d4741; /* 본문 설명 */
-  --text-muted: #56605a; /* 보조 정보 (옅은 바탕 위에서도 4.5:1 이상) */
+  --text: #181b19; /* 먹색 */
+  --text-variant: #454c48; /* 본문 설명 (흰 바탕 8.8:1) */
+  --text-muted: #626965; /* 보조 정보 (흰 5.6 · 바탕 5.2 · 마우스 올림 4.7) */
 
   /* — 상태 — */
   --success: #047857;
@@ -39,27 +48,33 @@
   --danger: #be123c;
   --danger-bg: #ffe4e6;
 
-  /* — 모양 — */
+  /* — 모양: 크기별 모서리 (가장 큰 것도 16px) — */
   --r-s: 6px;
   --r-m: 10px;
-  --r-l: 12px;
-  --r-xl: 16px; /* v2: 과하게 둥근 모서리 지양 — 가장 큰 영역도 16px */
-  --shadow-sm: 0 1px 2px rgba(22, 28, 24, 0.05);
-  --shadow-md: 0 6px 20px rgba(22, 28, 24, 0.08);
-  --shadow-header: 0 1px 0 #e1e6e1;
+  --r-l: 14px;
+  --r-xl: 16px;
+  --shadow-sm: 0 1px 2px rgba(24, 27, 25, 0.04);
+  --shadow-md: 0 8px 24px rgba(24, 27, 25, 0.08);
+  --shadow-header: 0 1px 0 #e6e8e5;
 
-  /* — 포커스 (흰 바탕 3:1 이상; 짙은 바탕 영역은 --focus 를 호박색으로 바꿔 쓴다) — */
+  /* — 포커스 (흰 바탕 6.4:1 · 짙은 바탕 영역은 --gold 로 바꿔 쓴다) — */
   --focus: #1d6b4f;
+
+  /* — 움직임 (emil-design-eng: 짧고 끝이 부드러운 곡선, 화면이 반응한다는 느낌만) — */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
 
   /* — 글꼴 — */
   --sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
     'Malgun Gothic', sans-serif;
 
   /* — 레이아웃 — */
-  --content-max: 1360px; /* PC 넓은 화면에서도 내용이 화면을 채우도록 (이전 1024px) */
-  --content-narrow: 1080px; /* 글쓰기 · 랭킹처럼 한 줄 길이를 제한하는 화면 */
-  --page-gutter: clamp(16px, 4vw, 56px); /* 화면 폭에 비례하는 좌우 여백 */
-  --header-h: 64px;
+  --content-max: 1200px;
+  --content-narrow: 880px; /* 글쓰기 · 랭킹처럼 한 줄 길이를 제한하는 화면 */
+  --page-gutter: clamp(16px, 4vw, 48px);
+  --sidebar-w: 248px; /* PC 왼쪽 메뉴 */
+  --header-h: 60px; /* 휴대폰 · 태블릿 상단 바 */
   --bottom-nav-h: 68px;
   --touch-min: 48px;
 }
@@ -68,5 +83,15 @@
 @media (max-height: 500px) and (orientation: landscape) {
   :root {
     --bottom-nav-h: 52px;
+  }
+}
+
+/* 큰 글씨 (사용자 선택, useTextSize): rem 기준을 키워 글자 · 간격 · 버튼이 비율대로 함께 커진다 */
+:root[data-text-size='large'] {
+  font-size: 118.75%; /* 19px */
+}
+@media (min-width: 1440px) {
+  :root[data-text-size='large'] {
+    font-size: 125%; /* 20px */
   }
 }

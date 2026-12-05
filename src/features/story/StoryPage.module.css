@@ -1,167 +1,182 @@
-/* 이야기 만들기 — Stitch 디자인 기준 */
+/* 이야기 만들기 — v3: 문서 편집기처럼 쓰는 화면 (세그먼트 → 쓰기 영역 → 동작 줄) */
 .formatLabel {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text-variant);
 }
+
+/* 형식 선택: 하나로 이어진 세그먼트 컨트롤 */
 .formats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
   margin-bottom: 20px;
+  padding: 4px;
+  border-radius: var(--r-m);
+  background: var(--surface-high);
 }
 .formats button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  min-height: 48px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: var(--r-s);
   color: var(--text-variant);
   font-size: 0.9375rem;
   font-weight: 600;
+  white-space: nowrap;
   transition:
-    background 0.15s,
-    color 0.15s;
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
 }
-.formats button:hover {
-  background: var(--surface-low);
+.formats button:active {
+  transform: scale(0.97);
 }
 .formats button[aria-pressed='true'] {
-  background: var(--primary);
-  color: #fff;
+  background: var(--surface);
+  color: var(--text);
   font-weight: 700;
+  box-shadow:
+    0 1px 2px rgba(24, 27, 25, 0.08),
+    0 0 0 1px var(--border);
+}
+.formats button[aria-pressed='true'] svg {
+  color: var(--secondary);
+}
+@media (hover: hover) and (pointer: fine) {
+  .formats button[aria-pressed='false']:hover {
+    color: var(--text);
+  }
 }
 
+/* 쓰기 영역 */
 .editor {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 24px;
+  border: 1px solid var(--border);
   border-radius: var(--r-l);
   background: var(--surface);
-  box-shadow: var(--shadow-md);
+  transition: border-color 160ms var(--ease-out);
 }
-.editor label {
+.editor:focus-within {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px rgba(29, 107, 79, 0.14);
+}
+.editorLabel {
+  display: block;
+  padding: 22px 24px 0;
   font-size: 1.125rem;
   font-weight: 700;
-}
-.textareaWrap {
-  position: relative;
 }
 .editor textarea {
   display: block;
   width: 100%;
-  min-height: 240px;
+  min-height: 260px;
   resize: vertical;
-  padding: 18px 18px 40px;
-  border: 1px solid transparent;
-  border-radius: var(--r-m);
-  background: var(--surface-low);
+  padding: 12px 24px 20px;
+  border: 0;
+  background: transparent;
   color: var(--text);
   font-family: inherit;
   font-size: 1.0625rem;
-  line-height: 1.8;
+  line-height: 1.85;
 }
 .editor textarea:focus {
   outline: none;
-  border-color: var(--secondary);
-  background: var(--surface);
-  box-shadow: 0 0 0 3px rgba(37, 88, 194, 0.18);
 }
 .editor textarea::placeholder {
   color: var(--text-muted);
 }
-.charCount {
-  position: absolute;
-  right: 16px;
-  bottom: 12px;
-  font-size: 0.875rem;
-  color: var(--text-muted);
-}
 
-/* — 음성 입력 (프로토타입) — */
+/* 편집기 아래 줄: 음성 입력 + 글자 수 */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px 10px 12px;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 var(--r-l) var(--r-l);
+  transition: background-color 200ms var(--ease-out);
+}
+.voiceOn {
+  background: #fdf1ef;
+}
 .voice {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 16px;
-  border-radius: var(--r-m);
-  background: var(--surface-low);
-  transition: background 0.2s;
-}
-.voiceOn {
-  background: #fff1f0;
+  gap: 10px;
+  min-width: 0;
 }
 .mic {
   flex-shrink: 0;
-  width: 56px;
-  height: 56px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
-  background: var(--secondary);
-  color: #fff;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
   display: grid;
   place-items: center;
-  box-shadow: 0 6px 16px rgba(37, 88, 194, 0.3);
   transition:
-    background 0.2s,
-    transform 0.15s;
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
 }
-.mic:hover {
-  background: var(--secondary-hover);
+.mic:active {
+  transform: scale(0.95);
+}
+@media (hover: hover) and (pointer: fine) {
+  .mic[aria-pressed='false']:hover {
+    border-color: var(--text-muted);
+  }
 }
 .mic[aria-pressed='true'] {
-  background: #d93a2e;
-  animation: micPulse 1.3s ease-in-out infinite;
+  border-color: #c2372b;
+  background: #c2372b;
+  color: #fff;
+  animation: micPulse 1.4s ease-in-out infinite;
 }
 @keyframes micPulse {
   0%,
   100% {
-    box-shadow:
-      0 0 0 0 rgba(217, 58, 46, 0.35),
-      0 6px 16px rgba(217, 58, 46, 0.3);
+    box-shadow: 0 0 0 0 rgba(194, 55, 43, 0.3);
   }
   50% {
-    box-shadow:
-      0 0 0 10px rgba(217, 58, 46, 0),
-      0 6px 16px rgba(217, 58, 46, 0.3);
+    box-shadow: 0 0 0 8px rgba(194, 55, 43, 0);
   }
-}
-.voiceTitle {
-  font-size: 1.0625rem;
-  font-weight: 700;
 }
 .voiceSub {
   font-size: 0.9375rem;
   color: var(--text-variant);
 }
+.charCount {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
 
+/* 동작 줄 */
 .tools {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
+  margin-top: 16px;
 }
 .hint {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
   font-size: 0.9375rem;
   color: var(--text-muted);
-}
-.hint svg {
-  color: var(--secondary);
-  flex-shrink: 0;
 }
 .actions {
   display: flex;
   gap: 8px;
 }
-/* 임시저장: 생성하기 옆 보조 버튼 (같은 높이) */
 .draftButton {
   width: auto;
   padding: 12px 20px;
@@ -171,10 +186,12 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  margin-top: 20px;
   font-size: 1rem;
   color: var(--text-variant);
 }
 .genError {
+  margin-top: 16px;
   font-size: 1rem;
   font-weight: 600;
   color: var(--danger);
@@ -197,35 +214,42 @@
   animation-delay: 0.4s;
 }
 
-/* — 생성 결과 — */
+/* 생성 결과: 완성된 원고처럼 */
 .result {
-  margin-top: 24px;
-  padding: 28px;
+  margin-top: 32px;
+  padding: 36px 40px;
+  border: 1px solid var(--border);
   border-radius: var(--r-l);
   background: var(--surface);
-  box-shadow: var(--shadow-md);
-  animation: global(pop) 0.4s ease-out;
+  animation: resultIn 320ms var(--ease-out);
+}
+@keyframes resultIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 .resultHead {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-bottom: 14px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: var(--success-bg);
-  color: var(--success);
+  margin-bottom: 12px;
+  color: var(--secondary);
   font-size: 0.875rem;
   font-weight: 700;
 }
 .result h2 {
-  margin-bottom: 16px;
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--primary);
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
 }
 .result p {
-  margin-bottom: 14px;
+  max-width: 64ch;
+  margin-bottom: 18px;
   font-size: 1.0625rem;
   line-height: 1.9;
   color: var(--text-variant);
@@ -237,19 +261,33 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 20px;
-  padding-top: 20px;
+  margin-top: 24px;
+  padding-top: 24px;
   border-top: 1px solid var(--border);
 }
 
 @media (max-width: 640px) {
-  .editor {
-    padding: 18px 16px;
+  .formats {
+    display: grid;
+    width: 100%;
+  }
+  .formats button {
+    padding: 8px 6px;
+    font-size: 0.875rem;
+  }
+  .formats button svg {
+    display: none;
+  }
+  .editorLabel {
+    padding: 18px 16px 0;
+    font-size: 1.0625rem;
+  }
+  .editor textarea {
+    padding: 10px 16px 16px;
   }
   .tools > :last-child {
     width: 100%;
   }
-  /* 생성하기가 주 동작이라 넓게, 임시저장은 글자 폭만큼 */
   .actions > * {
     flex: 1;
     white-space: nowrap;
@@ -258,13 +296,24 @@
     flex: 0 0 auto;
   }
   .result {
-    padding: 22px 18px;
+    padding: 24px 18px;
   }
 }
 
+@keyframes resultFade {
+  from {
+    opacity: 0;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .result,
   .mic[aria-pressed='true'] {
-    animation: none !important;
+    animation: none;
+  }
+  .result {
+    animation: resultFade 200ms ease;
+  }
+  .formats button:active,
+  .mic:active {
+    transform: none;
   }
 }

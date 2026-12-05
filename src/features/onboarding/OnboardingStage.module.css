@@ -1,4 +1,4 @@
-/* 온보딩 공통 무대 — Stitch 디자인 기준 */
+/* 온보딩 공통 무대 — v3: 위쪽 줄(브랜드 | 단계) + 가운데 본문, 평평한 배경 */
 .stage {
   min-height: 100vh;
   min-height: 100dvh;
@@ -6,40 +6,71 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 124px 20px 88px;
+  padding: 112px var(--page-gutter) 88px;
   position: relative;
   text-align: center;
   /* 카드 넘김 등 기울어진 요소가 옆으로 삐져나와 가로 스크롤이 생기지 않도록 (스크롤 영역은 만들지 않는 clip) */
   overflow-x: clip;
-  background:
-    radial-gradient(70% 45% at 50% 0%, rgba(218, 226, 255, 0.55), transparent 70%),
-    var(--bg);
+  background: var(--bg);
   color: var(--text);
 }
-.brandmark {
+.topbar {
   position: absolute;
-  top: 24px;
+  top: 0;
   left: 0;
   right: 0;
-  padding: 0 16px;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 4px;
-  color: var(--text-muted);
+  justify-content: space-between;
+  gap: 16px;
+  height: var(--header-h);
+  padding: 0 var(--page-gutter);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  text-align: left;
+}
+.brandmark {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.logo {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-s);
+  flex-shrink: 0;
+}
+.brandText {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
 }
 .brandName {
-  font-size: 0.875rem;
-  font-weight: 800;
-  letter-spacing: 0.32em;
-  /* 자간이 오른쪽 끝에도 붙어 글자가 왼쪽으로 치우쳐 보이지 않도록 */
-  margin-right: -0.32em;
-  color: var(--primary);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
 }
 .brandTagline {
   font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.4;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.stepText {
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-variant);
 }
 .stageFoot {
   position: absolute;
@@ -53,20 +84,15 @@
 
 /* — 진행 표시 — */
 .steps {
-  position: absolute;
-  top: 90px;
-  left: 0;
-  right: 0;
   display: flex;
-  gap: 8px;
-  justify-content: center;
+  gap: 4px;
 }
 .steps i {
-  width: 28px;
+  width: 24px;
   height: 4px;
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--surface-high);
-  transition: background 0.5s;
+  transition: background-color 400ms var(--ease-out);
 }
 .steps i.on {
   background: var(--secondary);
@@ -79,8 +105,8 @@
   pointer-events: none;
   margin-top: 40px;
   transition:
-    opacity 0.6s ease,
-    transform 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
+    opacity 400ms var(--ease-out),
+    transform 400ms var(--ease-out);
 }
 .compact {
   margin-top: 20px;
@@ -94,7 +120,7 @@
 /* PC: 위 여백을 줄여 내용을 위로 올린다. 화면이 넉넉하면 그대로 가운데 정렬 */
 @media (min-width: 900px) {
   .raised {
-    padding-top: 120px;
+    padding-top: 96px;
     padding-bottom: 32px;
   }
 }
@@ -102,7 +128,10 @@
 @media (max-width: 640px) {
   .stage {
     justify-content: flex-start;
-    padding-top: 116px;
+    padding-top: 100px;
+  }
+  .brandTagline {
+    display: none;
   }
   .next {
     margin-top: 32px;
@@ -116,17 +145,7 @@
 @media (max-height: 500px) and (orientation: landscape) {
   .stage {
     justify-content: flex-start;
-    padding: 64px 20px 56px;
-  }
-  /* 높이가 낮으므로 이름과 부제목을 한 줄로 */
-  .brandmark {
-    top: 12px;
-    flex-direction: row;
-    justify-content: center;
-    gap: 10px;
-  }
-  .steps {
-    top: 40px;
+    padding: 84px 20px 56px;
   }
   .stageFoot {
     bottom: 12px;

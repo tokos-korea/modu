@@ -1,46 +1,32 @@
+/* 목록 요약 — 디자인 v3: 홈 수치와 같은 '세로선으로 나눈 한 줄' */
 .summary {
   display: flex;
-  gap: 4px;
-  padding: 14px 18px;
-  border-radius: var(--r-l);
-  background: var(--surface);
-  box-shadow: var(--shadow-sm);
 }
 .summary > div {
-  position: relative;
-  padding: 0 14px 0 64px;
-  min-height: 48px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  padding: 0 24px;
+  border-left: 1px solid var(--border-strong);
 }
-.summary > div + div {
-  border-left: 1px solid var(--border);
-}
-.icon {
-  position: absolute;
-  left: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--surface-low);
-  color: var(--primary);
-  display: grid;
-  place-items: center;
+.summary > div:first-child {
+  padding-left: 0;
+  border-left: none;
 }
 .summary dt {
-  font-size: 0.8125rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 500;
   color: var(--text-muted);
 }
 .summary dd {
-  font-size: 1.375rem;
-  font-weight: 800;
-  line-height: 1.2;
-  color: var(--primary);
+  margin-top: 2px;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
 }
-.summary > div + div dd {
-  color: var(--secondary);
+.summary dd small {
+  margin-left: 2px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--text-muted);
 }

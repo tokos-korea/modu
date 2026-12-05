@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { ONBOARDING_FLOW, SITE_NAME, SITE_TAGLINE, type AppPath } from '../../config/routes';
 import { ButtonLink } from '../../components/ui/Button';
+import { FallbackImage } from '../../components/ui/FallbackImage';
+import { IMAGES } from '../../config/assets';
 import { cx } from '../../lib/cx';
 import styles from './OnboardingStage.module.css';
 
@@ -13,23 +15,29 @@ interface OnboardingStageProps {
   children: ReactNode;
 }
 
-/** 온보딩 화면 공통 틀: 브랜드 표기(이름 + 부제목) + 진행 점 + 본문 + 하단 안내 */
+/** 온보딩 화면 공통 틀: 위쪽 줄(로고 · 이름 · 부제목 | 단계 표시) + 본문 + 하단 안내 */
 export function OnboardingStage({ step, raised = false, footer, children }: OnboardingStageProps) {
   const total = ONBOARDING_FLOW.length;
   return (
     <div className={cx(styles.stage, raised && styles.raised)}>
-      <div className={styles.brandmark} aria-hidden="true">
-        <span className={styles.brandName}>{SITE_NAME}</span>
-        <span className={styles.brandTagline}>{SITE_TAGLINE}</span>
-      </div>
-      <div
-        className={styles.steps}
-        role="img"
-        aria-label={`전체 ${total}단계 중 ${step}단계`}
-      >
-        {ONBOARDING_FLOW.map((path, index) => (
-          <i key={path} className={cx(index < step && styles.on)} />
-        ))}
+      <div className={styles.topbar}>
+        <div className={styles.brandmark} aria-hidden="true">
+          <FallbackImage src={IMAGES.logo} alt="" className={styles.logo} fallback={null} />
+          <span className={styles.brandText}>
+            <span className={styles.brandName}>{SITE_NAME}</span>
+            <span className={styles.brandTagline}>{SITE_TAGLINE}</span>
+          </span>
+        </div>
+        <div className={styles.progress}>
+          <span className={styles.stepText} aria-hidden="true">
+            {step} / {total}
+          </span>
+          <div className={styles.steps} role="img" aria-label={`전체 ${total}단계 중 ${step}단계`}>
+            {ONBOARDING_FLOW.map((path, index) => (
+              <i key={path} className={cx(index < step && styles.on)} />
+            ))}
+          </div>
+        </div>
       </div>
       {children}
       {footer && <p className={styles.stageFoot}>{footer}</p>}
