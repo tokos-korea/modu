@@ -28,7 +28,7 @@ export const ONBOARDING_FLOW = [PATHS.interview, PATHS.analyzing, PATHS.cluster,
 export const PAGE_TITLES: Record<AppPath, string> = {
   [PATHS.interview]: 'AI 경험 인터뷰',
   [PATHS.analyzing]: 'AI 분석 중',
-  [PATHS.cluster]: '나의 AI 군집',
+  [PATHS.cluster]: '나의 AI 경험 카드',
   [PATHS.profile]: 'AI 프로필 완성',
   [PATHS.home]: '홈',
   [PATHS.missions]: '개인 미션',
@@ -39,4 +39,4 @@ export const PAGE_TITLES: Record<AppPath, string> = {
 
 export const SITE_NAME = '나이태';
 /** 사이트 부제목 — 헤더 로고 아래 · 온보딩 화면 위쪽 */
-export const SITE_TAGLINE = '나무의 나이태처럼 당신의 경험과 삶을 선명하게';
+export const SITE_TAGLINE = '나무의 나이테처럼 당신의 경험과 삶을 선명하게';

@@ -43,7 +43,7 @@ describe('라우팅 · 화면 통합', () => {
       '나만의 이야기 만들기',
       '랭킹',
     ]);
-    expect(screen.getByText('나무의 나이태처럼 당신의 경험과 삶을 선명하게')).toBeInTheDocument();
+    expect(screen.getByText('나무의 나이테처럼 당신의 경험과 삶을 선명하게')).toBeInTheDocument();
   });
 
   it('메뉴로 이동하면 주소와 화면이 바뀐다', async () => {
@@ -69,7 +69,7 @@ describe('라우팅 · 화면 통합', () => {
 
   it('랭킹: 10명, 7위가 나', async () => {
     renderRoute('/ranking');
-    const list = await screen.findByRole('list', { name: '지역 경험자형 군집 순위' });
+    const list = await screen.findByRole('list', { name: '지역 경험자형 순위' });
     const items = within(list).getAllByRole('listitem');
     expect(items).toHaveLength(10);
     expect(items[6]).toHaveAttribute('aria-current', 'true');

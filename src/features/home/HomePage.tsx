@@ -174,7 +174,7 @@ export function HomePage() {
           <div className={styles.rankHead}>
             <div>
               <h2>나의 랭킹</h2>
-              <p>{ranking.clusterName} 군집 기준</p>
+              <p>{ranking.clusterName} 기준</p>
             </div>
             <Icon name="trophy" size={22} className={styles.trophy} />
           </div>

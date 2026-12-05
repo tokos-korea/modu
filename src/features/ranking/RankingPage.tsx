@@ -15,7 +15,7 @@ export function RankingPage() {
         description="미션을 통해 회원님이 쌓아둔 활동 점수를 매긴 랭킹입니다. 상위권 회원님께는 특별 프로모션이 제공됩니다."
       />
 
-      <ol className={styles.list} aria-label={`${ranking.clusterName} 군집 순위`}>
+      <ol className={styles.list} aria-label={`${ranking.clusterName} 순위`}>
         {ranking.entries.map((entry, index) => (
           <li
             key={entry.name}

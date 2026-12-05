@@ -18,7 +18,7 @@ import styles from './AnalyzingScreen.module.css';
 /** fade: 교차 중 나타나는 카드(in) · 사라지는 카드(out) · 그대로 있는 카드(undefined) */
 function SampleCardView({ card, fade }: { card: SampleCard; fade: string | undefined }) {
   if (card.kind === 'experience') {
-    // 유형 이름 · 설명은 그림 안에 있으므로 아래 줄에는 다시 쓰지 않는다 (동일 군집 비율만)
+    // 유형 이름 · 설명은 그림 안에 있으므로 아래 줄에는 다시 쓰지 않는다 (동일 카드 비율만)
     return (
       <article className={cx(styles.fcard, fade)} data-card={card.id}>
         <div className={styles.fcMedia}>
@@ -26,11 +26,11 @@ function SampleCardView({ card, fade }: { card: SampleCard; fade: string | undef
         </div>
         <div className={styles.fcStrip}>
           <div>
-            <em>AI 경험 군집</em>
-            <p>같은 경험군에 속한 이용자</p>
+            <em>AI 경험 카드</em>
+            <p>같은 경험 카드를 가진 이용자</p>
           </div>
           <b>
-            {card.sameClusterPercent}%<small>동일 군집</small>
+            {card.sameClusterPercent}%<small>동일 카드</small>
           </b>
         </div>
       </article>

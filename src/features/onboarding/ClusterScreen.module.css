@@ -133,6 +133,18 @@
 }
 
 @media (max-width: 640px) {
+  /* 작은 휴대폰(360×740)에서도 '다음' 버튼까지 한 화면에: 문단 간격을 줄인다 */
+  .lead {
+    margin-bottom: 14px;
+  }
+  .stat {
+    margin-top: 18px;
+    padding: 12px 24px;
+  }
+  .note {
+    margin-top: 12px;
+    line-height: 1.6;
+  }
   .body {
     padding: 18px 20px 22px;
   }
