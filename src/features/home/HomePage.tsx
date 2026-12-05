@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Link } from 'react-router';
 import { useCurrentUser, useHomeData } from '../../app/routeData';
 import { PageContainer } from '../../components/layout/Page';
@@ -13,6 +13,13 @@ import { formatNumber } from '../../lib/format';
 import { teamFillPercent } from '../../lib/team';
 import type { Mission, TeamProject } from '../../types/domain';
 import styles from './HomePage.module.css';
+
+/** 배경 그림은 config/assets 에서 가져와 CSS 변수로 넘긴다 (화면 폭에 따라 PC/휴대폰 그림을 CSS 가 고름) */
+function backgroundVars(pc: string, mobile: string): CSSProperties {
+  return { '--bg-pc': `url("${pc}")`, '--bg-mobile': `url("${mobile}")` } as CSSProperties;
+}
+const HERO_BG = backgroundVars(IMAGES.homeHeroBgPc, IMAGES.homeHeroBgMobile);
+const STORY_BG = backgroundVars(IMAGES.homeStoryBgPc, IMAGES.homeStoryBgMobile);
 
 interface PanelProps {
   title: string;
@@ -95,7 +102,7 @@ export function HomePage() {
 
   return (
     <PageContainer>
-      <section className={styles.hero}>
+      <section className={styles.hero} style={HERO_BG}>
         <div className={styles.heroMain}>
           <div className={styles.heroText}>
             <h1 tabIndex={-1}>
@@ -149,7 +156,7 @@ export function HomePage() {
       </div>
 
       <div className={styles.duo}>
-        <section className={styles.story}>
+        <section className={styles.story} style={STORY_BG}>
           <div>
             <h2>나만의 이야기 만들러 가기</h2>
             <p>

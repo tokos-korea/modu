@@ -12,7 +12,12 @@
   margin-bottom: 32px;
   padding: 40px 36px;
   border-radius: var(--r-l);
-  background: linear-gradient(100deg, var(--primary) 0%, var(--primary-container) 60%, #0b1b3d 100%);
+  /* 배경 그림(나이테 결, 2026-12-06) — 그림을 못 불러오면 아래 짙은 갈색 그라데이션만 보인다 */
+  background-color: #2b1d16;
+  background-image: var(--bg-pc, none), linear-gradient(100deg, #2b1d16 0%, #3a2619 60%, #20150f 100%);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
   color: #fff;
   box-shadow: var(--shadow-md);
 }
@@ -50,7 +55,8 @@
   margin-top: 10px;
   font-size: 1.0625rem;
   font-weight: 500;
-  color: var(--primary-fixed-dim);
+  /* 갈색 배경 그림에 맞춘 따뜻한 아이보리 (이전: 옅은 파랑) */
+  color: #e9dcc8;
 }
 .hero p strong {
   color: #fff;
@@ -77,7 +83,7 @@
 .score dt {
   font-size: 0.8125rem;
   font-weight: 700;
-  color: var(--primary-fixed-dim);
+  color: #e9dcc8;
 }
 .score dd {
   margin-top: 2px;
@@ -89,7 +95,7 @@
   margin-left: 2px;
   font-size: 0.8125rem;
   font-weight: 700;
-  color: var(--primary-fixed-dim);
+  color: #e9dcc8;
 }
 .scoreGold {
   color: var(--gold);
@@ -263,9 +269,16 @@
   gap: 24px;
   padding: 36px;
   border-radius: var(--r-l);
-  background:
-    radial-gradient(60% 90% at 95% 0%, rgba(255, 222, 173, 0.22), transparent 60%),
-    linear-gradient(120deg, #2f5fd0 0%, #3d63d8 45%, #5b4fd6 100%);
+  /* 배경 그림(책 · 만년필 · 마이크, 2026-12-06) — 소품이 오른쪽에 있어 폭이 좁아져도 오른쪽 기준으로 자른다 */
+  background-color: #2a2614;
+  /* 맨 위: 글자 쪽(왼쪽)만 어둡게 덮는 막 — 폭이 좁아져 소품이 글자 뒤로 와도 글자가 읽히도록 */
+  background-image:
+    linear-gradient(90deg, rgba(28, 24, 10, 0.88) 0%, rgba(28, 24, 10, 0.7) 42%, rgba(28, 24, 10, 0) 72%),
+    var(--bg-pc, none),
+    linear-gradient(120deg, #2a2614 0%, #3a3218 60%, #4a3a1c 100%);
+  background-position: 0 0, right center, 0 0;
+  background-size: cover;
+  background-repeat: no-repeat;
   color: #fff;
   box-shadow: var(--shadow-md);
 }
@@ -276,7 +289,7 @@
 }
 .story p {
   margin-top: 12px;
-  max-width: 46ch;
+  max-width: 38ch;
   font-size: 1.0625rem;
   line-height: 1.7;
   color: rgba(255, 255, 255, 0.92);
@@ -347,6 +360,9 @@
   .hero {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
+    /* 세로로 쌓이므로 세로 그림 · 아래쪽 나이테 결이 보이게 */
+    background-image: var(--bg-mobile, none), linear-gradient(170deg, #2b1d16 0%, #3a2619 70%, #20150f 100%);
+    background-position: center bottom;
   }
   .heroMain {
     align-items: stretch;
@@ -370,5 +386,17 @@
   }
   .panel {
     padding: 20px 16px;
+  }
+}
+
+/* 휴대폰: 이야기 위젯은 4:3 그림 (태블릿 세로는 위젯이 3:1 이라 PC 그림 그대로) */
+@media (max-width: 639px) {
+  .story {
+    /* 글자가 위쪽 · 소품이 오른쪽 아래 → 위쪽을 어둡게 덮는다 */
+    background-image:
+      linear-gradient(180deg, rgba(28, 24, 10, 0.85) 0%, rgba(28, 24, 10, 0.7) 50%, rgba(28, 24, 10, 0.15) 100%),
+      var(--bg-mobile, none),
+      linear-gradient(160deg, #2a2614 0%, #3a3218 60%, #4a3a1c 100%);
+    background-position: 0 0, right bottom, 0 0;
   }
 }
