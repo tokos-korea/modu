@@ -18,8 +18,10 @@ describe('라우팅 · 화면 통합', () => {
     renderRoute('/home');
     const h1 = await screen.findByRole('heading', { level: 1 });
     expect(h1).toHaveTextContent('김순자 님은 지역 경험자형입니다');
-    expect(screen.getByText(/경북 안동 45년 · 상업 28년 · 육아·돌봄 30년/)).toBeInTheDocument();
-    expect(screen.getByText('경험자산 카드 6장')).toBeInTheDocument();
+    // 주요 경험은 항목별 목록, 경험자산 카드 수는 수치 줄에 (디자인 v2)
+    const highlights = screen.getByRole('list', { name: '주요 경험' });
+    expect(within(highlights).getAllByRole('listitem').map((el) => el.textContent)).toEqual(['경북 안동 45년', '상업 28년', '육아·돌봄 30년']);
+    expect(screen.getByText('경험자산 카드').nextElementSibling).toHaveTextContent('6장');
     // 요약 패널: 개수 배지와 목록 수가 데이터와 일치
     const missionPanel = screen.getByRole('region', { name: '개인 미션' });
     expect(within(missionPanel).getByText('4건')).toBeInTheDocument();

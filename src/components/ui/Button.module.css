@@ -1,4 +1,4 @@
-/* 버튼 — Stitch 디자인 기준 */
+/* 버튼 — 디자인 v2 "나이테" */
 .base {
   display: inline-flex;
   align-items: center;
@@ -29,29 +29,28 @@
   background: var(--gold);
   color: var(--text);
   font-size: 1.0625rem;
-  box-shadow: 0 10px 24px rgba(252, 187, 70, 0.35);
+  box-shadow: 0 6px 16px rgba(227, 167, 64, 0.3);
 }
 .lg:hover {
   background: var(--gold-hi);
-  box-shadow: 0 12px 28px rgba(252, 187, 70, 0.45);
+  box-shadow: 0 8px 20px rgba(227, 167, 64, 0.38);
 }
 
-/* 홈 '시작하기' — 남색 카드 위 옅은 금색 */
+/* 홈 '시작하기' — 짙은 배경 그림 위 호박색 (8.1:1) */
 .gold {
   align-self: flex-start;
   min-height: 52px;
-  padding: 12px 28px;
+  padding: 12px 24px;
   border-radius: var(--r-m);
-  background: var(--gold-soft);
-  color: var(--gold-ink);
+  background: var(--gold);
+  color: var(--text);
   font-size: 1rem;
-  box-shadow: 0 6px 16px rgba(5, 41, 120, 0.25);
 }
 .gold:hover {
-  background: #ffe7c2;
+  background: var(--gold-hi);
 }
 
-/* 주요 동작 — 파란 채움 (수락하기 · AI로 생성하기) */
+/* 주요 동작 — 소나무색 채움 (수락하기 · AI로 생성하기) */
 .primary {
   min-height: 52px;
   padding: 12px 24px;
@@ -69,7 +68,7 @@
   opacity: 0.55;
 }
 
-/* 옅은 파랑 — 보조 동작 (나의 랭킹 보기) */
+/* 옅은 바탕 — 보조 동작 (나의 랭킹 보기) */
 .line {
   width: 100%;
   min-height: 52px;

@@ -59,8 +59,9 @@ function MissionItem({ mission }: { mission: Mission }) {
       </div>
       <div className={styles.itemBody}>
         <h3>{mission.title}</h3>
-        <p>
-          {mission.organization} · {mission.summary}
+        <p className={styles.meta}>
+          <span>{mission.organization}</span>
+          <span>{mission.summary}</span>
         </p>
       </div>
     </li>
@@ -79,8 +80,9 @@ function TeamItem({ team }: { team: TeamProject }) {
         <span className={cx(styles.badge, styles.badgeGold)}>{team.openSlots}자리 남음</span>
       </div>
       <h3>{team.title}</h3>
-      <p>
-        {team.organization} · {team.summary}
+      <p className={styles.meta}>
+        <span>{team.organization}</span>
+        <span>{team.summary}</span>
       </p>
       <span className={styles.teamBar} aria-hidden="true">
         <i style={{ width: `${percent}%` }} />
@@ -105,16 +107,15 @@ export function HomePage() {
       <section className={styles.hero} style={HERO_BG}>
         <div className={styles.heroMain}>
           <div className={styles.heroText}>
+            {/* 유형 이름은 색으로 한 단어만 강조하지 않고, 줄을 나눠 구조로 강조한다 */}
             <h1 tabIndex={-1}>
-              {user.name} 님은 <span>{user.clusterName}</span>입니다
+              {user.name} 님은 <span className={styles.heroType}>{user.clusterName}입니다</span>
             </h1>
-            <p>
-              {user.highlights.join(' · ')}
-              <span className={styles.divider} aria-hidden="true">
-                |
-              </span>
-              <strong>경험자산 카드 {user.assets.length}장</strong>
-            </p>
+            <ul className={styles.highlights} aria-label="주요 경험">
+              {user.highlights.map((highlight) => (
+                <li key={highlight}>{highlight}</li>
+              ))}
+            </ul>
           </div>
           <dl className={styles.scores}>
             <div className={styles.score}>
@@ -129,6 +130,13 @@ export function HomePage() {
               <dd className={styles.scoreGold}>
                 {user.trustScore}
                 <small>%</small>
+              </dd>
+            </div>
+            <div className={styles.score}>
+              <dt>경험자산 카드</dt>
+              <dd>
+                {user.assets.length}
+                <small>장</small>
               </dd>
             </div>
           </dl>
