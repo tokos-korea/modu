@@ -1,6 +1,6 @@
-/* 랭킹 — v3: 내 위치 요약 + 가는 선으로 나눈 순위표 */
+/* 랭킹 — v4: 금빛 테두리의 '내 위치' + 가는 선으로 나눈 순위표 */
 
-/* 내 위치: 어두운 띠 (홈의 이야기 띠와 같은 재질) */
+/* 내 위치: 금빛 테두리 면 + 나이테 무늬 */
 .mySpot {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -12,8 +12,9 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: var(--text);
-  color: #fff;
+  border: 1px solid var(--gold-line);
+  background: var(--bark);
+  color: var(--ink);
 }
 .texture {
   position: absolute;
@@ -22,7 +23,7 @@
   z-index: -1;
   width: 360px;
   height: 360px;
-  color: rgba(255, 255, 255, 0.09);
+  color: rgba(224, 176, 106, 0.22);
   pointer-events: none;
 }
 .myRank {
@@ -30,12 +31,12 @@
   flex-direction: column;
   gap: 2px;
   padding-right: 32px;
-  border-right: 1px solid rgba(255, 255, 255, 0.18);
+  border-right: 1px solid var(--gold-line);
 }
 .myLabel,
 .myOf {
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--ink-2);
 }
 .myRank strong {
   font-size: clamp(2.75rem, 2.3rem + 1.4vw, 3.5rem);
@@ -43,6 +44,7 @@
   line-height: 1.05;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
+  color: var(--gold);
 }
 .myRank strong small {
   margin-left: 2px;
@@ -56,7 +58,7 @@
 }
 .myStats dt {
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--ink-2);
 }
 .myStats dd {
   margin-top: 2px;
@@ -128,8 +130,8 @@
   margin-left: 2px;
   padding: 1px 7px;
   border-radius: var(--r-s);
-  background: var(--secondary);
-  color: #fff;
+  background: var(--gold);
+  color: var(--gold-ink);
   font-style: normal;
   font-size: 0.75rem;
   font-weight: 700;
@@ -162,7 +164,7 @@
   .myRank {
     padding: 0 0 18px;
     border-right: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    border-bottom: 1px solid var(--gold-line);
   }
   .myStats {
     gap: 12px 28px;

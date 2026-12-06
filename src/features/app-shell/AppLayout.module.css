@@ -1,81 +1,124 @@
-/* 메인 앱 틀 — 디자인 v3: PC 왼쪽 고정 메뉴 / 휴대폰 · 태블릿 위쪽 바 + 아래쪽 메뉴 */
-
+/* 앱 틀 — v4: 짙은 위쪽 줄(로고 | 가로 메뉴 | 큰 글씨 · 회원) + 휴대폰 아래쪽 메뉴 */
 .shell {
   min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
 }
 
-/* — 로고 — */
-.brand {
+/* — 위쪽 줄 — */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(20, 16, 13, 0.86);
+  backdrop-filter: saturate(140%) blur(14px);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.topInner {
   display: flex;
   align-items: center;
+  gap: 40px;
+  max-width: calc(var(--content-max) + 2 * var(--page-gutter));
+  height: var(--header-h);
+  margin: 0 auto;
+  padding: 0 var(--page-gutter);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
   gap: 10px;
-  border-radius: var(--r-m);
-  min-width: 0;
+  flex-shrink: 0;
 }
 .brandLogo {
-  width: 36px;
-  height: 36px;
-  display: block;
-  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
   border-radius: var(--r-m);
 }
 .brandMark {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   border-radius: var(--r-m);
-  background: var(--wood);
-  color: #fff;
+  background: var(--bark-3);
   display: grid;
   place-items: center;
-}
-.brandText {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
+  color: var(--gold);
 }
 .brandText strong {
-  font-size: 1.125rem;
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  color: var(--text);
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 .brandText small {
-  margin-top: 4px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.35;
-  color: var(--text-muted);
+  display: none;
 }
 
-/* — 회원 — */
-.avatar {
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: var(--wood-faint);
-  color: var(--wood);
-  display: grid;
-  place-items: center;
+/* PC 가로 메뉴 */
+.menu {
+  flex: 1;
+  min-width: 0;
+}
+.menu ul {
+  display: flex;
+  gap: 4px;
+}
+.menu a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: var(--header-h);
+  padding: 0 14px;
   font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink-3);
+  transition: color var(--dur) ease;
+}
+.menu a[aria-current='page'] {
+  color: var(--ink);
   font-weight: 700;
 }
+/* 현재 화면: 메뉴 글자 아래 금색 밑줄 (위쪽 줄의 아래 경계선 위에 얹힘) */
+.menu a[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--gold);
+}
+@media (hover: hover) and (pointer: fine) {
+  .menu a:hover {
+    color: var(--ink);
+  }
+}
 
-/* — 큰 글씨 버튼 — */
+.topActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
 .textToggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
   min-width: var(--touch-min);
-  min-height: var(--touch-min);
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
   border-radius: var(--r-m);
-  color: var(--text-variant);
-  font-size: 0.9375rem;
+  color: var(--ink-2);
+  font-size: 0.875rem;
   font-weight: 600;
   transition:
     background-color var(--dur) ease,
+    border-color var(--dur) ease,
     color var(--dur) ease,
     transform 160ms var(--ease-out);
 }
@@ -83,221 +126,152 @@
   transform: scale(0.97);
 }
 .textToggle[aria-pressed='true'] {
-  background: var(--secondary-fixed);
-  color: var(--on-secondary-fixed-variant);
-}
-.textToggleWide {
-  width: 100%;
-  justify-content: flex-start;
-  padding: 0 14px;
-  border: 1px solid var(--border);
+  border-color: var(--gold);
+  background: var(--gold-wash);
+  color: var(--gold-hi);
 }
 @media (hover: hover) and (pointer: fine) {
-  .textToggle:hover {
-    background: var(--surface-high);
-    color: var(--text);
+  .textToggle[aria-pressed='false']:hover {
+    border-color: var(--ink-3);
+    color: var(--ink);
   }
-  .textToggle[aria-pressed='true']:hover {
-    background: var(--secondary-fixed);
-    color: var(--on-secondary-fixed-variant);
-  }
+}
+.me {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bark-3);
+  border: 1px solid var(--gold-line);
+  color: var(--gold-hi);
+  display: grid;
+  place-items: center;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+.meName {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink-2);
 }
 
 .main {
-  display: block;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 .main:focus {
   outline: none;
 }
-
-/* ══ PC: 왼쪽 고정 메뉴 ══ */
-@media (min-width: 1024px) {
-  .shell {
-    display: grid;
-    grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
-  }
-  .sidebar {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    height: 100dvh;
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
-    padding: 24px 16px 20px;
-    background: var(--surface);
-    border-right: 1px solid var(--border);
-    overflow-y: auto;
-  }
-  .sidebar > .brand {
-    padding: 0 8px;
-  }
-  .menu ul {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .menu a {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: var(--touch-min);
-    padding: 0 14px;
-    border-radius: var(--r-m);
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--text-variant);
-    transition:
-      background-color var(--dur) ease,
-      color var(--dur) ease;
-  }
-  .menu a svg {
-    color: var(--text-muted);
-    transition: color var(--dur) ease;
-  }
-  .menu a[aria-current='page'] {
-    background: var(--bg);
-    color: var(--text);
-    font-weight: 700;
-  }
-  .menu a[aria-current='page'] svg {
-    color: var(--secondary);
-  }
-  .sideFoot {
-    margin-top: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .me {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 8px 0;
-    border-top: 1px solid var(--border);
-  }
-  .meText {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    line-height: 1.35;
-  }
-  .meText strong {
-    font-size: 0.9375rem;
-    font-weight: 700;
-  }
-  .meText span {
-    font-size: 0.8125rem;
-    color: var(--text-muted);
-  }
-  .topbar,
-  .bottomNav {
-    display: none;
-  }
-}
-@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
-  .menu a:hover {
-    background: var(--bg);
-    color: var(--text);
-  }
-  .menu a:hover svg {
-    color: var(--text);
-  }
+.main > :first-child {
+  flex: 1;
 }
 
-/* ══ 휴대폰 · 태블릿: 위쪽 바 + 아래쪽 메뉴 ══ */
+/* — 바닥글 — */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  width: calc(100% - 2 * var(--page-gutter));
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 28px 0 40px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-3);
+  font-size: 0.875rem;
+}
+.footer strong {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.footer small {
+  flex-basis: 100%;
+  font-size: 0.8125rem;
+}
+
+/* — 아래쪽 메뉴 (1024px 미만) — */
+.bottomNav {
+  display: none;
+}
+
 @media (max-width: 1023px) {
-  .sidebar {
+  .topInner {
+    gap: 16px;
+  }
+  .menu {
     display: none;
   }
-  .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    height: var(--header-h);
-    padding: 0 16px;
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(16px);
-    box-shadow: var(--shadow-header);
+  .meName,
+  .textToggleLabel {
+    display: none;
   }
-  .topActions {
-    display: flex;
-    align-items: center;
-    gap: 4px;
+  .textToggle {
+    width: var(--touch-min);
+    height: var(--touch-min);
+    padding: 0;
+    border-color: transparent;
+  }
+  .footer {
+    padding-bottom: calc(var(--bottom-nav-h) + 32px + env(safe-area-inset-bottom));
   }
   .bottomNav {
+    display: block;
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 60;
-    background: rgba(255, 255, 255, 0.97);
-    backdrop-filter: blur(16px);
-    box-shadow: 0 -1px 0 var(--border);
+    z-index: 40;
     padding-bottom: env(safe-area-inset-bottom);
+    background: rgba(20, 16, 13, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
   }
   .bottomNav ul {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    max-width: 640px;
-    margin: 0 auto;
+    height: var(--bottom-nav-h);
   }
   .bottomNav a {
+    height: 100%;
+    min-height: var(--touch-min);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
-    min-height: var(--bottom-nav-h);
-    padding: 8px 2px 10px;
-    font-size: 0.8125rem;
+    gap: 3px;
+    color: var(--ink-3);
+    font-size: 0.75rem;
     font-weight: 500;
-    line-height: 1.2;
-    color: var(--text-muted);
-    text-align: center;
-    transition: color var(--dur) ease;
-  }
-  .bottomNav a svg {
     transition: transform 160ms var(--ease-out);
   }
-  .bottomNav a:active svg {
-    transform: scale(0.92);
+  .bottomNav a:active {
+    transform: scale(0.95);
   }
   .bottomNav a[aria-current='page'] {
-    color: var(--text);
+    color: var(--gold);
     font-weight: 700;
-  }
-  .bottomNav a[aria-current='page'] svg {
-    color: var(--secondary);
   }
 }
 
-/* 휴대폰 가로 모드: 위쪽 바는 고정하지 않고, 아래쪽 메뉴는 아이콘 · 글자를 한 줄로 */
-@media (max-height: 500px) and (orientation: landscape) {
-  .topbar {
-    position: static;
-  }
-  .bottomNav a {
-    flex-direction: row;
-    gap: 6px;
-    padding: 4px;
+/* 휴대폰 가로 모드: 아래쪽 메뉴 글자 숨김 */
+@media (max-height: 500px) and (orientation: landscape) and (max-width: 1023px) {
+  .bottomNav a span {
+    display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .textToggle,
-  .bottomNav a svg {
-    transition:
-      background-color var(--dur) ease,
-      color var(--dur) ease;
-  }
   .textToggle:active,
-  .bottomNav a:active svg {
+  .bottomNav a:active {
     transform: none;
   }
 }

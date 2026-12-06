@@ -1,4 +1,4 @@
-/* 버튼 — 디자인 v3: 한 쌍(소나무색 채움 / 테두리)만 쓴다. 누르면 0.97 로 줄어 반응을 알린다 (emil-design-eng). */
+/* 버튼 — 디자인 v4: 금색 채움(주 동작) / 테두리(보조) 한 쌍. 누르면 0.97 로 줄어 반응을 알린다 (emil-design-eng). */
 .base {
   display: inline-flex;
   align-items: center;
@@ -24,13 +24,14 @@
   cursor: default;
 }
 
-/* 주요 동작 — 소나무색 채움 (수락하기 · AI로 생성하기) */
+/* 주요 동작 — 금색 채움 (수락하기 · AI로 생성하기) */
 .primary {
   min-height: 52px;
   padding: 12px 22px;
   border-radius: var(--r-m);
-  background: var(--secondary);
-  color: #fff;
+  background: var(--gold);
+  color: var(--gold-ink);
+  font-weight: 700;
   font-size: 1rem;
 }
 .primary:disabled {
@@ -43,31 +44,33 @@
   min-height: 56px;
   padding: 14px 40px;
   border-radius: var(--r-m);
-  background: var(--secondary);
-  color: #fff;
+  background: var(--gold);
+  color: var(--gold-ink);
+  font-weight: 700;
   font-size: 1.0625rem;
 }
 
-/* 짙은 바탕 위 주요 동작 — 흰 채움 (홈 '이야기 만들기') */
+/* 사진 · 그림 위 주요 동작 — 종이색 채움 (홈 '이야기 만들기') */
 .gold {
   align-self: flex-start;
   min-height: 52px;
   padding: 12px 22px;
   border-radius: var(--r-m);
-  background: #fff;
-  color: var(--text);
+  background: var(--ink);
+  color: var(--gold-ink);
+  font-weight: 700;
   font-size: 1rem;
 }
 
-/* 보조 동작 — 흰 바탕 + 테두리 (나의 랭킹 보기 · 임시저장) */
+/* 보조 동작 — 투명 + 테두리 (나의 랭킹 보기 · 임시저장) */
 .line {
   width: 100%;
   min-height: 52px;
   padding: 12px 18px;
   border-radius: var(--r-m);
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
   font-size: 0.9375rem;
 }
 
@@ -75,31 +78,32 @@
 .sm {
   padding: 10px 16px;
   border-radius: var(--r-m);
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
   font-size: 0.9375rem;
 }
 .smSolid {
-  background: var(--secondary);
-  border-color: var(--secondary);
-  color: #fff;
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--gold-ink);
+  font-weight: 700;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .primary:hover:not(:disabled),
   .lg:hover,
   .smSolid:hover {
-    background: var(--secondary-hover);
-    border-color: var(--secondary-hover);
+    background: var(--gold-hi);
+    border-color: var(--gold-hi);
   }
   .gold:hover {
-    background: #eef0ee;
+    background: #fff8ee;
   }
   .line:hover,
   .sm:not(.smSolid):hover {
-    background: var(--bg);
-    border-color: var(--text-muted);
+    background: var(--bark-2);
+    border-color: var(--ink-3);
   }
 }
 

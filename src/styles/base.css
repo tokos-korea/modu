@@ -71,8 +71,14 @@ ul {
   outline: none;
 }
 ::selection {
-  background: var(--secondary-fixed);
-  color: var(--on-secondary-fixed);
+  background: var(--gold);
+  color: var(--gold-ink);
+}
+/* 명조 제목: 이 클래스를 붙이거나 모듈에서 font-family: var(--serif) 를 쓴다 */
+.serif {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 /* ══ 공통 키프레임 (여러 화면에서 공유) ══
@@ -131,11 +137,11 @@ ul {
   left: 12px;
   top: -80px;
   z-index: 100;
-  background: var(--primary);
-  color: #fff;
+  background: var(--gold);
+  color: var(--gold-ink);
   font-weight: 700;
   padding: 12px 20px;
-  border-radius: 999px;
+  border-radius: var(--r-m);
   transition: top 0.15s;
 }
 .skip-link:focus {

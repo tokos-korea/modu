@@ -1,4 +1,23 @@
-/* 이야기 만들기 — v3: 문서 편집기처럼 쓰는 화면 (세그먼트 → 쓰기 영역 → 동작 줄) */
+/* 이야기 만들기 — v4: 어두운 책상 위 종이 원고. 쓰는 칸과 결과만 밝은 종이 면(명조)
+   종이 안에서는 토큰 값을 종이용으로 바꿔, 안의 버튼 · 글자도 자동으로 종이 색을 따른다 */
+.editor,
+.result {
+  --ink: var(--paper-ink);
+  --ink-2: var(--paper-ink-2);
+  --ink-3: var(--paper-ink-2);
+  --text: var(--paper-ink);
+  --text-variant: var(--paper-ink-2);
+  --text-muted: var(--paper-ink-2);
+  --line: var(--paper-line);
+  --line-strong: #cdbfa9;
+  --border: var(--paper-line);
+  --border-strong: #cdbfa9;
+  --surface: var(--paper);
+  --bark-2: #ebe2d3;
+  --secondary: var(--paper-accent);
+  --focus: var(--paper-accent);
+  color: var(--paper-ink);
+}
 .formatLabel {
   margin-bottom: 8px;
   font-size: 0.875rem;
@@ -56,33 +75,38 @@
 
 /* 쓰기 영역 */
 .editor {
-  border: 1px solid var(--border);
-  border-radius: var(--r-l);
-  background: var(--surface);
-  transition: border-color 160ms var(--ease-out);
+  border-radius: var(--r-m);
+  background: var(--paper);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 30px 60px rgba(0, 0, 0, 0.5);
+  transition: box-shadow 160ms var(--ease-out);
 }
 .editor:focus-within {
-  border-color: var(--secondary);
-  box-shadow: 0 0 0 3px rgba(29, 107, 79, 0.14);
+  box-shadow:
+    0 0 0 3px var(--gold),
+    0 30px 60px rgba(0, 0, 0, 0.5);
 }
 .editorLabel {
   display: block;
-  padding: 22px 24px 0;
-  font-size: 1.125rem;
-  font-weight: 700;
+  padding: 28px 36px 0;
+  font-family: var(--serif);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 .editor textarea {
   display: block;
   width: 100%;
   min-height: 260px;
   resize: vertical;
-  padding: 12px 24px 20px;
+  padding: 14px 36px 24px;
   border: 0;
   background: transparent;
-  color: var(--text);
-  font-family: inherit;
-  font-size: 1.0625rem;
-  line-height: 1.85;
+  color: var(--paper-ink);
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 2;
 }
 .editor textarea:focus {
   outline: none;
@@ -216,11 +240,11 @@
 
 /* 생성 결과: 완성된 원고처럼 */
 .result {
-  margin-top: 32px;
-  padding: 36px 40px;
-  border: 1px solid var(--border);
-  border-radius: var(--r-l);
-  background: var(--surface);
+  margin-top: 40px;
+  padding: clamp(32px, 5vw, 64px) clamp(24px, 6vw, 72px);
+  border-radius: var(--r-m);
+  background: var(--paper);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
   animation: resultIn 320ms var(--ease-out);
 }
 @keyframes resultIn {
@@ -242,20 +266,25 @@
   margin-bottom: 20px;
   padding-bottom: 20px;
   border-bottom: 1px solid var(--border);
-  font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.875rem);
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--text);
+  font-family: var(--serif);
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+  color: var(--paper-ink);
 }
 .result p {
   max-width: 64ch;
-  margin-bottom: 18px;
-  font-size: 1.0625rem;
-  line-height: 1.9;
-  color: var(--text-variant);
+  margin-bottom: 22px;
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 2;
+  color: var(--paper-ink);
 }
 .result p b {
-  color: var(--text);
+  font-family: var(--sans);
+  font-size: 1rem;
+  color: var(--paper-accent);
 }
 .resultFoot {
   display: flex;
@@ -279,11 +308,11 @@
     display: none;
   }
   .editorLabel {
-    padding: 18px 16px 0;
+    padding: 22px 20px 0;
     font-size: 1.0625rem;
   }
   .editor textarea {
-    padding: 10px 16px 16px;
+    padding: 10px 20px 18px;
   }
   .tools > :last-child {
     width: 100%;
@@ -296,7 +325,7 @@
     flex: 0 0 auto;
   }
   .result {
-    padding: 24px 18px;
+    padding: 28px 20px;
   }
 }
 

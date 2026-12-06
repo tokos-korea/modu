@@ -24,11 +24,12 @@
   color: var(--text-muted);
 }
 .card h2 {
-  margin-top: 4px;
-  font-size: 1.3125rem;
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: -0.03em;
+  margin-top: 6px;
+  font-family: var(--serif);
+  font-size: clamp(1.375rem, 1.25rem + 0.4vw, 1.625rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.035em;
 }
 .description {
   margin-top: 10px;
@@ -120,8 +121,8 @@
   margin-left: -6px;
   border-radius: 50%;
   border: 2px solid var(--surface);
-  background: var(--primary-container);
-  color: #fff;
+  background: var(--bark-3);
+  color: var(--gold-hi);
   display: grid;
   place-items: center;
   font-size: 0.8125rem;

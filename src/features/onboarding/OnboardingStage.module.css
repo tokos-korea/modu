@@ -48,8 +48,9 @@
   min-width: 0;
 }
 .brandName {
+  font-family: var(--serif);
   font-size: 1.0625rem;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--text);
   white-space: nowrap;
 }

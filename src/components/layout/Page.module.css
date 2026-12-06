@@ -1,8 +1,9 @@
-/* 메인 앱 페이지 공통 — 디자인 v3: 본문 폭 · 머리 · 안내 줄 */
+/* 메인 앱 페이지 공통 — 디자인 v4: 명조 큰 제목 + 아래 구분선으로 머리를 나눈다 */
 .wrap {
   max-width: calc(var(--content-max) + 2 * var(--page-gutter));
   margin: 0 auto;
   padding: var(--page-pad-top, 40px) var(--page-gutter) 96px;
+  width: 100%;
 }
 .narrow {
   max-width: calc(var(--content-narrow) + 2 * var(--page-gutter));
@@ -31,21 +32,24 @@
   justify-content: space-between;
   gap: 24px 48px;
   flex-wrap: wrap;
-  margin-bottom: 32px;
+  margin-bottom: 40px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--line);
 }
 .headerText {
   flex: 1;
   min-width: 260px;
 }
 .header h1 {
-  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.035em;
-  color: var(--text);
+  font-family: var(--serif);
+  font-size: clamp(2.125rem, 1.6rem + 1.8vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--ink);
 }
 .header p {
-  margin-top: 10px;
+  margin-top: 14px;
   font-size: 1.0625rem;
   line-height: 1.65;
   color: var(--text-variant);
@@ -80,10 +84,11 @@
 @media (max-width: 1023px) {
   .wrap {
     /* 하단 내비게이션 높이만큼 본문 아래 여백 확보 */
-    padding: 24px 16px calc(48px + var(--bottom-nav-h) + env(safe-area-inset-bottom));
+    padding: 24px var(--page-gutter) 48px;
   }
   .header {
-    margin-bottom: 24px;
+    margin-bottom: 28px;
+    padding-bottom: 24px;
   }
   .header p {
     font-size: 1rem;

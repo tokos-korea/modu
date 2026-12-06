@@ -39,22 +39,26 @@ function TextSizeToggle({ withLabel, isLarge, toggle }: { withLabel: boolean; is
       type="button"
       className={cx(styles.textToggle, withLabel && styles.textToggleWide)}
       aria-pressed={isLarge}
+      aria-label="큰 글씨"
       onClick={toggle}
     >
       <Icon name="textSize" size={20} />
-      {withLabel ? <span>큰 글씨{isLarge ? ' 켜짐' : ''}</span> : <span className="sr-only">큰 글씨</span>}
+      {withLabel && (
+        <span className={styles.textToggleLabel} aria-hidden="true">
+          큰 글씨
+        </span>
+      )}
     </button>
   );
 }
 
 /**
- * 메인 앱 공통 틀 (디자인 v3)
- * - PC(1024px 이상): 왼쪽 고정 메뉴 — 로고 · 주 메뉴 · 큰 글씨 · 회원
- * - 휴대폰 · 태블릿: 위쪽 바(로고 · 큰 글씨 · 회원) + 아래쪽 메뉴
+ * 메인 앱 공통 틀 (디자인 v4)
+ * - 위쪽 줄: 로고 · (PC) 가로 주 메뉴 · 큰 글씨 · 회원
+ * - 휴대폰 · 태블릿(1024px 미만): 주 메뉴 대신 아래쪽 메뉴
  */
 export function AppLayout() {
   const user = useCurrentUser();
-  // PC 왼쪽 메뉴와 휴대폰 위쪽 바의 버튼이 같은 상태를 보도록 한 곳에서 관리
   const { isLarge, toggle } = useTextSize();
 
   return (
@@ -63,47 +67,37 @@ export function AppLayout() {
         본문 바로가기
       </a>
 
-      <aside className={styles.sidebar}>
-        <Brand />
-        <nav className={styles.menu} aria-label="주 메뉴">
-          <ul>
-            {NAV_ITEMS.map((item) => (
-              <li key={item.to}>
-                <NavLink to={item.to}>
-                  <Icon name={item.icon} size={20} />
-                  {item.label}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className={styles.sideFoot}>
-          <TextSizeToggle withLabel isLarge={isLarge} toggle={toggle} />
-          <div className={styles.me}>
-            <span className={styles.avatar} aria-hidden="true">
-              {user.initial}
-            </span>
-            <span className={styles.meText}>
-              <strong>{user.name} 님</strong>
-              <span>{user.clusterName}</span>
+      <header className={styles.topbar}>
+        <div className={styles.topInner}>
+          <Brand compact />
+          <nav className={styles.menu} aria-label="주 메뉴">
+            <ul>
+              {NAV_ITEMS.map((item) => (
+                <li key={item.to}>
+                  <NavLink to={item.to}>{item.label}</NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className={styles.topActions}>
+            <TextSizeToggle withLabel isLarge={isLarge} toggle={toggle} />
+            <span className={styles.me}>
+              <span className={styles.avatar} aria-hidden="true">
+                {user.initial}
+              </span>
+              <span className={styles.meName}>{user.name} 님</span>
             </span>
           </div>
-        </div>
-      </aside>
-
-      <header className={styles.topbar}>
-        <Brand compact />
-        <div className={styles.topActions}>
-          <TextSizeToggle withLabel={false} isLarge={isLarge} toggle={toggle} />
-          <span className={styles.avatar} aria-hidden="true">
-            {user.initial}
-          </span>
-          <span className="sr-only">{user.name} 님</span>
         </div>
       </header>
 
       <main id="main" tabIndex={-1} className={styles.main}>
         <Outlet />
+        <footer className={styles.footer}>
+          <strong>{SITE_NAME}</strong>
+          <span>{SITE_TAGLINE}</span>
+          <small>시연용 프로토타입 · 화면의 회원 · 기관 정보는 가상입니다</small>
+        </footer>
       </main>
 
       <nav className={styles.bottomNav} aria-label="하단 메뉴">

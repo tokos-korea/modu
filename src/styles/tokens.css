@@ -1,80 +1,104 @@
 /* ══════════════════════════════════════════
-   디자인 토큰 — 디자인 v3 "나이테 데이터" (2026-12-06, design/v3 브랜치).
-   흰 면 + 옅은 회색 바탕 + 먹색 글자, 행동은 소나무색 하나, 나무색은 나이테 그래프 · 브랜드에만.
-   이전 값: v2 는 design/v2, Stitch(v1) 는 design/v1-stitch 브랜치.
-   값 변경 시 DESIGN.md 의 표도 함께 갱신할 것.
+   디자인 토큰 — 디자인 v4 "심재(心材)" (2026-12-06, design/v4 브랜치).
+   로고 · 경험 카드 · 홈 배경 그림이 모두 짙은 갈색 + 금빛이라, 사이트 전체를 그 세계로 옮겼다.
+   짙은 에스프레소 바탕 + 따뜻한 종이색 글자 + 금색은 핵심 숫자와 주 행동에만.
+   글을 쓰고 읽는 곳(이야기 원고)만 밝은 종이 면.
+   대비는 모두 계산함 (DESIGN.md v4 표). 이전 값: v3 는 design/v3 브랜치.
    ══════════════════════════════════════════ */
 :root {
-  /* — 브랜드 · 행동 — */
-  --primary: #173f30; /* 짙은 소나무: 로고 글자 · 강조 숫자 */
-  --primary-container: #1d5c45; /* 팀원 얼굴 · 선택 상태 */
-  --secondary: #1d6b4f; /* 행동 소나무색: 주요 버튼 · 링크 · 적합도 · 진행 막대 (화면마다 강조 행동은 이 색 하나) */
-  --secondary-hover: #165840;
-  --primary-fixed: #e3f0e8; /* 옅은 소나무 배경 */
-  --primary-fixed-dim: #b5d3c3; /* 짙은 바탕 위 보조 글자 */
-  --secondary-fixed: #e3f0e8; /* 선택 · 배지 배경 */
-  --on-secondary-fixed: #0b2a1d;
-  --on-secondary-fixed-variant: #17573f; /* 옅은 소나무 위 글자 (7.2:1) */
+  color-scheme: dark;
 
-  /* — 나무 (나이테 그래프 · 브랜드 표시 전용) — */
-  --wood: #8a5a2e; /* 흰 바탕 위 5.9:1 */
-  --wood-mid: #b98a5a;
-  --wood-light: #dcc4a4;
-  --wood-faint: #efe4d5; /* 5년마다 긋는 가는 나이테 */
+  /* — 면 (짙은 순서) — */
+  --night: #14100d; /* 페이지 바탕 */
+  --bark: #1e1814; /* 기본 면 */
+  --bark-2: #29211b; /* 올라온 면 · 입력칸 */
+  --bark-3: #33291f; /* 마우스 올림 · 진행 막대 바탕 */
+  --line: #3a2f27; /* 구분선 */
+  --line-strong: #54453a; /* 테두리 버튼 · 입력칸 테두리 */
 
-  /* — 강조(호박색) — 짙은 바탕 위 · 순위 1~3위 등 아주 제한적으로 — */
-  --gold: #e3a740;
-  --gold-hi: #ecb757;
-  --gold-soft: #f5e2bd;
-  --gold-ink: #5a3a00;
+  /* — 글자 (바탕 #14100d 기준 대비) — */
+  --ink: #f4ece0; /* 16.2:1 */
+  --ink-2: #cfc2b1; /* 본문 설명 10.8:1 */
+  --ink-3: #a89887; /* 보조 정보 6.8:1 (가장 밝은 면 위 5.1:1) */
 
-  /* — 면 — */
-  --bg: #f4f5f3; /* 페이지 바탕 (옅은 중성 회색) */
-  --surface: #ffffff; /* 흰 면 */
-  --surface-low: #f4f5f3; /* 흰 면 안의 옅은 칸 */
-  --surface-container: #eef0ee;
-  --surface-high: #e9ece9; /* 마우스 올림 · 진행 막대 바탕 */
-  --border: #e6e8e5; /* 구분선 · 흰 면 테두리 */
-  --border-strong: #d5d9d5;
-
-  /* — 글자 — */
-  --text: #181b19; /* 먹색 */
-  --text-variant: #454c48; /* 본문 설명 (흰 바탕 8.8:1) */
-  --text-muted: #626965; /* 보조 정보 (흰 5.6 · 바탕 5.2 · 마우스 올림 4.7) */
+  /* — 금 (핵심 숫자 · 주 행동 · 선택 상태) — */
+  --gold: #e0b06a; /* 9.5:1 */
+  --gold-hi: #ecc488;
+  --gold-ink: #1a120c; /* 금 위 글자 9.3:1 */
+  --gold-wash: rgba(224, 176, 106, 0.12); /* 선택 배경 */
+  --gold-line: rgba(224, 176, 106, 0.38);
 
   /* — 상태 — */
-  --success: #047857;
-  --success-bg: #d1fae5;
-  --danger: #be123c;
-  --danger-bg: #ffe4e6;
+  --up: #8fd3a3;
+  --down: #f0a497;
+  --danger: #f08a7c;
 
-  /* — 모양: 크기별 모서리 (가장 큰 것도 16px) — */
-  --r-s: 6px;
-  --r-m: 10px;
-  --r-l: 14px;
+  /* — 종이 (이야기 원고 · 결과) — */
+  --paper: #f5efe5;
+  --paper-ink: #221a14; /* 15:1 */
+  --paper-ink-2: #6b5c4e; /* 5.6:1 */
+  --paper-accent: #8a5a24; /* 5.2:1 */
+  --paper-line: #e2d7c6;
+
+  /* — 예전 이름 (공용 컴포넌트 호환) → 새 값 — */
+  --bg: var(--night);
+  --surface: var(--bark);
+  --surface-low: var(--bark-2);
+  --surface-container: var(--bark-2);
+  --surface-high: var(--bark-3);
+  --border: var(--line);
+  --border-strong: var(--line-strong);
+  --text: var(--ink);
+  --text-variant: var(--ink-2);
+  --text-muted: var(--ink-3);
+  --primary: var(--ink);
+  --primary-container: var(--bark-3);
+  --secondary: var(--gold);
+  --secondary-hover: var(--gold-hi);
+  --secondary-fixed: var(--gold-wash);
+  --on-secondary-fixed: var(--gold-hi);
+  --on-secondary-fixed-variant: var(--gold-hi);
+  --primary-fixed: var(--gold-wash);
+  --primary-fixed-dim: var(--ink-2);
+  --wood: var(--gold);
+  --wood-mid: #b98a5a;
+  --wood-light: #6e5640;
+  --wood-faint: var(--bark-3);
+  --gold-soft: var(--gold-wash);
+  --success: var(--up);
+  --success-bg: rgba(143, 211, 163, 0.12);
+  --danger-bg: rgba(240, 138, 124, 0.12);
+
+  /* — 모양 — */
+  --r-s: 4px;
+  --r-m: 8px;
+  --r-l: 12px;
   --r-xl: 16px;
-  --shadow-sm: 0 1px 2px rgba(24, 27, 25, 0.04);
-  --shadow-md: 0 8px 24px rgba(24, 27, 25, 0.08);
-  --shadow-header: 0 1px 0 #e6e8e5;
+  --shadow-sm: none;
+  --shadow-md: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --shadow-header: 0 1px 0 var(--line);
 
-  /* — 포커스 (흰 바탕 6.4:1 · 짙은 바탕 영역은 --gold 로 바꿔 쓴다) — */
-  --focus: #1d6b4f;
+  /* — 포커스 — */
+  --focus: var(--gold-hi);
 
-  /* — 움직임 (emil-design-eng: 짧고 끝이 부드러운 곡선, 화면이 반응한다는 느낌만) — */
+  /* — 움직임 — */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --dur-fast: 120ms;
   --dur: 200ms;
 
-  /* — 글꼴 — */
-  --sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
-    'Malgun Gothic', sans-serif;
+  /* — 글꼴 — 제목은 명조(살아온 이야기의 무게), 숫자 · 본문은 Pretendard — */
+  --sans:
+    'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic',
+    sans-serif;
+  --serif: 'Noto Serif KR', 'Nanum Myeongjo', 'AppleMyungjo', serif;
 
   /* — 레이아웃 — */
-  --content-max: 1200px;
-  --content-narrow: 880px; /* 글쓰기 · 랭킹처럼 한 줄 길이를 제한하는 화면 */
-  --page-gutter: clamp(16px, 4vw, 48px);
-  --sidebar-w: 248px; /* PC 왼쪽 메뉴 */
-  --header-h: 60px; /* 휴대폰 · 태블릿 상단 바 */
+  --content-max: 1280px;
+  --content-narrow: 880px;
+  --page-gutter: clamp(16px, 4vw, 56px);
+  --sidebar-w: 0px;
+  --header-h: 64px;
   --bottom-nav-h: 68px;
   --touch-min: 48px;
 }
