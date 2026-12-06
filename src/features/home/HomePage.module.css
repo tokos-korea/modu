@@ -1,33 +1,31 @@
-/* 홈 — 디자인 v2 "나이테" (2026-12-06)
-   - 기억에 남는 요소는 한 곳(짙은 나무 배경 위 인사 · 경험 카드)에만 두고 나머지는 흰 면 + 구분선으로 조용하게.
-   - 카드 안에 카드를 겹치지 않는다. 모서리는 크기별로 16 / 12 / 6px. */
+/* 홈 — Stitch 디자인 기준 */
 
-/* — 인사 영역 (심재: 짙은 나무 배경 그림) — */
-/* 왼쪽: 인사 · 주요 경험 · 수치 / 오른쪽: 경험 카드 그림 전체 (3:2) */
+/* — 인사 배너 (남색) — */
+/* 왼쪽: 인사 · 점수 / 오른쪽: 경험 카드 이미지 전체 (3:2) */
 .hero {
-  --focus: var(--gold); /* 짙은 바탕 위 포커스 표시 */
   position: relative;
   overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
   align-items: center;
-  gap: 48px;
-  margin-bottom: 24px;
-  padding: 48px 48px 44px;
-  border-radius: var(--r-xl);
+  gap: 32px;
+  margin-bottom: 32px;
+  padding: 40px 36px;
+  border-radius: var(--r-l);
   /* 배경 그림(나이테 결, 2026-12-06) — 그림을 못 불러오면 아래 짙은 갈색 그라데이션만 보인다 */
-  background-color: #2b1e16;
-  background-image: var(--bg-pc, none), linear-gradient(100deg, #2b1e16 0%, #3a2619 60%, #20150f 100%);
+  background-color: #2b1d16;
+  background-image: var(--bg-pc, none), linear-gradient(100deg, #2b1d16 0%, #3a2619 60%, #20150f 100%);
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
   color: #fff;
+  box-shadow: var(--shadow-md);
 }
 .heroMain {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 32px;
+  gap: 24px;
   min-width: 0;
 }
 .heroImg {
@@ -36,88 +34,74 @@
   aspect-ratio: 3 / 2;
   object-fit: cover;
   border-radius: var(--r-m);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
-  /* 화면에 들어올 때 한 번만: 카드가 살짝 떠오른다 (이 화면의 유일한 자동 움직임) */
-  animation: heroCardIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-@keyframes heroCardIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px) rotate(-1deg);
-  }
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
 }
 .heroText {
+  position: relative;
   max-width: 600px;
 }
 .hero h1 {
-  font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.03em;
-  color: #e9dcc8;
-}
-/* 유형 이름 줄: 같은 크기 · 더 굵게 · 흰색 — 한 단어 색 강조 대신 줄 바꿈으로 위계를 만든다 */
-.heroType {
-  display: block;
+  font-size: 2.125rem;
   font-weight: 800;
-  color: #fff;
+  line-height: 1.3;
 }
-.highlights {
-  display: flex;
-  flex-wrap: wrap;
-  margin-top: 16px;
-  font-size: 1rem;
+.hero h1 span {
+  color: var(--gold-soft);
+  text-decoration: underline;
+  text-decoration-color: rgba(252, 187, 70, 0.45);
+  text-underline-offset: 6px;
+}
+.hero p {
+  margin-top: 10px;
+  font-size: 1.0625rem;
   font-weight: 500;
+  /* 갈색 배경 그림에 맞춘 따뜻한 아이보리 (이전: 옅은 파랑) */
   color: #e9dcc8;
 }
-.highlights li + li::before {
-  content: '';
-  display: inline-block;
-  width: 1px;
-  height: 0.8em;
-  margin: 0 12px;
-  vertical-align: -0.05em;
-  background: rgba(233, 220, 200, 0.4);
+.hero p strong {
+  color: #fff;
+  font-weight: 700;
 }
-
-/* 수치: 상자 대신 세로선으로 나눈 한 줄 */
+.divider {
+  display: inline-block;
+  margin: 0 10px;
+  opacity: 0.4;
+}
 .scores {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  row-gap: 16px;
+  gap: 10px;
 }
 .score {
-  padding: 0 28px;
-  border-left: 1px solid rgba(233, 220, 200, 0.22);
-}
-.score:first-child {
-  padding-left: 0;
-  border-left: none;
+  min-width: 120px;
+  padding: 12px 18px;
+  border-radius: var(--r-m);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
 }
 .score dt {
-  font-size: 0.875rem;
-  font-weight: 500;
+  font-size: 0.8125rem;
+  font-weight: 700;
   color: #e9dcc8;
 }
 .score dd {
-  margin-top: 4px;
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.1;
+  margin-top: 2px;
+  font-size: 1.625rem;
+  font-weight: 800;
   letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
 }
 .score dd small {
-  margin-left: 3px;
-  font-size: 0.9375rem;
-  font-weight: 600;
+  margin-left: 2px;
+  font-size: 0.8125rem;
+  font-weight: 700;
   color: #e9dcc8;
 }
 .scoreGold {
   color: var(--gold);
 }
 
-/* — 미션 / 팀 — 흰 면 + 구분선 목록 — */
+/* — 미션 / 팀 패널 — */
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -126,25 +110,25 @@
 .panel {
   display: flex;
   flex-direction: column;
-  padding: 24px 28px 8px;
+  padding: 24px;
   border-radius: var(--r-l);
   background: var(--surface);
+  box-shadow: var(--shadow-sm);
 }
 .panelHead {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 12px;
-  padding-bottom: 12px;
+  margin-bottom: 16px;
 }
 .panelHead h2,
 .rankHead h2 {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 1.375rem;
+  font-weight: 800;
 }
 .panelHead p,
 .rankHead p {
@@ -152,60 +136,65 @@
   font-size: 0.9375rem;
   color: var(--text-muted);
 }
-/* 개수: 알약 배지 대신 제목 옆 소나무색 숫자 */
 .count {
-  font-size: 1.0625rem;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--secondary-fixed);
+  color: var(--on-secondary-fixed);
+  font-size: 0.75rem;
   font-weight: 700;
-  color: var(--secondary);
-  font-variant-numeric: tabular-nums;
 }
 .more {
   display: inline-flex;
   align-items: center;
   gap: 2px;
   flex-shrink: 0;
-  margin-top: 2px;
+  margin-top: 4px;
   font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--text-muted);
-  transition: color 0.15s;
+  font-weight: 700;
+  color: var(--secondary);
 }
 .more:hover {
-  color: var(--text);
+  text-decoration: underline;
 }
 
 .items {
   display: flex;
   flex-direction: column;
+  gap: 10px;
 }
 .item {
   display: flex;
-  align-items: flex-start;
-  gap: 20px;
-  padding: 18px 0;
-  border-top: 1px solid var(--border);
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: var(--r-m);
+  background: var(--surface-low);
 }
-/* 적합도: 상자 없이 숫자 열 — 높은 적합도만 소나무색 */
 .fit {
   flex-shrink: 0;
-  width: 52px;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--r-m);
+  background: var(--surface);
+  color: var(--primary-container);
   display: flex;
   flex-direction: column;
-  line-height: 1.15;
-  color: var(--text-variant);
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
 }
 .fit b {
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
+  font-size: 1.0625rem;
+  font-weight: 800;
 }
 .fit small {
-  font-size: 0.75rem;
-  font-weight: 500;
+  font-size: 0.6875rem;
+  font-weight: 600;
   color: var(--text-muted);
 }
 .fitHigh {
+  background: var(--secondary-fixed);
   color: var(--secondary);
 }
 .itemBody {
@@ -213,50 +202,36 @@
 }
 .item h3 {
   font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.45;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  line-height: 1.4;
 }
-/* 기관 | 요약 — 가운뎃점으로 이어 붙이지 않고 가는 세로선으로 나눈다 */
-.meta {
-  margin-top: 4px;
+.item p {
+  margin-top: 2px;
   font-size: 0.875rem;
-  line-height: 1.5;
   color: var(--text-muted);
-}
-.meta span + span::before {
-  content: '';
-  display: inline-block;
-  width: 1px;
-  height: 0.75em;
-  margin: 0 8px;
-  vertical-align: -0.05em;
-  background: #c9d1cb;
 }
 
 .teamItem {
   flex-direction: column;
   align-items: stretch;
-  gap: 0;
+  gap: 6px;
 }
 .badges {
   display: flex;
   gap: 6px;
-  margin-bottom: 8px;
 }
 .badge {
   padding: 2px 8px;
-  border-radius: var(--r-s);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 .badgeStrong {
-  background: var(--secondary-fixed);
-  color: var(--on-secondary-fixed-variant);
+  background: var(--secondary);
+  color: #fff;
 }
 .badgeSoft {
-  background: var(--surface-low);
+  background: var(--surface-high);
   color: var(--text-variant);
 }
 .badgeGold {
@@ -265,9 +240,9 @@
 }
 .teamBar {
   display: block;
-  height: 4px;
-  margin-top: 12px;
-  border-radius: 2px;
+  height: 5px;
+  margin-top: 6px;
+  border-radius: 999px;
   background: var(--surface-high);
   overflow: hidden;
 }
@@ -286,14 +261,13 @@
   margin-top: 24px;
 }
 .story {
-  --focus: var(--gold);
   position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 28px;
-  padding: 40px;
+  gap: 24px;
+  padding: 36px;
   border-radius: var(--r-l);
   /* 배경 그림(책 · 만년필 · 마이크, 2026-12-06) — 소품이 오른쪽에 있어 폭이 좁아져도 오른쪽 기준으로 자른다 */
   background-color: #2a2614;
@@ -306,32 +280,32 @@
   background-size: cover;
   background-repeat: no-repeat;
   color: #fff;
+  box-shadow: var(--shadow-md);
 }
 .story h2 {
-  font-size: clamp(1.5rem, 1.2rem + 0.9vw, 1.875rem);
-  font-weight: 700;
+  font-size: 1.875rem;
+  font-weight: 800;
   line-height: 1.3;
-  letter-spacing: -0.03em;
 }
 .story p {
   margin-top: 12px;
   max-width: 38ch;
   font-size: 1.0625rem;
   line-height: 1.7;
-  color: #e9dcc8;
+  color: rgba(255, 255, 255, 0.92);
 }
 .story p strong {
-  font-weight: 600;
-  color: #fff;
+  color: var(--gold-soft);
 }
 
 .rankbox {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: 24px 28px 28px;
+  gap: 16px;
+  padding: 24px;
   border-radius: var(--r-l);
   background: var(--surface);
+  box-shadow: var(--shadow-sm);
 }
 .rankHead {
   display: flex;
@@ -339,27 +313,19 @@
   align-items: flex-start;
 }
 .trophy {
-  color: var(--text-muted);
-}
-.myrank {
-  margin-top: auto;
+  color: var(--primary);
 }
 .myrank b {
-  font-size: 3rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: var(--text);
-  font-variant-numeric: tabular-nums;
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--primary);
 }
 .myrank b small {
-  margin-left: 4px;
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: 0;
+  margin-left: 2px;
+  font-size: 1.375rem;
 }
 .myrank p {
-  margin-top: 6px;
   font-size: 0.9375rem;
   color: var(--text-variant);
 }
@@ -367,8 +333,8 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  margin-top: 2px !important;
-  font-weight: 600;
+  margin-top: 2px;
+  font-weight: 700;
   color: var(--secondary) !important;
 }
 
@@ -376,42 +342,26 @@
   .grid,
   .duo {
     grid-template-columns: 1fr;
-    gap: 16px;
   }
-  .duo {
-    margin-top: 16px;
-  }
-  /* 태블릿: 글자와 카드를 나란히 두되 간격 · 여백을 줄인다 */
   .hero {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
-    gap: 28px;
-    margin-bottom: 16px;
-    padding: 32px 28px;
+    padding: 28px 22px;
   }
-  .heroMain {
-    gap: 24px;
+  .hero h1 {
+    font-size: 1.75rem;
   }
-  .score {
-    padding: 0 16px;
+  /* 좁은 화면에서는 구분선 대신 줄을 바꿔 "경험자산 카드"를 따로 보여 준다 */
+  .divider {
+    display: none;
   }
-  .panel {
-    padding: 20px 20px 4px;
+  .hero p strong {
+    display: block;
+    margin-top: 2px;
   }
-  .rankbox {
-    padding: 20px;
-  }
-  .story {
-    padding: 28px 24px;
-  }
-}
-
-/* 휴대폰 · 태블릿 세로 좁은 폭: 카드를 아래로 쌓고 세로 배경 그림 */
-@media (max-width: 767px) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
-    padding: 32px 24px;
+    gap: 24px;
     /* 세로로 쌓이므로 세로 그림 · 아래쪽 나이테 결이 보이게 */
-    background-image: var(--bg-mobile, none), linear-gradient(170deg, #2b1e16 0%, #3a2619 70%, #20150f 100%);
+    background-image: var(--bg-mobile, none), linear-gradient(170deg, #2b1d16 0%, #3a2619 70%, #20150f 100%);
     background-position: center bottom;
   }
   .heroMain {
@@ -421,26 +371,26 @@
     width: min(100%, 560px);
     justify-self: center;
   }
-}
-
-/* 휴대폰: 수치 3개를 같은 폭으로, 이야기 위젯은 4:3 그림 */
-@media (max-width: 639px) {
   .scores {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
   }
   .score {
-    padding: 0 12px;
+    flex: 1;
+    min-width: 0;
   }
-  .score dd {
-    font-size: 1.375rem;
+  .story {
+    padding: 28px 22px;
   }
-  .score dd small {
-    font-size: 0.8125rem;
+  .story h2 {
+    font-size: 1.5rem;
   }
-  .item:not(.teamItem) {
-    gap: 14px;
+  .panel {
+    padding: 20px 16px;
   }
+}
+
+/* 휴대폰: 이야기 위젯은 4:3 그림 (태블릿 세로는 위젯이 3:1 이라 PC 그림 그대로) */
+@media (max-width: 639px) {
   .story {
     /* 글자가 위쪽 · 소품이 오른쪽 아래 → 위쪽을 어둡게 덮는다 */
     background-image:
@@ -448,11 +398,5 @@
       var(--bg-mobile, none),
       linear-gradient(160deg, #2a2614 0%, #3a3218 60%, #4a3a1c 100%);
     background-position: 0 0, right bottom, 0 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .heroImg {
-    animation: none;
   }
 }
